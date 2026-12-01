@@ -86,8 +86,5 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   accessible, so P1 reads the site from its edges, the base data and the model. (2026-11-24, Zihao)
 
 ## To build
-- Midterm as a sit-down review by section: `index.html` lines with "science fair" for P1 (project
-  summary, P1 row, 1.4 link, reviews paragraph, W9 schedule row, grade label) and
-  `studies/p1-proposal.html` (due line, intro, hang-up step). The P2 5/10 pin-up stays as is.
 - P2 studies, once planned, as pages under the P2 nav section. P1 studies live in `studies/p1-*.html`.
 - Fill each `[TODO]` in `index.html` as its answer is decided above, removing the marker.
