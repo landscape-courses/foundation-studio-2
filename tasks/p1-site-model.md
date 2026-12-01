@@ -14,6 +14,8 @@ Foundation Studio II, Spring 2027. Two projects of 14 sessions each, sharing a c
 - P2 Horizontal (S15 to S28): St. Nicholas Ave, 110th to 125th. No physical model required.
 
 ## Model concept (decided)
+**Superseded 2026-12-01:** half-site U-shaped model per section with section-model inserts; see `weeks/00-course.md` Decided. The bullets below predate it.
+
 - **Two identical site models**, one built by each section (9 to 10 students each).
 - **Pancake model in chipboard**: stacked contour layers.
 - **Existing topography of the design zone is cut out as a void.** Students design their own topo as an

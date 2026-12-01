@@ -27,6 +27,12 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   shape and branching in Rhino (Claude to write it, ported from yt-ambient's 2D `lsystem.py`).
   Pending: where it sits among 2.0 to 2.5, and the order of score and tree studies.
 ## Decided
+- Site model combines Options A and B (`_prep/model-options/`). The 22" frame is split at its
+  middle: each section builds one half as a U-shaped group model, open toward the cut line, whose
+  notch is the void. Each student laser-cuts a section-model insert that plugs into that notch. The
+  section keeps the team build; the student keeps a section model; half a model per section saves
+  chipboard and laser time. Open: notch and insert dimensions, which half each section takes, and
+  whether the two halves join into one model for reviews. (2026-12-01, Zihao with Shahab)
 - P2 sequence, recorded for now: 2.0 Score (W9 Thu to W10 Mon, ungraded) · 2.1 Forest (W10 Mon to
   W11 Mon, pecha kucha) · 2.2 Lexicon (to W12 Mon) · 2.3 Trees (to W13 Mon; L-system workshop W11
   Thu) · 2.4 Sequence (over recess, to W15 Mon) · 2.5 Proposal (W16 Mon pin-up, W17 Thu final).
