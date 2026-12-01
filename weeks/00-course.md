@@ -92,6 +92,7 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   abstract and without site, to explore the limits of each landform. The clay iterations start
   from one catalog item. (2026-11-24, Zihao)
 - The catalog is a matrix per term: two variables, one on each axis, at least 2x2. (2026-12-01, Zihao)
+- P1 has five studies, each titled with a subtitle that says what students make: Warm-up · Terms (unnumbered); 1.1 Matrix (the two-variable matrix, then clay iterations of one cell, merging Catalog and Clay); 1.2 Fit (laser-cut insert for the site-model void at 1" = 20', cut early from the base file); 1.3 Body (plans and sections at 1" = 8'); 1.4 Proposal (midterm). The scale descends: matrix scaleless, clay 1" = 40', insert 1" = 20', body 1" = 8' and smaller. (2026-12-01, Zihao)
 - P1 students move between models and drawings. The P1 drawing set at the end: a contour plan,
   plan enlargements, sections at several scales, and a perspective section collage.
   (2026-11-24, Zihao)
