@@ -26,8 +26,10 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   chipboard and laser time. The notch and insert are squares roughly following the park boundary
   within each half, rounded up to whole inches. The sections are named Shahab section and Zihao
   section. This model is for representation only: students still design the whole site, and their
-  clay, large-scale and study models show the full site. Open: which half each section takes, and
-  whether the two halves join into one model for reviews. (2026-12-01, Zihao with Shahab)
+  clay, large-scale and study models show the full site. The two halves stay separate, since each
+  section reviews on its own. Open: which half each section takes. (2026-12-01, Zihao with Shahab)
+- The P1 midterm (S14, Mon 3/22) is a typical sit-down review held separately by each section, with
+  guest critics, replacing the science fair. (2026-12-01, Zihao)
 - The site walk follows Lizzie's lecture on W9 Thu 3/25: 2.0 Score is assigned there and students
   walk the avenue that afternoon; 2.0 is due W10 Mon 3/29, when 2.1 Forest is assigned. Studies are
   assigned and due on Mondays, checked in on Thursdays. Weeks count from W1 (Thu 1/28), recess
@@ -84,6 +86,9 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   accessible, so P1 reads the site from its edges, the base data and the model. (2026-11-24, Zihao)
 
 ## To build
+- Midterm as a sit-down review by section: `index.html` lines with "science fair" for P1 (project
+  summary, P1 row, 1.4 link, reviews paragraph, W9 schedule row, grade label) and
+  `studies/p1-proposal.html` (due line, intro, hang-up step). The P2 5/10 pin-up stays as is.
 - P2 studies, once planned, as pages under the P2 nav section. P1 studies live in `studies/p1-*.html`.
 - Fill each `[TODO]` in `index.html` as its answer is decided above, removing the marker.
 - Site model exercise: schedule rows S04 to S06 drop "Site model build" for a running build due
