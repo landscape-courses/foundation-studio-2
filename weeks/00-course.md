@@ -91,5 +91,3 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   `studies/p1-proposal.html` (due line, intro, hang-up step). The P2 5/10 pin-up stays as is.
 - P2 studies, once planned, as pages under the P2 nav section. P1 studies live in `studies/p1-*.html`.
 - Fill each `[TODO]` in `index.html` as its answer is decided above, removing the marker.
-- Site model exercise: schedule rows S04 to S06 drop "Site model build" for a running build due
-  S09; a site model page (crews, timesheet, transmittal) under P1.
