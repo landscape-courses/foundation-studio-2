@@ -31,9 +31,11 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   middle: each section builds one half as a U-shaped group model, open toward the cut line, whose
   notch is the void. Each student laser-cuts a section-model insert that plugs into that notch. The
   section keeps the team build; the student keeps a section model; half a model per section saves
-  chipboard and laser time. The notch and insert follow the park boundary, squared off: each
-  section's insert is a square sized to the park within its half. Open: which half each section
-  takes, and whether the two halves join into one model for reviews. (2026-12-01, Zihao with Shahab)
+  chipboard and laser time. The notch and insert are squares roughly following the park boundary
+  within each half, rounded up to whole inches. The sections are named Shahab section and Zihao
+  section. This model is for representation only: students still design the whole site, and their
+  clay, large-scale and study models show the full site. Open: which half each section takes, and
+  whether the two halves join into one model for reviews. (2026-12-01, Zihao with Shahab)
 - P2 sequence, recorded for now: 2.0 Score (W9 Thu to W10 Mon, ungraded) · 2.1 Forest (W10 Mon to
   W11 Mon, pecha kucha) · 2.2 Lexicon (to W12 Mon) · 2.3 Trees (to W13 Mon; L-system workshop W11
   Thu) · 2.4 Sequence (over recess, to W15 Mon) · 2.5 Proposal (W16 Mon pin-up, W17 Thu final).
