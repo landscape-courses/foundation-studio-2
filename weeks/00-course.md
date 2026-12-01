@@ -82,6 +82,7 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   each of the three terms, developed into at least 12 isometrics on an 11x17 sheet, 4 per term,
   abstract and without site, to explore the limits of each landform. The clay iterations start
   from one catalog item. (2026-11-24, Zihao)
+- The catalog is a matrix per term: two variables, one on each axis, at least 2x2. (2026-12-01, Zihao)
 - P1 students move between models and drawings. The P1 drawing set at the end: a contour plan,
   plan enlargements, sections at several scales, and a perspective section collage.
   (2026-11-24, Zihao)
