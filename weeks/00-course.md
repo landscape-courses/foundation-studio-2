@@ -89,5 +89,4 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
 
 ## To build
 - Schedule W10 Mon 3/29: add "Lecture: Shahab Albahar, urban forestry" to the In class cell.
-- P2 studies, once planned, as pages under the P2 nav section. P1 studies live in `studies/p1-*.html`.
 - Fill each `[TODO]` in `index.html` as its answer is decided above, removing the marker.
