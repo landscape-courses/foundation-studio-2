@@ -88,5 +88,4 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   accessible, so P1 reads the site from its edges, the base data and the model. (2026-11-24, Zihao)
 
 ## To build
-- Schedule W10 Mon 3/29: add "Lecture: Shahab Albahar, urban forestry" to the In class cell.
 - Fill each `[TODO]` in `index.html` as its answer is decided above, removing the marker.
