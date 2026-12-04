@@ -45,6 +45,8 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   ecology research by topic, asking what forest ecology means for an urban forest. (2026-11-27, Zihao)
 - P2 carries two agendas: movement on the avenue and the urban forest. The score is one
   Halprin-style mapping study, not the spine of P2. (2026-11-27, Zihao)
+- Shahab lectures on urban forestry on W10 Mon 3/29, after the warm-up pin-up, opening 2.1 Ecology
+  as teams form. (2026-12-04, Zihao)
 - S15 (Thu 3/25) is the P2 site intro: a lecture by Lizzie MacWillie, Assistant Director of the
   J. Max Bond Center for Urban Futures, on her work with community partners on St. Nicholas Ave.
   P2 is a real, partner-funded project and the partner wants to see ideas from the studio; Lizzie
@@ -86,5 +88,6 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   accessible, so P1 reads the site from its edges, the base data and the model. (2026-11-24, Zihao)
 
 ## To build
+- Schedule W10 Mon 3/29: add "Lecture: Shahab Albahar, urban forestry" to the In class cell.
 - P2 studies, once planned, as pages under the P2 nav section. P1 studies live in `studies/p1-*.html`.
 - Fill each `[TODO]` in `index.html` as its answer is decided above, removing the marker.
