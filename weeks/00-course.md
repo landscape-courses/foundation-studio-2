@@ -19,11 +19,13 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   needed? Also open: whether the strip's position is fixed or each student's own, and class size
   (sheets: about 6 to 8 per student against the 120 bought).
 - 2026-12-14, Zihao via Claude: shaded items on the study pages (`.st-ask`) are proposals. To decide:
-  1. Laser: 19 inserts take about 30 hours (1.6 each), approved Thu 2/25 and due Mon 3/1; book the shop.
+  1. Laser: 19 inserts take about 30 hours (1.6 each), approved Thu 2/25 and due Thu 3/4; book the shop.
   2. Clay: 27 lb bought for 19 students making three iterations each; likely short.
   3. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
   4. The ten ecology topics (2.1).
 ## Decided
+- 1.2 Fit inserts are due Thu 3/4, to give the laser a full week. The site model stays due Mon 3/1, and 1.3 Body
+  still runs Mon 3/1 to Mon 3/8, starting from the Rhino model. (2026-12-14, Zihao)
 - P1 asks whose body is moving, as well as how, and follows how water moves through the same ground. Both
   run through every P1 study. Each student decides whose body to follow. (2026-12-14, Zihao)
 - P2 drawing scales: corridor plan and score 1" = 100' in draft and 1" = 50' in the final; planted forms,
@@ -65,7 +67,7 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   joins some reviews later. P2 follows P1's logic: small studies lead to the final, named and
   structured like P1 (2.0 ungraded warm-up, 2.1 to 2.5 graded). (2026-11-27, Zihao)
 - The site model is a team collaboration exercise per section of 10, run like a firm on a job, in
-  parallel with the studies on the model shop's schedule, done by Mon 3/1 (W6), when 1.2 Fit inserts are reviewed in it. Crews: layout (nests the laser templates onto sheets), cut (cuts, labels, checks and
+  parallel with the studies on the model shop's schedule, done by Mon 3/1 (W6), ready for the 1.2 Fit inserts reviewed in it Thu 3/4. Crews: layout (nests the laser templates onto sheets), cut (cuts, labels, checks and
   bags pieces by layer), glue, void and insert template, and one project manager; each student
   serves on two crews. A shared
   timesheet logs 15-minute entries by task code, budget against actual, and a plate on the base
