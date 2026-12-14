@@ -74,6 +74,7 @@ status, steps and what done means.
 - One entry per class day: the date, then one to three short paragraphs in plain language, spoken to the
   student: what to bring to the desk (in bold, with scale), the questions the crit discusses and its focus.
   A handoff day appears only on the study that is due.
+  The site model page gives only its due date, since the team plans its own build.
 - Dates come from the schedule in `index.html`, so a schedule change updates the study page's
   `data-date` entries in the same commit.
 - `<mark class="st-ask">` shades an item the instructors have yet to confirm; unwrap it once confirmed.
