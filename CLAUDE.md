@@ -72,7 +72,7 @@ status, steps and what done means.
 
 ## Study pages (`studies/`)
 - One entry per class day: the date, then one to three short paragraphs in plain language, spoken to the
-  student: what to bring to the desk (in bold, with scale), the questions the crit discusses and its focus.
+  student: what to bring to the desk (in bold, with scale), then the crit's focus asked as direct questions.
   A handoff day appears only on the study that is due.
   The site model page gives only its due date, since the team plans its own build.
 - Dates come from the schedule in `index.html`, so a schedule change updates the study page's
