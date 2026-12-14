@@ -71,8 +71,8 @@ status, steps and what done means.
   sentence and the grade-breakdown weights (bar width = the percentage).
 
 ## Study pages (`studies/`)
-- One entry per class day: the date, then Bring (item, count, scale, sheet) and Discuss. A handoff day shows its full list
-  on the study that is due and "Settle before you leave" on the study that starts.
+- One entry per class day after the start: the date, then Bring and Discuss, one to three short bullets
+  each, naming the item and its scale. A handoff day appears only on the study that is due.
 - Dates come from the schedule in `index.html`, so a schedule change updates the study page's
   `data-date` entries in the same commit.
 - `<mark class="st-ask">` shades an item the instructors have yet to confirm; unwrap it once confirmed.

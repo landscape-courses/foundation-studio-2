@@ -18,24 +18,16 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
 - 2026-11-25, Zihao: with inserts dropped, is the shared site model and its team build still
   needed? Also open: whether the strip's position is fixed or each student's own, and class size
   (sheets: about 6 to 8 per student against the 120 bought).
-- 2026-12-14, Zihao via Claude: the study pages now list every session with what to bring and discuss.
-  Shaded items (`.st-ask`) are proposals; remove the shading as each is confirmed. To decide:
-  1. Clay (1.1): whole park on an 8" x 8" base at 1" = 40', three iterations kept. Over a scrap core that is
-     roughly 60 lb for 19 students against the 27 lb bought. Buy more, or rework one model and photograph it.
-  2. Laser (1.2): cut files are approved Thu 2/25 and inserts are due Mon 3/1, about 15 hours or more of cutting
-     over one weekend. Needs shop hours, or an earlier file check. The site model page finishes its own
-     cutting by Mon 2/22 to free the laser.
-  3. P2 scales: corridor plan and score 1" = 100' in draft, 1" = 50' final (about 90" long); planted
-     forms and key moments 1" = 20' in plan, 1" = 8' in section. Who supplies the avenue base drawing?
-  4. Sheets: 11x17 for desk crits, 24x36 for pin-ups, printed every session.
-  5. Added beyond the original briefs: hand section with clay iterations 1 and 3, contour plan and
-     two sections at the 1.2 crit, one 1/4" = 1' detail in 1.3, six serial views and three key moments in 2.4.
-  6. Reviews: five minutes to present, about thirteen to discuss. The final needs two juries at that pace.
-  7. Spring recess (2.3): work posted Mon 4/26 for written comments, or no check-in.
-  8. The ten ecology topics (2.1), and where files are uploaded.
+- 2026-12-14, Zihao via Claude: shaded items on the study pages (`.st-ask`) are proposals. To decide:
+  1. P2 scales: corridor plan 1" = 100' draft, 1" = 50' final (about 90" long, length estimated);
+     planted forms and key moments 1" = 20' in plan, 1" = 8' in section.
+  2. Laser: inserts are approved Thu 2/25 and due Mon 3/1, roughly 15 hours of cutting; book shop time.
+  3. Clay: 27 lb bought for 19 students making three iterations each; likely short.
+  4. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
+  5. The ten ecology topics (2.1).
 ## Decided
 - Each study page lists every class day by date and weekday, with what to bring and what to discuss, so
-  instructors and students agree on both before a desk crit. (2026-12-14, Zihao)
+  instructors and students agree on both before a desk crit. Lists stay short. (2026-12-14, Zihao)
 - Site model combines Options A and B (`_prep/model-options/`). The 22" frame is split at its
   middle: each section builds one half as a U-shaped group model, open toward the cut line, whose
   notch is the void. Each student laser-cuts a section-model insert that plugs into that notch. The
