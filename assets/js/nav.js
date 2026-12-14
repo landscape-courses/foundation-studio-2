@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toggle.setAttribute('aria-expanded', String(open));
     if (open) load();
   }
-  // Wide screens remember the choice from page to page
+  // Wide screens start open and remember the choice from page to page
   function choose(open) {
     setOpen(open);
     if (isWide()) try { localStorage.setItem('cal-open', open ? '1' : '0'); } catch (e) {}
@@ -172,5 +172,5 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && root.classList.contains('cal-open')) choose(false);
   });
-  try { if (isWide() && localStorage.getItem('cal-open') === '1') setOpen(true); } catch (e) {}
+  try { if (isWide() && localStorage.getItem('cal-open') !== '0') setOpen(true); } catch (e) {}
 });

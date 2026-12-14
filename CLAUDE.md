@@ -71,12 +71,20 @@ status, steps and what done means.
   sentence and the grade-breakdown weights (bar width = the percentage).
 
 ## Study pages (`studies/`)
-- The top of a page is the bare title, then one line of dates, the brief in one to three plain paragraphs, and two or
-  three learning objectives that each start with a verb. Each fact appears once on the page.
-- One entry per class day: the date, then one to three short paragraphs in plain language, spoken to the
-  student: what to bring to the desk (in bold, with scale), then the crit's focus asked as direct questions.
-  A handoff day appears only on the study that is due.
-  The site model page gives only its due date, since the team plans its own build.
+- The top of a page is the title with its due date in a pill, the brief in one to three plain paragraphs, and two or
+  three learning objectives in a box. An objective names the concept or skill learned, as a short noun phrase
+  ("Design iteration"); the tasks go in the brief. Each fact appears once on the page.
+- `p1-matrix.html` is the standard for format and language; copy its markup. Its language is Zihao's: short
+  steps in order, direct verbs, plain words, statements where a question would do.
+- One entry per class day, under a row with the week, the date and the class activity, activities split by
+  `&middot;`. Say what to bring (in bold, with scale), what to do in class, what to consider (one or two
+  things) and what we will discuss or decide.
+  - One activity: one short paragraph.
+  - Several activities: one bullet each (`ul.st-list`).
+  - Several deliverables, as on most due days: "Bring:", one bullet each, then a sentence or two on the review.
+- Keep facts exact when copy editing: deliverables, counts, scales, dates, links, shaded items.
+- A handoff day appears only on the study that is due.
+- The site model page gives only its due date, since the team plans its own build.
 - Dates come from the schedule in `index.html`, so a schedule change updates the study page's
   `data-date` entries in the same commit.
 - `<mark class="st-ask">` shades an item the instructors have yet to confirm; unwrap it once confirmed.

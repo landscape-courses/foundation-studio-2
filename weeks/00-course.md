@@ -24,6 +24,13 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   3. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
   4. The ten ecology topics (2.1).
 ## Decided
+- 1.1 is one matrix per student. Each student makes three terms in the warm-up, picks one at the end of
+  Thu 1/28, and changes it along two axes. Thu 2/4 is the workshop, where we demonstrate examples and
+  students pick their axes, with no desk crits. The matrix is 3 x 3, at most 3 x 4. Each clay
+  iteration comes with a hand-sketched section at 1" = 40'. (2026-12-14, Zihao)
+- The warm-up models are made, discussed and due in class on Thu 1/28. Mon 2/1 starts
+  with 30 minutes to assign and discuss the site model, then the site visit for site photos. It opens 1.1 Matrix.
+  (2026-12-14, Zihao)
 - 1.2 Fit inserts are due Thu 3/4, to give the laser a full week. The site model stays due Mon 3/1, and 1.3 Body
   still runs Mon 3/1 to Mon 3/8, starting from the Rhino model, with one draft section on Thu 3/4. (2026-12-14, Zihao)
 - P1 asks whose body is moving, as well as how, and follows how water moves through the same ground. Both
