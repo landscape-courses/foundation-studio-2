@@ -19,7 +19,9 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   needed? Also open: whether the strip's position is fixed or each student's own, and class size
   (sheets: about 6 to 8 per student against the 120 bought).
 - 2026-12-14, Zihao via Claude: shaded items on the study pages (`.st-ask`) are proposals. To decide:
-  1. Laser: inserts are approved Thu 2/25 and due Mon 3/1, roughly 15 hours of cutting; book shop time.
+  1. Insert size 15" x 7" (drawn on the site model page from Zihao's 12/1 sketch): about 5.5 sheets and
+     1.8 laser hours each. With both halves that is about 120 sheets, all that was bought, and about
+     35 laser hours for 19 inserts, approved Thu 2/25 and due Mon 3/1. Confirm the size and book the shop.
   2. Clay: 27 lb bought for 19 students making three iterations each; likely short.
   3. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
   4. The ten ecology topics (2.1).
