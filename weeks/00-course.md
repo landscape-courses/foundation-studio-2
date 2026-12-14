@@ -26,8 +26,9 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   4. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
   5. The ten ecology topics (2.1).
 ## Decided
-- Each study page lists every class day by date and weekday, with what to bring and what to discuss, so
-  instructors and students agree on both before a desk crit. Lists stay short. (2026-12-14, Zihao)
+- Each study page has an entry for every class day by date and weekday, explaining in plain prose what to
+  bring, what the desk crit discusses and its focus. Work is brought to the desk; the course has no shared
+  studio folder. (2026-12-14, Zihao)
 - Site model combines Options A and B (`_prep/model-options/`). The 22" frame is split at its
   middle: each section builds one half as a U-shaped group model, open toward the cut line, whose
   notch is the void. Each student laser-cuts a section-model insert that plugs into that notch. The

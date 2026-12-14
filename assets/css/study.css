@@ -8,8 +8,6 @@
 
 /* Session heading: the date, then what happens in class */
 .st-what { display: block; font-size: 13px; font-weight: 400; color: var(--gray-500); }
-.st-group { font: 600 11px/1.4 var(--font-mono); color: var(--accent); margin: 16px 0 6px; }
-.wf-step-body > .st-group:first-child { margin-top: 2px; }
 .st-due .st-what strong { color: var(--accent); }
 .wf-doc .st-due .wf-step-head > .wf-step-num { background: var(--accent); }
 .wf-doc .st-off .wf-step-label { color: var(--gray-500); }
