@@ -25,7 +25,7 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   4. The ten ecology topics (2.1).
 ## Decided
 - 1.2 Fit inserts are due Thu 3/4, to give the laser a full week. The site model stays due Mon 3/1, and 1.3 Body
-  still runs Mon 3/1 to Mon 3/8, starting from the Rhino model. (2026-12-14, Zihao)
+  still runs Mon 3/1 to Mon 3/8, starting from the Rhino model, with one draft section on Thu 3/4. (2026-12-14, Zihao)
 - P1 asks whose body is moving, as well as how, and follows how water moves through the same ground. Both
   run through every P1 study. Each student decides whose body to follow. (2026-12-14, Zihao)
 - P2 drawing scales: corridor plan and score 1" = 100' in draft and 1" = 50' in the final; planted forms,
