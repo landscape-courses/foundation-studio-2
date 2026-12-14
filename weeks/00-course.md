@@ -24,6 +24,8 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   3. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
   4. The ten ecology topics (2.1).
 ## Decided
+- P1 asks whose body is moving, as well as how, and follows how water moves through the same ground. Both
+  run through every P1 study. (2026-12-14, Zihao)
 - P2 drawing scales: corridor plan and score 1" = 100' in draft and 1" = 50' in the final; planted forms,
   the forest patch and key moments 1" = 20' in plan and 1" = 8' in section. (2026-12-14, Zihao)
 - Each study page has an entry for every class day by date and weekday, explaining in plain prose what to
