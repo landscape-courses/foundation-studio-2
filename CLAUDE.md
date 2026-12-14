@@ -71,6 +71,8 @@ status, steps and what done means.
   sentence and the grade-breakdown weights (bar width = the percentage).
 
 ## Study pages (`studies/`)
+- The top of a page is the bare title, then one line of dates, the brief in one to three plain paragraphs, and two or
+  three learning objectives that each start with a verb. Each fact appears once on the page.
 - One entry per class day: the date, then one to three short paragraphs in plain language, spoken to the
   student: what to bring to the desk (in bold, with scale), then the crit's focus asked as direct questions.
   A handoff day appears only on the study that is due.
