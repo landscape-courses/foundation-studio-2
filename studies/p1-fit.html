@@ -8,10 +8,7 @@
   <link rel="stylesheet" href="/foundation-studio-2/assets/css/workflow-shared.css">
   <link rel="icon" href="/foundation-studio-2/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="/foundation-studio-2/assets/icons/apple-touch-icon.png">
-  <style>
-    .st-pager{display:flex;justify-content:space-between;margin:36px 0 8px;font:600 13px/1.4 var(--font-mono);}
-    .st-pager a{color:var(--accent);text-decoration:none;}
-  </style>
+  <link rel="stylesheet" href="/foundation-studio-2/assets/css/study.css">
 </head>
 <body>
 
@@ -55,7 +52,6 @@
 
   <div class="wf-spec">
     <div class="wf-spec-item"><span class="wf-spec-label">Assigned</span><span class="wf-spec-value">Thu 2/18</span></div>
-    <div class="wf-spec-item"><span class="wf-spec-label">Check-in</span><span class="wf-spec-value">Mon 2/22 &middot; Thu 2/25</span></div>
     <div class="wf-spec-item"><span class="wf-spec-label">Due</span><span class="wf-spec-value">Mon 3/1</span></div>
     <div class="wf-spec-item wf-spec-outcome"><span class="wf-spec-label">Outcome</span><span class="wf-spec-value">A laser-cut insert at 1&Prime; = 20&prime;, fitted to the site model</span></div>
   </div>
@@ -78,52 +74,91 @@
     <div class="wf-step-desc">The insert is cut early so it does not wait on the rest of the studio. After this study the work moves to drawings and study models.</div>
   </div>
 
+  <p class="st-key">Every class day in this study, with what to bring and what to discuss at your desk. <mark class="st-ask">Drawings come printed, at the scale named.</mark> Shaded items are proposals the instructors have yet to confirm.</p>
+
   <div class="wf-steps">
 
-    <div class="wf-step wf-full">
+    <div class="wf-step wf-full" data-date="2027-02-18">
       <div class="wf-step-head">
-        <span class="wf-step-num">01</span>
-        <span class="wf-step-label">Bring the Form into Rhino</span>
+        <span class="wf-step-num">W4</span>
+        <span class="wf-step-label">Thu 2/18 <span class="st-what">Study starts, after the clay review</span></span>
       </div>
       <div class="wf-step-body">
-        <div class="wf-step-desc">Model your last clay iteration in Rhino from photographs and measured sections, set into the notch outline from the base file.</div>
+        <div class="st-group">Settle before you leave</div>
+        <ul class="wf-tips">
+          <li>The clay iteration you carry into the site</li>
+          <li>Where to measure it: <mark class="st-ask">three to five section lines marked on the clay</mark></li>
+        </ul>
       </div>
     </div>
 
-    <div class="wf-step wf-full">
+    <div class="wf-step wf-full" data-date="2027-02-22">
       <div class="wf-step-head">
-        <span class="wf-step-num">02</span>
-        <span class="wf-step-label">Meet the Edges</span>
+        <span class="wf-step-num">W5</span>
+        <span class="wf-step-label">Mon 2/22 <span class="st-what">Lecture: landform and tectonics. Workshop: landform in Rhino</span></span>
       </div>
       <div class="wf-step-body">
-        <div class="wf-step-desc">Grade the form to the boundary heights of the notch, so every edge meets the existing ground.</div>
+        <div class="st-group">Bring</div>
+        <ul class="wf-tips">
+          <li>Your last clay iteration, with photographs from above and from each side, a ruler in the frame</li>
+          <li><mark class="st-ask">Three to five</mark> measured sections of it, <mark class="st-ask">drawn at 1&Prime; = 20&prime;, twice the size of the clay</mark></li>
+          <li>The base file open in Rhino, showing the notch outline and the 1 ft contours around it</li>
+        </ul>
+        <div class="st-group">In class</div>
+        <ul class="wf-tips">
+          <li>Model the form in Rhino from the sections, set inside the notch outline</li>
+        </ul>
+        <div class="st-group">Discuss</div>
+        <ul class="wf-tips">
+          <li>Where the form sits in the notch, and its highest and lowest elevations</li>
+          <li>Which edges of the notch will be hardest to meet</li>
+        </ul>
       </div>
     </div>
 
-    <div class="wf-step wf-full">
+    <div class="wf-step wf-full" data-date="2027-02-25">
       <div class="wf-step-head">
-        <span class="wf-step-num">03</span>
-        <span class="wf-step-label">Contour and Cut</span>
+        <span class="wf-step-num">W5</span>
+        <span class="wf-step-label">Thu 2/25 <span class="st-what">Desk crits. Laser cutting</span></span>
       </div>
       <div class="wf-step-body">
-        <div class="wf-step-desc">Contour the model at the board thickness, nest the layers and laser-cut them. Label every layer before it leaves the cutter.</div>
+        <div class="st-group">Bring</div>
+        <ul class="wf-tips">
+          <li>The Rhino model as a closed solid, contoured at 1 ft, one contour per 0.05&Prime; chipboard layer</li>
+          <li><mark class="st-ask">A contour plan at 1&Prime; = 20&prime; on 11&times;17, with existing and proposed contours and a spot elevation at each corner of the notch</mark></li>
+          <li><mark class="st-ask">Two sections at 1&Prime; = 20&prime; across the notch, one in each direction, with the existing ground dashed</mark></li>
+          <li>The cut file, nested for the 17.5&Prime; &times; 31.5&Prime; laser bed, with a layer number on every piece, and your sheet count</li>
+        </ul>
+        <div class="st-group">Discuss</div>
+        <ul class="wf-tips">
+          <li>Whether the form meets existing grade on the three closed sides of the notch, contour by contour</li>
+          <li>What the open side shows: it is the cut face of the model, so it reads as your section</li>
+          <li>What to simplify at one foot per layer, then a yes on the cut file</li>
+        </ul>
       </div>
     </div>
 
-    <div class="wf-step wf-full">
+    <div class="wf-step wf-full st-due" data-date="2027-03-01">
       <div class="wf-step-head">
-        <span class="wf-step-num">04</span>
-        <span class="wf-step-label">Stack and Test-Fit</span>
+        <span class="wf-step-num">W6</span>
+        <span class="wf-step-label">Mon 3/1 <span class="st-what"><strong>Due.</strong> Desk review, inserts set in the site model</span></span>
       </div>
       <div class="wf-step-body">
-        <div class="wf-step-desc">Glue the layers, set the insert in your section&rsquo;s site model and photograph it from the Broadway and Wadsworth edges.</div>
+        <div class="st-group">Bring</div>
+        <ul class="wf-tips">
+          <li>The insert at 1&Prime; = 20&prime;, glued, <mark class="st-ask">with your name on the underside</mark>, test-fitted so it seats flush in your section&rsquo;s <a href="/foundation-studio-2/studies/p1-site-model.html">site model</a></li>
+          <li>Two photographs of it in the model, from the Broadway edge and from the Wadsworth edge</li>
+          <li><mark class="st-ask">The contour plan at 1&Prime; = 20&prime;, corrected to match what you cut</mark></li>
+        </ul>
+        <div class="st-group">Discuss</div>
+        <ul class="wf-tips">
+          <li>How the form changed between clay and chipboard, and what it gained and lost at 1&Prime; = 20&prime;</li>
+          <li>How the insert meets the ground around it, edge by edge</li>
+          <li>Three to five places where a body climbs, turns or pauses, the start of <a href="/foundation-studio-2/studies/p1-body.html">1.3 Body</a></li>
+        </ul>
       </div>
     </div>
 
-  </div>
-
-  <div class="wf-ongoing" style="margin-top:20px;">
-    <div class="wf-step-desc"><strong>Due.</strong> Bring the insert, fitted to the site model, to the desk review Mon 3/1, when the site model is complete.</div>
   </div>
 
   <div class="st-pager"><a href="/foundation-studio-2/studies/p1-matrix.html">&larr; 1.1 Matrix</a><a href="/foundation-studio-2/studies/p1-body.html">1.3 Body &rarr;</a></div>

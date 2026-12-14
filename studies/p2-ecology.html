@@ -8,10 +8,7 @@
   <link rel="stylesheet" href="/foundation-studio-2/assets/css/workflow-shared.css">
   <link rel="icon" href="/foundation-studio-2/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="/foundation-studio-2/assets/icons/apple-touch-icon.png">
-  <style>
-    .st-pager{display:flex;justify-content:space-between;margin:36px 0 8px;font:600 13px/1.4 var(--font-mono);}
-    .st-pager a{color:var(--accent);text-decoration:none;}
-  </style>
+  <link rel="stylesheet" href="/foundation-studio-2/assets/css/study.css">
 </head>
 <body>
 
@@ -55,7 +52,6 @@
 
   <div class="wf-spec">
     <div class="wf-spec-item"><span class="wf-spec-label">Assigned</span><span class="wf-spec-value">Mon 3/29</span></div>
-    <div class="wf-spec-item"><span class="wf-spec-label">Check-in</span><span class="wf-spec-value">Tue 3/30 &middot; Thu 4/1</span></div>
     <div class="wf-spec-item"><span class="wf-spec-label">Due</span><span class="wf-spec-value">Mon 4/5, pecha kucha</span></div>
     <div class="wf-spec-item wf-spec-outcome"><span class="wf-spec-label">Outcome</span><span class="wf-spec-value">A team pecha kucha, 10 to 15 slides</span></div>
     <div class="wf-spec-item"><span class="wf-spec-label">Grade</span><span class="wf-spec-value">Team grade</span></div>
@@ -79,52 +75,86 @@
     <div class="wf-step-desc">There are ten topics. The two students on the same topic in the two sections form a team; where the sections differ in size, a team of three takes the largest topic.</div>
   </div>
 
+  <p class="st-key">Every class day in this study, with what to bring and what to discuss at your desk. <mark class="st-ask">Drawings come printed, at the scale named.</mark> Shaded items are proposals the instructors have yet to confirm.</p>
+
   <div class="wf-steps">
 
-    <div class="wf-step wf-full">
+    <div class="wf-step wf-full" data-date="2027-03-29">
       <div class="wf-step-head">
-        <span class="wf-step-num">01</span>
-        <span class="wf-step-label">Take a Topic</span>
+        <span class="wf-step-num">W10</span>
+        <span class="wf-step-label">Mon 3/29 <span class="st-what">Study starts. Teams form after the urban forestry lecture</span></span>
       </div>
       <div class="wf-step-body">
-        <div class="wf-step-desc">Teams form on Mon 3/29, one topic each.</div>
+        <div class="st-group">Settle before you leave</div>
+        <ul class="wf-tips">
+          <li>Your teammate from the other section, and your topic</li>
+          <li>Who reads what by tomorrow</li>
+        </ul>
       </div>
     </div>
 
-    <div class="wf-step wf-full">
+    <div class="wf-step wf-full" data-date="2027-03-30">
       <div class="wf-step-head">
-        <span class="wf-step-num">02</span>
-        <span class="wf-step-label">Research</span>
+        <span class="wf-step-num">W10</span>
+        <span class="wf-step-label">Tue 3/30 <span class="st-what">Monday schedule. Team research</span></span>
       </div>
       <div class="wf-step-body">
-        <div class="wf-step-desc">Read and collect for a week: sources, precedents, diagrams, and one observation from the avenue itself.</div>
+        <div class="st-group">Bring</div>
+        <ul class="wf-tips">
+          <li><mark class="st-ask">Two sources per person, each with a two-line summary: one paper or agency report, and one built or managed example</mark></li>
+          <li>Your topic, written as one question about St. Nicholas Avenue</li>
+        </ul>
+        <div class="st-group">Discuss</div>
+        <ul class="wf-tips">
+          <li>Whether the question is narrow enough for seven minutes</li>
+          <li>Which sources to trust, and what is still missing</li>
+          <li>How the team divides the work</li>
+        </ul>
       </div>
     </div>
 
-    <div class="wf-step wf-full">
+    <div class="wf-step wf-full" data-date="2027-04-01">
       <div class="wf-step-head">
-        <span class="wf-step-num">03</span>
-        <span class="wf-step-label">Ask the Urban Question</span>
+        <span class="wf-step-num">W10</span>
+        <span class="wf-step-label">Thu 4/1 <span class="st-what">Team research. Desk crits</span></span>
       </div>
       <div class="wf-step-body">
-        <div class="wf-step-desc">Say what your topic means for street trees, soil, light, water and people on St. Nicholas Avenue.</div>
+        <div class="st-group">Bring</div>
+        <ul class="wf-tips">
+          <li><mark class="st-ask">A storyboard of all 10 to 15 slides as thumbnails on one 11&times;17, each with a title and its image or a sketch of it</mark></li>
+          <li><mark class="st-ask">One diagram you draw yourselves</mark></li>
+          <li>One observation from the avenue itself, <mark class="st-ask">a photograph with its location and date</mark></li>
+        </ul>
+        <div class="st-group">Discuss</div>
+        <ul class="wf-tips">
+          <li>The argument in one sentence</li>
+          <li>What the topic means for street trees, soil, light, water and people on the avenue</li>
+          <li>Which slides to cut or combine</li>
+        </ul>
       </div>
     </div>
 
-    <div class="wf-step wf-full">
+    <div class="wf-step wf-full st-due" data-date="2027-04-05">
       <div class="wf-step-head">
-        <span class="wf-step-num">04</span>
-        <span class="wf-step-label">Present</span>
+        <span class="wf-step-num">W11</span>
+        <span class="wf-step-label">Mon 4/5 <span class="st-what"><strong>Due.</strong> Pecha kucha: ten teams, both sections</span></span>
       </div>
       <div class="wf-step-body">
-        <div class="wf-step-desc">Ten teams present to both sections: 10 to 15 slides at 30 seconds each, 5 to 7 minutes per team.</div>
+        <div class="st-group">Bring</div>
+        <ul class="wf-tips">
+          <li>10 to 15 slides, set to advance every 30 seconds, 5 to 7 minutes in all, rehearsed with a timer</li>
+          <li><mark class="st-ask">A speaking part for every member, and the sources on a last slide that is off the clock</mark></li>
+          <li><mark class="st-ask">The file in the studio folder by 1:00 PM</mark></li>
+        </ul>
+        <div class="st-group">Discuss</div>
+        <ul class="wf-tips">
+          <li>What each topic asks of a design for the avenue</li>
+          <li><mark class="st-ask">One finding from every talk that you can use, written down as you listen</mark></li>
+          <li>Three to five tree species to grow in <a href="/foundation-studio-2/studies/p2-form.html">2.2 Form</a></li>
+        </ul>
       </div>
     </div>
 
-  </div>
-
-  <div class="wf-ongoing" style="margin-top:20px;">
-    <div class="wf-step-desc"><strong>Due.</strong> Present Mon 4/5. Every member of a team gets the same grade.</div>
   </div>
 
   <div class="st-pager"><a href="/foundation-studio-2/studies/p2-score.html">&larr; Warm-up &middot; Score</a><a href="/foundation-studio-2/studies/p2-form.html">2.2 Form &rarr;</a></div>

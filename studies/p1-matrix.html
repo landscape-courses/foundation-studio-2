@@ -8,10 +8,7 @@
   <link rel="stylesheet" href="/foundation-studio-2/assets/css/workflow-shared.css">
   <link rel="icon" href="/foundation-studio-2/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="apple-touch-icon" href="/foundation-studio-2/assets/icons/apple-touch-icon.png">
-  <style>
-    .st-pager{display:flex;justify-content:space-between;margin:36px 0 8px;font:600 13px/1.4 var(--font-mono);}
-    .st-pager a{color:var(--accent);text-decoration:none;}
-  </style>
+  <link rel="stylesheet" href="/foundation-studio-2/assets/css/study.css">
 </head>
 <body>
 
@@ -55,7 +52,6 @@
 
   <div class="wf-spec">
     <div class="wf-spec-item"><span class="wf-spec-label">Assigned</span><span class="wf-spec-value">Mon 2/1</span></div>
-    <div class="wf-spec-item"><span class="wf-spec-label">Check-in</span><span class="wf-spec-value">Thu 2/4, Grasshopper workshop &middot; Mon 2/8 matrix pin-up &middot; Thu 2/11</span></div>
     <div class="wf-spec-item"><span class="wf-spec-label">Due</span><span class="wf-spec-value">Thu 2/18</span></div>
     <div class="wf-spec-item wf-spec-outcome"><span class="wf-spec-label">Outcome</span><span class="wf-spec-value">Three matrices on one 11&times;17 sheet and three clay iterations</span></div>
   </div>
@@ -78,72 +74,120 @@
     <div class="wf-step-desc">The matrix has no scale and no site. The clay gives the form its first scale, 1&Prime; = 40&prime;, the first step down a run of scales that ends at the body.</div>
   </div>
 
+  <p class="st-key">Every class day in this study, with what to bring and what to discuss at your desk. <mark class="st-ask">Drawings come printed, at the scale named.</mark> Shaded items are proposals the instructors have yet to confirm.</p>
+
   <div class="wf-steps">
 
-    <div class="wf-step wf-full">
+    <div class="wf-step wf-full" data-date="2027-02-01">
       <div class="wf-step-head">
-        <span class="wf-step-num">01</span>
-        <span class="wf-step-label">Draw Key Sections</span>
+        <span class="wf-step-num">W2</span>
+        <span class="wf-step-label">Mon 2/1 <span class="st-what">Study starts, after the pin-up and site visit</span></span>
       </div>
       <div class="wf-step-body">
-        <div class="wf-step-desc">For each of your three terms, draw three to five sections across the form, taken from your warm-up model. Bring them to the Thursday workshop.</div>
+        <div class="st-group">Settle before you leave</div>
+        <ul class="wf-tips">
+          <li>Your three terms, kept or swapped after the pin-up</li>
+          <li>Two candidate variables for each term, such as depth, width, section spacing, steepness or twist</li>
+        </ul>
       </div>
     </div>
 
-    <div class="wf-step wf-full">
+    <div class="wf-step wf-full" data-date="2027-02-04">
       <div class="wf-step-head">
-        <span class="wf-step-num">02</span>
-        <span class="wf-step-label">Loft in Grasshopper</span>
+        <span class="wf-step-num">W2</span>
+        <span class="wf-step-label">Thu 2/4 <span class="st-what">Workshop: lofting sections in Grasshopper. Desk crits. Laser-cut training, by section (TBD)</span></span>
       </div>
       <div class="wf-step-body">
-        <div class="wf-step-desc">At the workshop you build a short script: section curves in, a loft out. Run it on all three terms.</div>
+        <div class="st-group">Bring</div>
+        <ul class="wf-tips">
+          <li>Three to five key sections across each term, taken from your warm-up models: 9 to 15 curves in all</li>
+          <li>The sections drawn as curves in one Rhino file, spaced along the form, <mark class="st-ask">each term on its own layer</mark></li>
+          <li>A laptop with Rhino and Grasshopper running</li>
+          <li>One line per term that names its two variables</li>
+        </ul>
+        <div class="st-group">In class</div>
+        <ul class="wf-tips">
+          <li>Build a short script, section curves in and a loft out, and run it on all three terms</li>
+        </ul>
+        <div class="st-group">Discuss</div>
+        <ul class="wf-tips">
+          <li>Whether the key sections hold the term, and which section to add or drop</li>
+          <li>Which two variables change the form most, and the range to test for each</li>
+        </ul>
       </div>
     </div>
 
-    <div class="wf-step wf-full">
+    <div class="wf-step wf-full" data-date="2027-02-08">
       <div class="wf-step-head">
-        <span class="wf-step-num">03</span>
-        <span class="wf-step-label">Build a Matrix for Each Term</span>
+        <span class="wf-step-num">W3</span>
+        <span class="wf-step-label">Mon 2/8 <span class="st-what">Pin-up: matrix sheets. Clay begins</span></span>
       </div>
       <div class="wf-step-body">
-        <div class="wf-step-desc">For each term choose two variables, such as depth, width, section spacing, steepness or twist, and give each its own axis. Step the first variable along the rows and the second along the columns, at least two values each, so every cell crosses one value of each. Push the far corner until the form nearly stops being that term.</div>
+        <div class="st-group">Bring</div>
+        <ul class="wf-tips">
+          <li>One printed 11&times;17 sheet with three matrices, one per term, at least two values on each axis</li>
+          <li>All isometrics at the same view and scale, each matrix labeled with its term, each axis with its variable and values</li>
+          <li>The Grasshopper file, open on your laptop</li>
+          <li>One cell circled, with a sentence that says why this one</li>
+          <li>Clay tools, and <mark class="st-ask">scrap foam or chipboard for a core under the clay</mark></li>
+        </ul>
+        <div class="st-group">Discuss</div>
+        <ul class="wf-tips">
+          <li>Where each form stops being its term; the far corner of the matrix should nearly get there</li>
+          <li>Which cell to carry. From here you work one form through to the midterm.</li>
+          <li>How much of the 110 ft rise the form takes when it is built at 1&Prime; = 40&prime;</li>
+        </ul>
       </div>
     </div>
 
-    <div class="wf-step wf-full">
+    <div class="wf-step wf-full" data-date="2027-02-11">
       <div class="wf-step-head">
-        <span class="wf-step-num">04</span>
-        <span class="wf-step-label">Lay Out the Sheet</span>
+        <span class="wf-step-num">W3</span>
+        <span class="wf-step-label">Thu 2/11 <span class="st-what">Desk crits: clay</span></span>
       </div>
       <div class="wf-step-body">
-        <div class="wf-step-desc">Three matrices, one per term, all isometrics at the same view and scale. Label each matrix with its term and each axis with its variable and values. Pin it up Mon 2/8.</div>
+        <div class="st-group">Bring</div>
+        <ul class="wf-tips">
+          <li>Clay iteration 1 at 1&Prime; = 40&prime;, <mark class="st-ask">on an 8&Prime; &times; 8&Prime; base, which holds the whole park</mark></li>
+          <li><mark class="st-ask">One section through it, Broadway to Wadsworth Terrace, at 1&Prime; = 40&prime; on 11&times;17, by hand, with the existing ground dashed and a scale figure</mark></li>
+          <li>The matrix sheet, with your cell circled</li>
+        </ul>
+        <div class="st-group">Discuss</div>
+        <ul class="wf-tips">
+          <li>Where a body climbs hard, where it rests and what it sees, read along the section</li>
+          <li>The one decision this iteration makes you doubt; iteration 2 changes that</li>
+        </ul>
       </div>
     </div>
 
-    <div class="wf-step wf-full">
+    <div class="wf-step wf-full st-off" data-date="2027-02-15">
       <div class="wf-step-head">
-        <span class="wf-step-num">05</span>
-        <span class="wf-step-label">Choose One Cell</span>
-      </div>
-      <div class="wf-step-body">
-        <div class="wf-step-desc">Pick the cell you most want to keep working on, and say in a sentence why this one. From here you carry one form to the midterm.</div>
+        <span class="wf-step-num">W4</span>
+        <span class="wf-step-label">Mon 2/15 <span class="st-what">College closed. Aim to have iteration 2 done and photographed by today.</span></span>
       </div>
     </div>
 
-    <div class="wf-step wf-full">
+    <div class="wf-step wf-full st-due" data-date="2027-02-18">
       <div class="wf-step-head">
-        <span class="wf-step-num">06</span>
-        <span class="wf-step-label">Three Clay Iterations</span>
+        <span class="wf-step-num">W4</span>
+        <span class="wf-step-label">Thu 2/18 <span class="st-what"><strong>Due.</strong> Desk review</span></span>
       </div>
       <div class="wf-step-body">
-        <div class="wf-step-desc">Model the cell in clay at 1&Prime; = 40&prime;, then make a second and a third, each one changing the decision the last one made you doubt. Photograph all three from the same angle and write one line under each: what changed and why.</div>
+        <div class="st-group">Bring</div>
+        <ul class="wf-tips">
+          <li>Three clay iterations at 1&Prime; = 40&prime;</li>
+          <li>All three photographed from the same angle, <mark class="st-ask">on one 11&times;17 sheet</mark>, with one line under each: what changed and why</li>
+          <li><mark class="st-ask">The section at 1&Prime; = 40&prime;, redrawn for iteration 3</mark></li>
+          <li>The matrix sheet, for reference</li>
+        </ul>
+        <div class="st-group">Discuss</div>
+        <ul class="wf-tips">
+          <li>What each iteration learned from the last, and whether the third answers the doubt</li>
+          <li>What iteration 3 needs in order to meet the ground around the notch, the start of <a href="/foundation-studio-2/studies/p1-fit.html">1.2 Fit</a></li>
+        </ul>
       </div>
     </div>
 
-  </div>
-
-  <div class="wf-ongoing" style="margin-top:20px;">
-    <div class="wf-step-desc"><strong>Due.</strong> Pin up the matrix sheet Mon 2/8. Bring the three clay iterations to the desk review Thu 2/18; the college is closed Mon 2/15.</div>
   </div>
 
   <div class="st-pager"><a href="/foundation-studio-2/studies/p1-terms.html">&larr; Warm-up &middot; Terms</a><a href="/foundation-studio-2/studies/p1-fit.html">1.2 Fit &rarr;</a></div>

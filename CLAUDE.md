@@ -70,6 +70,14 @@ status, steps and what done means.
   is made there first, then copied here. The course-specific parts are Attendance's meeting-pattern
   sentence and the grade-breakdown weights (bar width = the percentage).
 
+## Study pages (`studies/`)
+- One entry per class day: the date, then Bring (item, count, scale, sheet) and Discuss. A handoff day shows its full list
+  on the study that is due and "Settle before you leave" on the study that starts.
+- Dates come from the schedule in `index.html`, so a schedule change updates the study page's
+  `data-date` entries in the same commit.
+- `<mark class="st-ask">` shades an item the instructors have yet to confirm; unwrap it once confirmed.
+  Styles: `assets/css/study.css`.
+
 ## Patterns to copy
 - Lecture pages and nav: `landscape-courses/design-research` → `lectures/*.html`.
 - Week and workshop pages: `landscape-courses/agentic-design-workflows` → `workshops/SPEC.md` and
