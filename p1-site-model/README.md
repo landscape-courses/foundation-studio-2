@@ -23,6 +23,9 @@ This file is the source of truth for model specs; tasks and emails point here.
 | Van Aken Plastalina, 4.5 lb, ivory, item 33268-1095 | 6 blocks (27 lb) | $106.62 |
 | **Total** before tax and shipping | | **$421.82** |
 
+**Notch and inserts (2026-12-14, Zihao; replaces the 8" void below):** 15" × 6" per half, each half a U-shaped
+model open at the cut line. Coordinates and diagrams: `scripts/model_diagrams.py`.
+
 **Void and inserts:**
 - **Void:** an 8" × 8" square (160 ft) inside the park, centered on it and rotated to its long edge (151°, i.e. 29° off the frame). Drawn by `scripts/draw_void.py` on `base-map/gorman_void_30in.svg`, which prints its corners for Rhino.
   Set 2026-11-24 (Zihao). It covers the middle of the slope, and its exact

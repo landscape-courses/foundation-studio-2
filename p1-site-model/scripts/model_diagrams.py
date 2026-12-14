@@ -7,8 +7,8 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Polygon
 OUT = sys.argv[1]; S = "p1-site-model/data/"
 D = np.load(S + "dem_local_22in_rot29.npy"); H = 220; U = np.arange(D.shape[0]) - H; X, Y = np.meshgrid(U, U)
-# insert: the park within each half (14.7" x 6.1" north, 6.4" south), squared off and rounded up to whole inches
-X0, X1, DEPTH = -157.5, 142.5, 140; SIZE = '15" × 7"'
+# insert: the park within each half (14.7" x 6.1" north, 6.4" south), squared off to 15" x 6"
+X0, X1, DEPTH = -157.5, 142.5, 120; SIZE = '15" × 6"'
 OR, BL, INK, BLD = "#d9703f", "#1f6fc5", "#222", "#d9d2c8"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 13})
 

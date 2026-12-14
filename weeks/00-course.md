@@ -19,9 +19,7 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   needed? Also open: whether the strip's position is fixed or each student's own, and class size
   (sheets: about 6 to 8 per student against the 120 bought).
 - 2026-12-14, Zihao via Claude: shaded items on the study pages (`.st-ask`) are proposals. To decide:
-  1. Insert size 15" x 7" (drawn on the site model page from Zihao's 12/1 sketch): about 5.5 sheets and
-     1.8 laser hours each. With both halves that is about 120 sheets, all that was bought, and about
-     35 laser hours for 19 inserts, approved Thu 2/25 and due Mon 3/1. Confirm the size and book the shop.
+  1. Laser: 19 inserts take about 30 hours (1.6 each), approved Thu 2/25 and due Mon 3/1; book the shop.
   2. Clay: 27 lb bought for 19 students making three iterations each; likely short.
   3. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
   4. The ten ecology topics (2.1).
@@ -37,8 +35,8 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   middle: each section builds one half as a U-shaped group model, open toward the cut line, whose
   notch is the void. Each student laser-cuts a section-model insert that plugs into that notch. The
   section keeps the team build; the student keeps a section model; half a model per section saves
-  chipboard and laser time. The notch and insert are squares roughly following the park boundary
-  within each half, rounded up to whole inches. The sections are named Shahab section and Zihao
+  chipboard and laser time. The notch and insert are 15" x 6", roughly the park
+  boundary within each half, squared off; inserts and both halves take about 110 of the 120 sheets. The sections are named Shahab section and Zihao
   section. This model is for representation only: students still design the whole site, and their
   clay, large-scale and study models show the full site. The two halves stay separate, since each
   section reviews on its own. Open: which half each section takes. (2026-12-01, Zihao with Shahab)
