@@ -14,3 +14,10 @@
 .wf-doc .st-due .wf-step-head > .wf-step-num { background: var(--accent); }
 .wf-doc .st-off .wf-step-label { color: var(--gray-500); }
 .wf-doc .st-off .wf-step-head > .wf-step-num { background: var(--gray-400); }
+
+/* Phone: week tile and date stay on one row, whatever the length of the line below the date */
+@media (max-width: 600px) {
+  .wf-doc .wf-step[data-date] .wf-step-head { flex-wrap: nowrap; align-items: flex-start; }
+  .wf-doc .wf-step[data-date] .wf-step-label { min-width: 0; }
+  .wf-doc .wf-step[data-date] .wf-step-num { flex-shrink: 0; }
+}
