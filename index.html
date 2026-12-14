@@ -207,60 +207,79 @@
       <div class="syllabus-section" id="weekly-schedule">
         <span class="syllabus-section-label">Weekly Schedule <span class="draft-tag">Draft</span></span>
         <div class="syllabus-body">
-          <p>Studio meets Monday and Thursday. Dates follow the CCNY Spring 2027 Academic Calendar (subject to change). Weeks are counted from W1, the week of the first class, with recess included. A study is assigned on a Monday, checked in at Thursday desk crits, and due the next Monday, where it is reviewed at the desk or pinned up. This schedule is a draft; lectures, workshops and reviews may move as the projects develop.</p>
+          <p>Studio meets Monday and Thursday. Dates follow the CCNY Spring 2027 Academic Calendar (subject to change). Weeks are counted from W1, the week of the first class, with recess included. Days are grouped by study: each heading links to the study&rsquo;s brief and gives its start and due dates. The shaded day is when the study is due and reviewed in class, and most often when the next one starts. This schedule is a draft; lectures, workshops and reviews may move as the projects develop.</p>
         </div>
-        <style>
-          .schedule-table td.week-date { display: table-cell; margin: 0; font-style: normal; }
-          .schedule-table tr.wk-start td { border-top: 1px solid var(--gray-250); }
-          .schedule-table tr.review-row td { background: var(--accent-tint); }
-          .schedule-table .st-due, .schedule-table .st-due a { color: var(--accent); font-weight: 600; }
-          .schedule-table .st-assign, .schedule-table .st-assign a { color: var(--gray-900); }
-          .schedule-table .st-work { color: var(--gray-500); }
-          .schedule-legend { font-size: 11px; margin: 10px 0 0; color: var(--gray-500); }
-          .schedule-legend span { margin-right: 14px; }
-          .draft-tag { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--alert); border: 1px solid var(--alert-line); background: var(--alert-bg); padding: 2px 6px; margin-left: 8px; vertical-align: middle; }
-        </style>
-        <p class="schedule-legend"><span style="color: var(--accent); font-weight: 600; background: var(--accent-tint); padding: 1px 4px;">Shaded: study due, reviewed in class</span><span style="color: var(--gray-900);">Assign: study handed out</span><span>Gray: work in progress</span></p>
-        <table class="schedule-table">
-          <thead>
-            <tr><th style="width: 44px;">Week</th><th style="width: 80px;">Day</th><th>In class</th><th style="width: 34%;">Studies</th></tr>
-          </thead>
+        <table class="schedule-table day-schedule">
+          <thead><tr><th>Day</th><th>In class</th></tr></thead>
           <tbody>
-            <tr class="part-header"><td colspan="4">Project 1 &middot; Move Vertically &middot; Amelia Gorman Park</td></tr>
-            <tr class="wk-start"><td class="week-num">W1</td><td class="week-date">Thu 1/28</td><td>Studio intro, P1 brief &middot; Lecture: Movement and choreography &middot; Hour SSA: community agreement</td><td><span class="st-assign">Assign <a href="/foundation-studio-2/studies/p1-terms.html">Warm-up &middot; Terms</a></span><span class="st-work">, made in class</span></td></tr>
-            <tr class="wk-start review-row"><td class="week-num">W2</td><td class="week-date">Mon 2/1</td><td>Pin-up: warm-up models &middot; Site visit, park edges &middot; Base file issued</td><td><span class="st-due"><a href="/foundation-studio-2/studies/p1-terms.html">Warm-up &middot; Terms</a> due</span> &middot; <span class="st-assign">Assign <a href="/foundation-studio-2/studies/p1-matrix.html">1.1 Matrix</a></span></td></tr>
-            <tr><td class="week-num"></td><td class="week-date">Thu 2/4</td><td>Workshop: Grasshopper, lofting sections &middot; Laser-cut training, by section (TBD) &middot; Desk crits</td><td><span class="st-work">Check in on 1.1 Matrix</span></td></tr>
-            <tr class="wk-start"><td class="week-num">W3</td><td class="week-date">Mon 2/8</td><td>Pin-up: 1.1 matrix sheets &middot; Site model build</td><td><span class="st-work">1.1 Matrix: sheet pinned up, clay begins</span></td></tr>
-            <tr><td class="week-num"></td><td class="week-date">Thu 2/11</td><td>Desk crits &middot; Site model build</td><td><span class="st-work">Check in on 1.1 Matrix clay</span></td></tr>
-            <tr class="wk-start no-class-row"><td class="week-num">W4</td><td class="week-date">Mon 2/15</td><td>College closed</td><td></td></tr>
-            <tr class="review-row"><td class="week-num"></td><td class="week-date">Thu 2/18</td><td>Desk review: 1.1 Matrix clay &middot; Site model build</td><td><span class="st-due"><a href="/foundation-studio-2/studies/p1-matrix.html">1.1 Matrix</a> due</span> &middot; <span class="st-assign">Assign <a href="/foundation-studio-2/studies/p1-fit.html">1.2 Fit</a></span></td></tr>
-            <tr class="wk-start"><td class="week-num">W5</td><td class="week-date">Mon 2/22</td><td>Lecture: Landform and tectonics &middot; Workshop: landform in Rhino</td><td><span class="st-work">Check in on 1.2 Fit</span></td></tr>
-            <tr><td class="week-num"></td><td class="week-date">Thu 2/25</td><td>Desk crits &middot; Laser cutting</td><td><span class="st-work">Check in on 1.2 Fit</span></td></tr>
-            <tr class="wk-start review-row"><td class="week-num">W6</td><td class="week-date">Mon 3/1</td><td>Desk review: 1.2 Fit inserts in the site model &middot; Site model complete</td><td><span class="st-due"><a href="/foundation-studio-2/studies/p1-fit.html">1.2 Fit</a> due</span> &middot; <span class="st-assign">Assign <a href="/foundation-studio-2/studies/p1-body.html">1.3 Body</a></span></td></tr>
-            <tr><td class="week-num"></td><td class="week-date">Thu 3/4</td><td>Workshop: sections and experiential drawings &middot; Desk crits</td><td><span class="st-work">Check in on 1.3 Body</span></td></tr>
-            <tr class="wk-start review-row"><td class="week-num">W7</td><td class="week-date">Mon 3/8</td><td>Desk review: 1.3 Body drawings and study models</td><td><span class="st-due"><a href="/foundation-studio-2/studies/p1-body.html">1.3 Body</a> due</span> &middot; <span class="st-assign">Assign <a href="/foundation-studio-2/studies/p1-proposal.html">1.4 Proposal</a></span></td></tr>
-            <tr class="no-class-row"><td class="week-num"></td><td class="week-date">Thu 3/11</td><td>No studio (Wednesday schedule)</td><td></td></tr>
-            <tr class="wk-start"><td class="week-num">W8</td><td class="week-date">Mon 3/15</td><td>Desk crits</td><td><span class="st-work">Check in on 1.4 Proposal</span></td></tr>
-            <tr><td class="week-num"></td><td class="week-date">Thu 3/18</td><td>Desk crits</td><td><span class="st-work">Check in on 1.4 Proposal</span></td></tr>
-            <tr class="wk-start review-row"><td class="week-num">W9</td><td class="week-date">Mon 3/22</td><td><strong>Midterm review</strong>, by section, guest critics</td><td><span class="st-due"><a href="/foundation-studio-2/studies/p1-proposal.html">1.4 Proposal</a> due</span></td></tr>
-            <tr class="part-header"><td colspan="4">Project 2 &middot; Move Horizontally &middot; St. Nicholas Avenue</td></tr>
-            <tr class="wk-start"><td class="week-num">W9</td><td class="week-date">Thu 3/25</td><td>Section swap &middot; Lecture: Lizzie MacWillie, J. Max Bond Center for Urban Futures, site intro &middot; Walk the avenue</td><td><span class="st-assign">Assign <a href="/foundation-studio-2/studies/p2-score.html">Warm-up &middot; Score</a></span></td></tr>
-            <tr class="wk-start review-row"><td class="week-num">W10</td><td class="week-date">Mon 3/29</td><td>Pin-up: warm-up scores &middot; Lecture: Shahab Albahar, urban forestry &middot; Form ecology teams</td><td><span class="st-due"><a href="/foundation-studio-2/studies/p2-score.html">Warm-up &middot; Score</a> due</span> &middot; <span class="st-assign">Assign <a href="/foundation-studio-2/studies/p2-ecology.html">2.1 Ecology</a></span></td></tr>
-            <tr><td class="week-num"></td><td class="week-date">Tue 3/30</td><td>Monday schedule &middot; Team research</td><td><span class="st-work">Teams work on 2.1 Ecology</span></td></tr>
-            <tr><td class="week-num"></td><td class="week-date">Thu 4/1</td><td>Team research &middot; Desk crits</td><td><span class="st-work">Check in on 2.1 Ecology</span></td></tr>
-            <tr class="wk-start review-row"><td class="week-num">W11</td><td class="week-date">Mon 4/5</td><td>Pecha kucha: ten teams, both sections</td><td><span class="st-due"><a href="/foundation-studio-2/studies/p2-ecology.html">2.1 Ecology</a> due</span> &middot; <span class="st-assign">Assign <a href="/foundation-studio-2/studies/p2-form.html">2.2 Form</a></span></td></tr>
-            <tr><td class="week-num"></td><td class="week-date">Thu 4/8</td><td>Workshop: L-system trees in Grasshopper &middot; Desk crits</td><td><span class="st-work">Check in on 2.2 Form</span></td></tr>
-            <tr class="wk-start"><td class="week-num">W12</td><td class="week-date">Mon 4/12</td><td>Pin-up: 2.2 trees and drawing systems</td><td><span class="st-work">2.2 Form: trees pinned up, planted forms begin</span></td></tr>
-            <tr><td class="week-num"></td><td class="week-date">Thu 4/15</td><td>Desk crits</td><td><span class="st-work">Check in on 2.2 Form</span></td></tr>
-            <tr class="wk-start review-row"><td class="week-num">W13</td><td class="week-date">Mon 4/19</td><td>Pin-up: 2.2 Form drawings</td><td><span class="st-due"><a href="/foundation-studio-2/studies/p2-form.html">2.2 Form</a> due</span> &middot; <span class="st-assign">Assign <a href="/foundation-studio-2/studies/p2-time.html">2.3 Time</a></span></td></tr>
-            <tr class="no-class-row"><td class="week-num"></td><td class="week-date">4/21&ndash;4/23</td><td>Spring recess</td><td><span class="st-work">Work on 2.3 Time</span></td></tr>
-            <tr class="wk-start no-class-row"><td class="week-num">W14</td><td class="week-date">4/26&ndash;4/29</td><td>Spring recess</td><td><span class="st-work">Work on 2.3 Time</span></td></tr>
-            <tr class="wk-start review-row"><td class="week-num">W15</td><td class="week-date">Mon 5/3</td><td>Desk review: 2.3 Time section series</td><td><span class="st-due"><a href="/foundation-studio-2/studies/p2-time.html">2.3 Time</a> due</span> &middot; <span class="st-assign">Assign <a href="/foundation-studio-2/studies/p2-proposal.html">2.4 Proposal</a></span></td></tr>
-            <tr><td class="week-num"></td><td class="week-date">Thu 5/6</td><td>Workshop: layout of the drawing set &middot; Desk crits</td><td><span class="st-work">Check in on 2.4 Proposal</span></td></tr>
-            <tr class="wk-start review-row"><td class="week-num">W16</td><td class="week-date">Mon 5/10</td><td><strong>Pin-up</strong>, science fair, both sections</td><td><span class="st-work">Pin up 2.4 Proposal for review</span></td></tr>
-            <tr><td class="week-num"></td><td class="week-date">Thu 5/13</td><td>Desk crits</td><td><span class="st-work">Revise 2.4 Proposal</span></td></tr>
-            <tr class="wk-start no-class-row"><td class="week-num">W17</td><td class="week-date">Mon 5/17</td><td>No classes</td><td></td></tr>
-            <tr class="review-row"><td class="week-num"></td><td class="week-date">Thu 5/20</td><td><strong>Final review</strong>, guest critics</td><td><span class="st-due"><a href="/foundation-studio-2/studies/p2-proposal.html">2.4 Proposal</a> due</span></td></tr>
+            <tr class="part-header"><td colspan="2">Project 1 &middot; Move Vertically &middot; Amelia Gorman Park</td></tr>
+            <tr class="part-note"><td colspan="2"><a href="/foundation-studio-2/studies/p1-site-model.html">Site model</a>, built by each section alongside 1.1 and 1.2, W2 to W6</td></tr>
+          </tbody>
+          <tbody class="study">
+            <tr class="study-head"><th colspan="2" scope="rowgroup"><a href="/foundation-studio-2/studies/p1-terms.html">Warm-up &middot; Terms</a> <span class="study-dates">Thu 1/28 to Mon 2/1</span></th></tr>
+            <tr data-date="2027-01-28"><td class="day"><span class="wk">W1</span>Thu 1/28</td><td>Studio intro, P1 brief &middot; Lecture: Movement and choreography &middot; Hour SSA: community agreement &middot; Warm-up models made in class</td></tr>
+            <tr class="due-row" data-date="2027-02-01"><td class="day"><span class="wk">W2</span>Mon 2/1</td><td><span class="st-due">Due: warm-up models</span> &middot; Pin-up &middot; Site visit, park edges &middot; Base file issued &middot; Start 1.1</td></tr>
+          </tbody>
+          <tbody class="study">
+            <tr class="study-head"><th colspan="2" scope="rowgroup"><a href="/foundation-studio-2/studies/p1-matrix.html">1.1 Matrix</a> <span class="study-dates">Mon 2/1 to Thu 2/18</span></th></tr>
+            <tr data-date="2027-02-04"><td class="day"><span class="wk"></span>Thu 2/4</td><td>Workshop: Grasshopper, lofting sections &middot; Laser-cut training, by section (TBD) &middot; Desk crits</td></tr>
+            <tr data-date="2027-02-08"><td class="day"><span class="wk">W3</span>Mon 2/8</td><td>Pin-up: matrix sheets &middot; Clay begins &middot; Site model build</td></tr>
+            <tr data-date="2027-02-11"><td class="day"><span class="wk"></span>Thu 2/11</td><td>Desk crits: clay &middot; Site model build</td></tr>
+            <tr class="no-class-row" data-date="2027-02-15"><td class="day"><span class="wk">W4</span>Mon 2/15</td><td>College closed</td></tr>
+            <tr class="due-row" data-date="2027-02-18"><td class="day"><span class="wk"></span>Thu 2/18</td><td><span class="st-due">Due: clay iterations</span> &middot; Desk review &middot; Site model build &middot; Start 1.2</td></tr>
+          </tbody>
+          <tbody class="study">
+            <tr class="study-head"><th colspan="2" scope="rowgroup"><a href="/foundation-studio-2/studies/p1-fit.html">1.2 Fit</a> <span class="study-dates">Thu 2/18 to Mon 3/1</span></th></tr>
+            <tr data-date="2027-02-22"><td class="day"><span class="wk">W5</span>Mon 2/22</td><td>Lecture: Landform and tectonics &middot; Workshop: landform in Rhino</td></tr>
+            <tr data-date="2027-02-25"><td class="day"><span class="wk"></span>Thu 2/25</td><td>Desk crits &middot; Laser cutting</td></tr>
+            <tr class="due-row" data-date="2027-03-01"><td class="day"><span class="wk">W6</span>Mon 3/1</td><td><span class="st-due">Due: inserts and the site model</span> &middot; Desk review, inserts set in the site model &middot; Start 1.3</td></tr>
+          </tbody>
+          <tbody class="study">
+            <tr class="study-head"><th colspan="2" scope="rowgroup"><a href="/foundation-studio-2/studies/p1-body.html">1.3 Body</a> <span class="study-dates">Mon 3/1 to Mon 3/8</span></th></tr>
+            <tr data-date="2027-03-04"><td class="day"><span class="wk"></span>Thu 3/4</td><td>Workshop: sections and experiential drawings &middot; Desk crits</td></tr>
+            <tr class="due-row" data-date="2027-03-08"><td class="day"><span class="wk">W7</span>Mon 3/8</td><td><span class="st-due">Due: drawings and study model</span> &middot; Desk review &middot; Start 1.4</td></tr>
+          </tbody>
+          <tbody class="study">
+            <tr class="study-head"><th colspan="2" scope="rowgroup"><a href="/foundation-studio-2/studies/p1-proposal.html">1.4 Proposal</a> <span class="study-dates">Mon 3/8 to Mon 3/22</span></th></tr>
+            <tr class="no-class-row" data-date="2027-03-11"><td class="day"><span class="wk"></span>Thu 3/11</td><td>No studio (Wednesday schedule)</td></tr>
+            <tr data-date="2027-03-15"><td class="day"><span class="wk">W8</span>Mon 3/15</td><td>Desk crits</td></tr>
+            <tr data-date="2027-03-18"><td class="day"><span class="wk"></span>Thu 3/18</td><td>Desk crits</td></tr>
+            <tr class="due-row" data-date="2027-03-22"><td class="day"><span class="wk">W9</span>Mon 3/22</td><td><span class="st-due">Due: proposal</span> &middot; <strong>Midterm review</strong>, by section, guest critics</td></tr>
+          </tbody>
+          <tbody>
+            <tr class="part-header"><td colspan="2">Project 2 &middot; Move Horizontally &middot; St. Nicholas Avenue</td></tr>
+          </tbody>
+          <tbody class="study">
+            <tr class="study-head"><th colspan="2" scope="rowgroup"><a href="/foundation-studio-2/studies/p2-score.html">Warm-up &middot; Score</a> <span class="study-dates">Thu 3/25 to Mon 3/29</span></th></tr>
+            <tr data-date="2027-03-25"><td class="day"><span class="wk">W9</span>Thu 3/25</td><td>Section swap &middot; Lecture: Lizzie MacWillie, J. Max Bond Center for Urban Futures, site intro &middot; Walk the avenue</td></tr>
+            <tr class="due-row" data-date="2027-03-29"><td class="day"><span class="wk">W10</span>Mon 3/29</td><td><span class="st-due">Due: scores</span> &middot; Pin-up &middot; Lecture: Shahab Albahar, urban forestry &middot; Form ecology teams &middot; Start 2.1</td></tr>
+          </tbody>
+          <tbody class="study">
+            <tr class="study-head"><th colspan="2" scope="rowgroup"><a href="/foundation-studio-2/studies/p2-ecology.html">2.1 Ecology</a> <span class="study-dates">Mon 3/29 to Mon 4/5</span></th></tr>
+            <tr data-date="2027-03-30"><td class="day"><span class="wk"></span>Tue 3/30</td><td>Monday schedule &middot; Team research</td></tr>
+            <tr data-date="2027-04-01"><td class="day"><span class="wk"></span>Thu 4/1</td><td>Team research &middot; Desk crits</td></tr>
+            <tr class="due-row" data-date="2027-04-05"><td class="day"><span class="wk">W11</span>Mon 4/5</td><td><span class="st-due">Due: team presentations</span> &middot; Pecha kucha: ten teams, both sections &middot; Start 2.2</td></tr>
+          </tbody>
+          <tbody class="study">
+            <tr class="study-head"><th colspan="2" scope="rowgroup"><a href="/foundation-studio-2/studies/p2-form.html">2.2 Form</a> <span class="study-dates">Mon 4/5 to Mon 4/19</span></th></tr>
+            <tr data-date="2027-04-08"><td class="day"><span class="wk"></span>Thu 4/8</td><td>Workshop: L-system trees in Grasshopper &middot; Desk crits</td></tr>
+            <tr data-date="2027-04-12"><td class="day"><span class="wk">W12</span>Mon 4/12</td><td>Pin-up: trees and drawing systems &middot; Planted forms begin</td></tr>
+            <tr data-date="2027-04-15"><td class="day"><span class="wk"></span>Thu 4/15</td><td>Desk crits</td></tr>
+            <tr class="due-row" data-date="2027-04-19"><td class="day"><span class="wk">W13</span>Mon 4/19</td><td><span class="st-due">Due: drawings</span> &middot; Pin-up &middot; Start 2.3</td></tr>
+          </tbody>
+          <tbody class="study">
+            <tr class="study-head"><th colspan="2" scope="rowgroup"><a href="/foundation-studio-2/studies/p2-time.html">2.3 Time</a> <span class="study-dates">Mon 4/19 to Mon 5/3</span></th></tr>
+            <tr class="no-class-row" data-date="2027-04-21"><td class="day"><span class="wk"></span>4/21&ndash;4/23</td><td>Spring recess</td></tr>
+            <tr class="no-class-row" data-date="2027-04-26"><td class="day"><span class="wk">W14</span>4/26&ndash;4/29</td><td>Spring recess</td></tr>
+            <tr class="due-row" data-date="2027-05-03"><td class="day"><span class="wk">W15</span>Mon 5/3</td><td><span class="st-due">Due: section series</span> &middot; Desk review &middot; Start 2.4</td></tr>
+          </tbody>
+          <tbody class="study">
+            <tr class="study-head"><th colspan="2" scope="rowgroup"><a href="/foundation-studio-2/studies/p2-proposal.html">2.4 Proposal</a> <span class="study-dates">Mon 5/3 to Thu 5/20</span></th></tr>
+            <tr data-date="2027-05-06"><td class="day"><span class="wk"></span>Thu 5/6</td><td>Workshop: layout of the drawing set &middot; Desk crits</td></tr>
+            <tr data-date="2027-05-10"><td class="day"><span class="wk">W16</span>Mon 5/10</td><td><strong>Pin-up</strong>, science fair, both sections</td></tr>
+            <tr data-date="2027-05-13"><td class="day"><span class="wk"></span>Thu 5/13</td><td>Desk crits</td></tr>
+            <tr class="no-class-row" data-date="2027-05-17"><td class="day"><span class="wk">W17</span>Mon 5/17</td><td>No classes</td></tr>
+            <tr class="due-row" data-date="2027-05-20"><td class="day"><span class="wk"></span>Thu 5/20</td><td><span class="st-due">Due: proposal</span> &middot; <strong>Final review</strong>, guest critics</td></tr>
           </tbody>
         </table>
       </div>

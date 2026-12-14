@@ -81,3 +81,96 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+// ── Calendar panel: shows the syllabus's weekly schedule on every page.
+// index.html holds the only copy; it is loaded the first time the panel opens. ──
+document.addEventListener('DOMContentLoaded', () => {
+  const SYLLABUS = '/foundation-studio-2/index.html';
+  const root = document.documentElement;
+  const isWide = () => window.innerWidth >= 1280;   // same width as the CSS that shifts the page
+
+  const toggle = document.createElement('button');
+  toggle.id = 'cal-toggle';
+  toggle.type = 'button';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', 'cal-panel');
+  toggle.innerHTML = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12v10.5H2zM2 6.5h12M5 1.5v3M11 1.5v3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Calendar';
+
+  const panel = document.createElement('aside');
+  panel.id = 'cal-panel';
+  panel.setAttribute('aria-label', 'Course calendar');
+  panel.innerHTML = '<div class="cal-bar">Calendar<button type="button" aria-label="Close calendar">&times;</button></div><div class="cal-body"></div>';
+  document.body.append(toggle, panel);
+  const body = panel.querySelector('.cal-body');
+  const close = panel.querySelector('button');
+
+  const pad = n => String(n).padStart(2, '0');
+  const now = new Date();
+  const today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+
+  // During the semester, mark the first class from today on
+  function markNext(table) {
+    const days = [...table.querySelectorAll('tr[data-date]:not(.no-class-row)')];
+    if (!days.length || today < days[0].dataset.date) return;
+    const next = days.find(r => r.dataset.date >= today);
+    if (!next) return;
+    next.classList.add('next-class');
+    const tag = document.createElement('span');
+    tag.className = 'next-tag';
+    tag.textContent = next.dataset.date === today ? 'Today' : 'Next class';
+    next.cells[0].append(tag);
+  }
+
+  const local = document.querySelector('.day-schedule');
+  if (local) markNext(local);
+
+  let loaded = false;
+  async function load() {
+    if (loaded) return;
+    loaded = true;
+    try {
+      let table;
+      if (local) {
+        table = local.cloneNode(true);
+      } else {
+        const res = await fetch(SYLLABUS, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(res.status);
+        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+        table = document.importNode(doc.querySelector('.day-schedule'), true);
+        markNext(table);
+      }
+      const here = [...table.querySelectorAll('.study-head a')]
+        .find(a => a.getAttribute('href') === location.pathname);
+      if (here) {
+        here.setAttribute('aria-current', 'page');
+        here.closest('tbody').classList.add('current-study');
+      }
+      body.replaceChildren(table);
+      // Open at the next class, or before the semester at this page's study
+      const target = table.querySelector('.next-class') || table.querySelector('.current-study');
+      if (target) panel.scrollTop += target.getBoundingClientRect().top - panel.getBoundingClientRect().top - 110;
+    } catch (e) {
+      loaded = false;
+      body.innerHTML = '<p class="cal-msg">The calendar did not load. <a href="' + SYLLABUS + '#weekly-schedule">See it in the syllabus</a>.</p>';
+    }
+  }
+
+  function setOpen(open) {
+    root.classList.toggle('cal-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) load();
+  }
+  // Wide screens remember the choice from page to page
+  function choose(open) {
+    setOpen(open);
+    if (isWide()) try { localStorage.setItem('cal-open', open ? '1' : '0'); } catch (e) {}
+    (open ? close : toggle).focus({ preventScroll: true });
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 260);
+  }
+  toggle.addEventListener('click', () => choose(true));
+  close.addEventListener('click', () => choose(false));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && root.classList.contains('cal-open')) choose(false);
+  });
+  try { if (isWide() && localStorage.getItem('cal-open') === '1') setOpen(true); } catch (e) {}
+});

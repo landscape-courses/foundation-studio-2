@@ -479,3 +479,69 @@ summary.ann-week-head::after {
 summary.ann-week-head:hover .ann-week-num { color: var(--accent); }
 .ann-agenda { margin-top: 6px; }
 .ann-agenda .ann-break { color: var(--gray-400); font-style: italic; }
+
+/* ── Weekly schedule by study (index.html): one tbody per study, its heading holds the link.
+   The calendar panel shows the same table. ── */
+.draft-tag { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--alert); border: 1px solid var(--alert-line); background: var(--alert-bg); padding: 2px 6px; margin-left: 8px; vertical-align: middle; }
+.day-schedule { margin-top: 16px; }
+.day-schedule thead th:first-child { width: 118px; }
+.day-schedule .day { font-family: var(--font-mono); font-size: 10px; line-height: 1.8; color: var(--gray-600); white-space: nowrap; }
+.day-schedule .wk { display: inline-block; width: 30px; color: var(--gray-500); }
+.day-schedule .part-header td { background: var(--gray-900); color: #fff; }
+.day-schedule .part-note td { color: var(--gray-600); }
+.day-schedule .study-head th {
+  font-family: var(--font-sans); font-size: 14px; font-weight: 700; letter-spacing: 0; text-transform: none;
+  padding: 20px 10px 6px; border-bottom: 1px solid var(--gray-400);
+}
+.day-schedule a { color: var(--accent); text-decoration: underline; text-decoration-color: var(--accent-soft); text-underline-offset: 3px; }
+.day-schedule a:hover { text-decoration-color: currentColor; }
+.day-schedule .study-dates { font-family: var(--font-mono); font-size: 10px; font-weight: 400; color: var(--gray-500); margin-left: 8px; white-space: nowrap; }
+.day-schedule .due-row td { background: var(--accent-tint); }
+.day-schedule .st-due { color: var(--accent); font-weight: 700; }
+.day-schedule .next-class td { border-top: 2px solid var(--gray-900); border-bottom: 2px solid var(--gray-900); }
+.day-schedule .next-tag { display: block; font-size: 9px; font-weight: 700; text-transform: uppercase; color: var(--gray-900); }
+
+/* ── Calendar panel: nav.js adds the tab and the panel to every page. The closed tab fits
+   the page's right padding. Wide screens shift the page; narrower ones are overlaid. ── */
+:root { --cal-w: 380px; }
+#cal-toggle {
+  position: fixed; top: 14px; right: 0; z-index: 150;
+  display: flex; align-items: center; gap: 8px; writing-mode: vertical-rl;
+  padding: 14px 7px; background: var(--accent); color: #fff;
+  border: 0; border-radius: 6px 0 0 6px; cursor: pointer;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; line-height: 1;
+}
+#cal-toggle:hover { background: var(--accent-dark); }
+#cal-toggle svg { width: 14px; height: 14px; }
+#cal-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; width: var(--cal-w); z-index: 250;
+  background: #fff; border-left: 1px solid var(--gray-250); overflow-y: auto; overscroll-behavior: contain;
+  visibility: hidden; transform: translateX(100%);
+  transition: transform 0.25s ease, visibility 0.25s;
+}
+.cal-open #cal-panel { visibility: visible; transform: none; transition: transform 0.25s ease; }
+.cal-open #cal-toggle { visibility: hidden; }
+.cal-bar {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between;
+  height: 52px; padding: 0 10px 0 16px; background: #fff; border-bottom: 1px solid var(--gray-200);
+  font-size: 15px; font-weight: 700;
+}
+.cal-bar button { width: 36px; height: 36px; border: 0; background: none; font-size: 24px; line-height: 1; color: var(--gray-700); cursor: pointer; }
+.cal-bar button:hover { color: var(--accent); }
+.cal-body { padding: 0 6px 40px; }
+.cal-body .cal-msg { padding: 16px 10px; font-size: 13px; }
+.cal-body .day-schedule { margin-top: 0; font-size: 12px; }
+.cal-body .day-schedule thead { display: none; }
+.cal-body .day-schedule .day { width: 112px; }
+.cal-body .current-study .study-head th { border-left: 4px solid var(--accent); }
+@media (min-width: 1280px) {
+  .nav-ready #main-content { transition: margin-left 0.25s ease, margin-right 0.25s ease; }
+  .cal-open #main-content { margin-right: var(--cal-w); }
+}
+@media (max-width: 768px) {
+  #cal-toggle { right: 14px; height: 40px; writing-mode: horizontal-tb; padding: 0 12px; border-radius: 6px; }
+  #cal-panel { width: 100%; border-left: 0; }
+  .cal-open #nav-toggle { display: none; }
+  .cal-open body { overflow: hidden; }
+}
+@media print { #cal-toggle, #cal-panel { display: none; } .cal-open #main-content { margin-right: 0; } }

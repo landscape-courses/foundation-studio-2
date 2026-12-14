@@ -60,6 +60,9 @@ status, steps and what done means.
 - Pages are topic-named: `lectures/`, `workshops/`, `projects/` (studio briefs).
 
 ## Syllabus (`index.html`)
+- The weekly schedule is the only copy of the calendar: the Calendar panel on every page (`nav.js`)
+  reads it from there. One `tbody.study` per study, whose heading holds the only link to its page;
+  one row per class day with `data-date`, and a handoff day sits with the study that is due.
 - Course-specific slots still read `[TODO: …]`; `grep -n TODO index.html` lists them.
 - Policy prose is LAAR 61400's, verbatim: Support of Program Mission, Grading Criteria and scale,
   Classroom Expectations with the Agentic AI stance, Support Resources, the footer, in LAAR 61400's
