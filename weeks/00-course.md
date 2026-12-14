@@ -19,13 +19,13 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   needed? Also open: whether the strip's position is fixed or each student's own, and class size
   (sheets: about 6 to 8 per student against the 120 bought).
 - 2026-12-14, Zihao via Claude: shaded items on the study pages (`.st-ask`) are proposals. To decide:
-  1. P2 scales: corridor plan 1" = 100' draft, 1" = 50' final (about 90" long, length estimated);
-     planted forms and key moments 1" = 20' in plan, 1" = 8' in section.
-  2. Laser: inserts are approved Thu 2/25 and due Mon 3/1, roughly 15 hours of cutting; book shop time.
-  3. Clay: 27 lb bought for 19 students making three iterations each; likely short.
-  4. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
-  5. The ten ecology topics (2.1).
+  1. Laser: inserts are approved Thu 2/25 and due Mon 3/1, roughly 15 hours of cutting; book shop time.
+  2. Clay: 27 lb bought for 19 students making three iterations each; likely short.
+  3. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
+  4. The ten ecology topics (2.1).
 ## Decided
+- P2 drawing scales: corridor plan and score 1" = 100' in draft and 1" = 50' in the final; planted forms,
+  the forest patch and key moments 1" = 20' in plan and 1" = 8' in section. (2026-12-14, Zihao)
 - Each study page has an entry for every class day by date and weekday, explaining in plain prose what to
   bring, what the desk crit discusses and its focus. Work is brought to the desk; the course has no shared
   studio folder. (2026-12-14, Zihao)
