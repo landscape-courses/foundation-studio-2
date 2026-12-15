@@ -35,15 +35,15 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   material. (2026-12-15, Zihao)
 - 1.1 is one matrix per student. Each student makes three terms in the warm-up, picks one on
   Mon 2/1, and changes it along two axes. Thu 2/4 is the workshop, where we demonstrate examples and
-  students pick their axes, with no desk crits. The matrix is 3 x 3, at most 3 x 4. It ends with one refined
-  model in Rhino, printed as isometrics, and a hand-sketched section, due Thu 2/11. The isometrics are scaleless. The
-  section is at 1" = 40' with a figure to check the scale. The form is fitted to the site in 1.2 Fit. Clay is optional for the matrix or for the whole study, with isometric
-  photographs in place of the Rhino isometrics. (2026-12-15, Zihao)
+  students pick their axes, with no desk crits. The matrix is 3 x 3, at most 3 x 4. The matrix
+  is the design toolkit: students use its forms to come up with one design for the whole site, made as a model at 1" = 40'
+  (7.5" x 6") in clay or as a study model, and described with sections. Due Thu 2/11. They model it in Rhino for 1.2 Fit.
+  The matrix itself can be made in clay. (2026-12-15, Zihao)
 - The warm-up runs Thu 1/28 to Mon 2/1. The site model is assigned on Thu 1/28, and students make three quick
   models in class. On Mon 2/1 they bring the three terms in clay, which can be scaleless, and pick one to develop
   in 1.1 Matrix. The site visit comes toward the end of that class. (2026-12-15, Zihao)
 - In 1.2 Fit the form is stretched over the full 300 x 240 ft site in Rhino with the Grasshopper file, and each student
-  cuts their section's half from it as the insert. Forms are modeled 5 wide (up the hill) by 4 from Mon 2/8, on flat ground or on a
+  cuts their section's half from it as the insert. Forms are modeled 5 wide (up the hill) by 4, on flat ground or on a
   1 in 3 slope to keep level areas level. (2026-12-15, Zihao)
 - 1.2 Fit runs Thu 2/11 to Mon 3/1, with the Rhino workshop on Thu 2/18 and a full week to make the
   insert. Each student chooses one way to make it: laser-cut chipboard, clay or 3D print. Inserts are due
