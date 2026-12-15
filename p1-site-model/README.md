@@ -1,40 +1,28 @@
 # P1 site model: Amelia Gorman Park
 
-Base maps, source data and 3D models for the two P1 chipboard pancake models.
+Base maps, source data, the Rhino site file and the form-blending script for P1.
 This file is the source of truth for model specs; tasks and emails point here.
 
-## Specs (revised 2026-11-09, Zihao)
+## Specs
 - **Scale:** 1" = 20' (1:240).
 - **Layers:** one 1 ft contour per board, 0.05" thick. The vertical scale is true.
-- **Size:** 30" × 30", covering 600 ft square, about 120 ft (half a block) of context around the park.
-  Elevation 76 → 200 ft in the frame: 125 layers, about 6.3" tall.
-- **Laser bed:** 17.5" × 31.5". Each layer is cut as two 15" × 30" halves joined on one straight seam,
-  in the same place on every layer.
+- **Frame:** 22" × 22" (440 ft), turned 29° to follow the park and split at the middle into a north and a south half.
+  Elevation 76 to 197 ft in the frame: 121 layers, about 6" tall.
+- **Notch and insert:** 15" × 6" (300 × 120 ft) in each half, open at the cut line. Coordinates and diagrams:
+  `scripts/model_diagrams.py`.
+- **Laser bed:** 17.5" × 31.5".
 - **Material:** Blick All-Purpose Chipboard, 14-ply, 0.05", 28" × 44", item 13115-2226,
   https://www.dickblick.com/items/chipboard-28-x-44-x-14-ply/ ($2.14 at 25+).
-- **Park:** about 82 → 192 ft (110 ft rise). Its footprint is about 18" at scale.
+- **Park:** about 82 → 192 ft (110 ft rise).
 
 **Order for both models** (purchased, from the studio's $1,000 materials fund):
 
 | Item | Qty | Cost |
 |---|---|---|
-| Chipboard, 28" × 44", item 13115-2226 | 120 sheets (about 56 per model plus waste) | $256.80 |
+| Chipboard, 28" × 44", item 13115-2226 | 120 sheets (about 110 for both halves and the inserts) | $256.80 |
 | Elmer's Glue-All, 16 oz, item 23886-1006 | 8 bottles (beads and dots, not a full spread) | $58.40 |
 | Van Aken Plastalina, 4.5 lb, ivory, item 33268-1095 | 6 blocks (27 lb) | $106.62 |
 | **Total** before tax and shipping | | **$421.82** |
-
-**Notch and inserts (2026-12-14, Zihao; replaces the 8" void below):** 15" × 6" per half, each half a U-shaped
-model open at the cut line. Coordinates and diagrams: `scripts/model_diagrams.py`.
-
-**Void and inserts:**
-- **Void:** an 8" × 8" square (160 ft) inside the park, centered on it and rotated to its long edge (151°, i.e. 29° off the frame). Drawn by `scripts/draw_void.py` on `base-map/gorman_void_30in.svg`, which prints its corners for Rhino.
-  Set 2026-11-24 (Zihao). It covers the middle of the slope, and its exact
-  position is set in Rhino from the park edges. (At this scale a 6" void covers 120 ft, half the slope;
-  a 12" void covers the whole slope but takes about 16 lb of clay and cannot be printed in one piece.)
-- **Datum:** the void floor is the top of the base board. Inserts sit flush.
-- **Inserts:** oil-based plasticine (Van Aken / Chavant NSP), which is reusable and keeps its size.
-  Students fill the insert with scrap, foam or chipboard and sculpt only the top ½" in clay, about 2 lb each.
-  The 27 lb order plus leftover clay covers the class. An 8" insert fits a 10" 3D-printer bed.
 
 ## Sources
 - **Elevation:** USGS 3DEP 1 m DEM, from the `3DEPElevation` ImageServer `exportImage` endpoint, fetched 2026-11-04.
@@ -50,9 +38,32 @@ model open at the cut line. Coordinates and diagrams: `scripts/model_diagrams.py
 - `scripts/base_map.py <size> [ft_per_in] [interval_ft] [rot_deg]`: regenerates the maps, the data and the sheet estimate.
   Current set: `base_map.py 22 20 1 29`, a 22" (440 ft) frame turned 29° so its edges follow the park. Rotated outputs
   carry `_rot29` and use local feet with the origin at the frame center; `data/dem_local_22in_rot29.npy` is the frame's
-  1 ft elevation grid (row 0 = bottom). The 30" north-up set and the void map stay until the model option is chosen. Run it with the `workflows/osm-map` venv from `workflows/osm-map/`,
+  1 ft elevation grid (row 0 = bottom). The 30" north-up set is an earlier version. Run it with the `workflows/osm-map` venv from `workflows/osm-map/`,
   so osmnx reuses its OSM cache there.
-- `3d/`: Rhino model, cut sheets, insert template. See [tasks/p1-rhino-model.md](../tasks/p1-rhino-model.md).
+- `3d/gorman_site_22in.3dm`: the Rhino base file for students. Feet, real size, in the local frame above. Every layer is
+  locked except `my_form`. `contours_1ft` holds one line per contour at its true elevation, with the 10 ft lines dark and heavy.
+  Contour pieces under 10 ft long are left out as survey noise. Building heights are placeholders.
+  Written and checked by `scripts/build_3dm.py`.
+- `3d/blend_form.gh`: Grasshopper definition that sets a student's form into the slope (Rhino 8).
+  `3d/blend_form.py` is its script; `scripts/build_gh.py` writes the `.gh` from it, so run that after editing the script.
+- Cut sheets and insert template: still to make, see [tasks/p1-rhino-model.md](../tasks/p1-rhino-model.md).
+
+## Blend a form into the slope (students)
+1. Open `gorman_site_22in.3dm` in Rhino 8, then open `blend_form.gh` in Grasshopper.
+2. Put your form on the layer `my_form`, at any size and place. Or wire your loft into the box "or wire your loft or a SubD
+   in here". For a SubD, right-click that box and choose Set one Geometry. Use one way at a time.
+3. Set **Half** to 0 for north or 1 for south.
+4. Settle **Size** first, then **Rotation**, the two **Move** sliders and **Height**.
+5. Switch **Follow the hill** off and on. Off, the form keeps its own shape and cuts into the hill. On, its height is added to the slope.
+6. Change **Blend width** until the form meets the ground well. Read the slope colors, the blue flow lines and the report.
+7. To see the result clearly, hide the layers `terrain`, `contours_1ft` and `my_form`, and show `terrain_north_notch_open` or
+   `terrain_south_notch_open`. Use the Shaded display.
+8. When the form is settled, turn on **Draw 1 ft contours**. Right-click an output to bake it.
+9. To 3D print, turn on **Make print solid**, bake it and scale the copy by 1.27. Export it as STL and read it in the slicer as
+   millimeters; that is 1" = 20'. The insert is 15" long, so split it to fit the printer.
+
+If Grasshopper is wired by hand: add a Python 3 Script component, paste `blend_form.py`, and name the inputs and outputs as the
+note at its top lists them. Set `Form` to List Access.
 
 ## Scoping log (2026-11-04, Zihao + Claude)
 This is how the specs were reached. The outcome is in the Specs section above.
