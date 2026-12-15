@@ -19,8 +19,9 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   needed? Also open: whether the strip's position is fixed or each student's own, and class size
   (sheets: about 6 to 8 per student against the 120 bought).
 - 2026-12-14, Zihao via Claude: shaded items on the study pages (`.st-ask`) are proposals. To decide:
-  1. Laser: 19 inserts take about 30 hours (1.6 each), approved Mon 2/22 and due Mon 3/1; book the shop.
-  2. Clay: 27 lb bought for 19 students making three warm-up models each, and some choosing clay for 1.1; check that it is enough.
+  1. Laser and 3D printers: 19 laser-cut inserts would take about 30 hours (1.6 each), fewer if some are clay or
+     3D printed; approved Mon 2/22 and due Mon 3/1; book the shop. Check the printer bed against the 15" insert.
+  2. Clay: 27 lb bought for 19 students making three warm-up models each, and some choosing clay for 1.1 or for the insert; check that it is enough.
   3. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
   4. The ten ecology topics (2.1).
 ## Decided
@@ -33,7 +34,8 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
 - The warm-up runs Thu 1/28 to Mon 2/1. The site model is assigned on Thu 1/28, and students make three quick
   models in class. On Mon 2/1 they bring the three terms in clay, which can be scaleless, and pick one to develop
   in 1.1 Matrix. The site visit comes toward the end of that class. (2026-12-15, Zihao)
-- 1.2 Fit runs Thu 2/11 to Mon 3/1, with the Rhino workshop on Thu 2/18 and a full week for the laser. Inserts and
+- 1.2 Fit runs Thu 2/11 to Mon 3/1, with the Rhino workshop on Thu 2/18 and a full week to make the
+  insert. Each student chooses one way to make it: laser-cut chipboard, clay or 3D print. Inserts and
   the site model are both due Mon 3/1. 1.3 Interaction runs Mon 3/1 to Mon 3/8, with desk crits on Thu 3/4: two or three hand sketches at 1" = 8', with at least one plan and one section.
   They are rough and meant to ask questions. (2026-12-15, Zihao)
 - Body and water run through both projects. 1.3 is named Interaction: what happens where the two meet, at
@@ -49,7 +51,7 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   studio folder. (2026-12-14, Zihao)
 - Site model combines Options A and B (`_prep/model-options/`). The 22" frame is split at its
   middle: each section builds one half as a U-shaped group model, open toward the cut line, whose
-  notch is the void. Each student laser-cuts a section-model insert that plugs into that notch. The
+  notch is the void. Each student makes a section-model insert that plugs into that notch. The
   section keeps the team build; the student keeps a section model; half a model per section saves
   chipboard and laser time. The notch and insert are 15" x 6", roughly the park
   boundary within each half, squared off; inserts and both halves take about 110 of the 120 sheets. The sections are named Shahab section and Zihao
