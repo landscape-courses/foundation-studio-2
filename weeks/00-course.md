@@ -28,8 +28,8 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
 - 1.1 is one matrix per student. Each student makes three terms in the warm-up, picks one on
   Mon 2/1, and changes it along two axes. Thu 2/4 is the workshop, where we demonstrate examples and
   students pick their axes, with no desk crits. The matrix is 3 x 3, at most 3 x 4. It ends with one refined
-  model in Rhino, printed as isometrics, and a hand-sketched section, due Thu 2/11. Both are scaleless: the form
-  gets its scale and its site in 1.2 Fit. Clay is optional for the matrix or for the whole study, with isometric
+  model in Rhino, printed as isometrics, and a hand-sketched section, due Thu 2/11. The isometrics are scaleless. The
+  section is at 1" = 40' with a figure to check the scale. The form is fitted to the site in 1.2 Fit. Clay is optional for the matrix or for the whole study, with isometric
   photographs in place of the Rhino isometrics. (2026-12-15, Zihao)
 - The warm-up runs Thu 1/28 to Mon 2/1. The site model is assigned on Thu 1/28, and students make three quick
   models in class. On Mon 2/1 they bring the three terms in clay, which can be scaleless, and pick one to develop
