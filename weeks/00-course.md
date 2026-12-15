@@ -31,8 +31,10 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
 - The warm-up models are made, discussed and due in class on Thu 1/28. Mon 2/1 starts
   with 30 minutes to assign and discuss the site model, then the site visit for site photos. It opens 1.1 Matrix.
   (2026-12-14, Zihao)
-- 1.2 Fit inserts are due Thu 3/4, to give the laser a full week. The site model stays due Mon 3/1, and 1.3 Body
+- 1.2 Fit inserts are due Thu 3/4, to give the laser a full week. The site model stays due Mon 3/1, and 1.3 Interaction
   runs Thu 3/4 to Mon 3/8, starting from the Rhino model, with one draft section on Thu 3/4. (2026-12-14, Zihao)
+- Body and water run through both projects. 1.3 is named Interaction: what happens where the two meet, at
+  1" = 8'. (2026-12-14, Zihao)
 - P1 asks whose body is moving, as well as how, and follows how water moves through the same ground. Both
   run through every P1 study. Each student decides whose body to follow. (2026-12-14, Zihao)
 - P2 drawing scales: corridor plan and score 1" = 100' in draft and 1" = 50' in the final; planted forms,
