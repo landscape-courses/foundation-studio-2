@@ -1,34 +1,30 @@
 #! python 3
 """BLEND FORM: set your landform into the slope of Amelia Gorman Park.
 
+The site (300 x 240 ft) is treated as a void: the old ground inside it is not used.
 Draw your form on the site, or anywhere else at any size. The script stretches it to
-fill the whole site (300 x 240 ft) and reads heights on a grid of points.
+fill the void and joins it to the terrain around the void.
 
-How the form meets the ground without a step at the edge:
-  1. Stretch a smooth sheet between the four edges of the form, and another between the
-     four edges of the existing ground.
+How the form meets the terrain without a step:
+  1. Stretch a smooth sheet between the four edges of the void, at the height of the
+     terrain around it. Stretch another between the four edges of the form.
   2. The relief is how far the form rises or dips from its own sheet. At the edges it is 0.
-  3. Set that relief on the ground's sheet. Any difference in height between the form and
-     the ground at the edges is now spread over the whole site, so no terrace is left.
-  4. Close to the edge, ease into the existing ground, so the slopes meet as well.
+  3. Set that relief on the first sheet. Any difference in height between the form and
+     the terrain at the edges is now spread over the whole site, so no terrace is left.
+  4. Close to the edge, bend the form a little so it leaves at the slope of the terrain outside.
 Each point has one height, so the form cannot have overhangs. Everything is in feet.
 
 INPUTS
-  Terrain        existing ground (mesh)
+  Terrain        the terrain around the site (mesh)
   Site           outline of the full site (closed curve)
   LayerForm      your landform from the layer my_form (surface, polysurface or mesh)
   WiredForm      your landform from Grasshopper. If something is wired here, it is used
                  and the layer is ignored.
   Area           what to show: 0 the full site, 1 the north insert, 2 the south insert.
                  An insert is your full design cut along the cut line.
-  Rotation       turn the form before it is fitted, in degrees
   VerticalScale  1 keeps the form's relief. 0.5 is half as high and deep, 2 is twice.
   Raise          lift (+) or sink (-) the middle of the site, in feet. It fades to 0 at the edges.
-  Grid           distance between grid points, in feet (2 works well)
-  EdgeEase       how far from the edge the ground eases into the form, in feet (10 works well;
-                 a wide ease brings a terrace back)
-  FollowHill     False: the form replaces the hill.
-                 True:  the form's relief is added to the hill, so its bumps and walls stay.
+  EdgeBend       how far from the edge the form bends to meet the slope outside, in feet
   Contours       True draws the 1 ft contours. Turn it on last.
   MakeSolid      True makes a closed solid for 3D printing
 
@@ -40,6 +36,8 @@ import math
 import System
 import Rhino.Geometry as rg
 from scriptcontext import sticky
+
+GRID = 2        # distance between the points where heights are read, in feet. Smaller is finer and slower.
 
 
 def get_shape(item):
@@ -76,10 +74,9 @@ def to_mesh(shapes):
     return whole
 
 
-def fit(form, rotation, box):
-    """Turn the form, then stretch it to fill the site on plan. Its lowest point goes to 0."""
+def fit(form, box):
+    """Stretch the form to fill the site on plan. Its lowest point goes to 0."""
     fitted = form.DuplicateMesh()
-    fitted.Transform(rg.Transform.Rotation(math.radians(rotation), rg.Vector3d.ZAxis, rg.Point3d.Origin))
     b = fitted.GetBoundingBox(True)
     sx = (box.Max.X - box.Min.X) / (b.Max.X - b.Min.X)
     sy = (box.Max.Y - box.Min.Y) / (b.Max.Y - b.Min.Y)
@@ -125,7 +122,8 @@ def fill_gaps(xs, ys, z):
 def stretch_sheet(xs, ys, z):
     """A smooth sheet held at the heights of the four edges, like a soap film on a wire frame.
     Every inner point is moved, again and again, to the average of its four neighbors.
-    This runs on a coarser grid (about 6 ft) to be quick, then fills in the points between."""
+    Only the edge heights in z are used. It is worked out on a coarse grid (about 6 ft)
+    first, which is quick, and then polished on the full grid."""
     nx, ny = len(xs), len(ys)
     mx = min(nx, max(3, round((xs[-1] - xs[0]) / 6) + 1))
     my = min(ny, max(3, round((ys[-1] - ys[0]) / 6) + 1))
@@ -152,7 +150,43 @@ def stretch_sheet(xs, ys, z):
             while cols[a + 1] < i: a += 1
             u = (i - cols[a]) / (cols[a + 1] - cols[a])
             out.append(line[a] * (1 - u) + line[a + 1] * u)
+
+    for k in range(nx * ny):                            # back to the exact heights along the edges
+        if k % nx in (0, nx - 1) or k // nx in (0, ny - 1):
+            out[k] = z[k]
+    for _ in range(20):
+        for j in range(1, ny - 1):
+            for k in range(j * nx + 1, j * nx + nx - 1):
+                out[k] = (out[k - 1] + out[k + 1] + out[k - nx] + out[k + nx]) / 4
     return out
+
+
+def smooth(values, reach=5):
+    """Average each value with its neighbors."""
+    return [sum(values[max(0, k - reach):k + reach + 1]) / len(values[max(0, k - reach):k + reach + 1])
+            for k in range(len(values))]
+
+
+def bend_edges(xs, ys, z, outside, reach):
+    """Bend the ground near each edge so that it leaves at the slope of the terrain outside.
+    outside holds the slope into the site, for each point along each edge."""
+    nx, ny = len(xs), len(ys)
+    dx, dy = xs[1] - xs[0], ys[1] - ys[0]
+    new = list(z)
+    #        edge      first point     to the next  to the inside  step  count
+    sides = {"left":   (0,             nx,          1,             dx,   ny, dy),
+             "right":  (nx - 1,        nx,          -1,            dx,   ny, dy),
+             "bottom": (0,             1,           nx,            dy,   nx, dx),
+             "top":    ((ny - 1) * nx, 1,           -nx,           dy,   nx, dx)}
+    for side, (first, nxt, inward, step, count, spacing) in sides.items():
+        edge = [first + n * nxt for n in range(count)]
+        turn = smooth([o - (z[k + inward] - z[k]) / step for o, k in zip(outside[side], edge)])
+        for n, k in enumerate(edge):
+            t = max(-0.5, min(0.5, turn[n])) * ease(min(n, count - 1 - n) * spacing, 2 * reach)   # fades at corners
+            for m in range(1, int(reach / step) + 1):
+                d = m * step
+                new[k + m * inward] += t * d * (1 - d / reach) ** 2
+    return new
 
 
 def grid_mesh(xs, ys, heights):
@@ -237,72 +271,78 @@ def solid_mesh(xs, ys, heights, bottom):
     return mesh
 
 
-def run(Terrain, Site, Forms, Area, Rotation, VerticalScale, Raise, Grid, EdgeEase,
-        FollowHill=False, Contours=False, MakeSolid=False):
+def run(Terrain, Site, Forms, Area, VerticalScale, Raise, EdgeBend,
+        Contours=False, MakeSolid=False):
     notes = []
     box = Site.GetBoundingBox(True)
     width, depth = box.Max.X - box.Min.X, box.Max.Y - box.Min.Y
 
     # 1. the grid: outer points sit on the site outline, and the middle row on the cut line
-    nx = max(2, round(width / max(Grid, 1))) + 1
-    ny = 2 * max(1, round(depth / 2 / max(Grid, 1))) + 1
+    nx = max(2, round(width / GRID)) + 1
+    ny = 2 * max(1, round(depth / 2 / GRID)) + 1
     xs = [box.Min.X + width * i / (nx - 1) for i in range(nx)]
     ys = [box.Min.Y + depth * j / (ny - 1) for j in range(ny)]
     points = [(x, y) for y in ys for x in xs]
 
-    # 2. the existing ground and its sheet. Outer points are read a hair inside, where the mesh is
-    def read_all(mesh):
-        read = height_reader(mesh)
-        return [read(min(max(x, xs[0] + 0.001), xs[-1] - 0.001), min(max(y, ys[0] + 0.001), ys[-1] - 0.001))
-                for x, y in points]
-
+    # 2. the terrain around the void: its height along the edges, and its slope just outside them
     key = [Terrain.DataCRC(0), Site.DataCRC(0), nx, ny]
 
-    def read_ground():
-        z = read_all(Terrain)
-        if None in z:
-            raise ValueError("The site reaches past the terrain. Check the Terrain and Site inputs.")
-        return z, stretch_sheet(xs, ys, z)
-    ground, ground_sheet = remember("ground", key, read_ground)
+    def read_around():
+        read = height_reader(Terrain)
 
-    # 3. fit the form to the site, and find its relief: its height above its own sheet
+        def at(x, y, out=0.001):                        # a hair outside the edge, where the mesh is
+            x = x - out if x == xs[0] else x + out if x == xs[-1] else x
+            y = y - out if y == ys[0] else y + out if y == ys[-1] else y
+            h = read(x, y)
+            if h is None:
+                raise ValueError("No terrain next to the site. Check the Terrain and Site inputs.")
+            return h
+        edge = [at(x, y) if x in (xs[0], xs[-1]) or y in (ys[0], ys[-1]) else 0.0 for x, y in points]
+        outside = {"left": [(at(xs[0], y) - read(xs[0] - 6, y)) / 6 for y in ys],
+                   "right": [(at(xs[-1], y) - read(xs[-1] + 6, y)) / 6 for y in ys],
+                   "bottom": [(at(x, ys[0]) - read(x, ys[0] - 6)) / 6 for x in xs],
+                   "top": [(at(x, ys[-1]) - read(x, ys[-1] + 6)) / 6 for x in xs]}
+        return stretch_sheet(xs, ys, edge), outside
+    sheet, outside = remember("terrain", key, read_around)
+
+    # 3. fit the form to the void, and find its relief: its height above its own sheet
     def read_relief():
-        fitted, sx, sy = fit(to_mesh(Forms), Rotation, box)
-        z = read_all(fitted)
+        fitted, sx, sy = fit(to_mesh(Forms), box)
+        read = height_reader(fitted)
+        z = [read(x, y) for x, y in points]
         if all(h is None for h in z):
             raise ValueError("The form has no area when seen from above.")
         z = fill_gaps(xs, ys, z)
         return [h - s for h, s in zip(z, stretch_sheet(xs, ys, z))], sx, sy
-    relief, sx, sy = remember("form", key + [Rotation] + [f.DataCRC(0) for f in Forms], read_relief)
+    relief, sx, sy = remember("form", key + [f.DataCRC(0) for f in Forms], read_relief)
 
-    # 4. the switch: set the relief on the hill itself, or on the smooth sheet that replaces it
-    under = ground if FollowHill else ground_sheet
+    # 4. put the relief on the sheet, and lift or sink the middle
+    mid_x = [ease(min(x - xs[0], xs[-1] - x), width / 2) for x in xs]
+    mid_y = [ease(min(y - ys[0], ys[-1] - y), depth / 2) for y in ys]
+    new = [s + VerticalScale * h + Raise * mid_x[k % nx] * mid_y[k // nx]
+           for k, (s, h) in enumerate(zip(sheet, relief))]
 
-    # 5. put it together
-    across = [min(x - xs[0], xs[-1] - x) for x in xs]   # distance to the nearest edge
-    along = [min(y - ys[0], ys[-1] - y) for y in ys]
-    edge_x, edge_y = [ease(d, EdgeEase) for d in across], [ease(d, EdgeEase) for d in along]
-    mid_x, mid_y = [ease(d, width / 2) for d in across], [ease(d, depth / 2) for d in along]
-    new = []
-    for k, g in enumerate(ground):
-        i, j = k % nx, k // nx
-        target = under[k] + VerticalScale * relief[k] + Raise * mid_x[i] * mid_y[j]
-        new.append(g + edge_x[i] * edge_y[j] * (target - g))
+    # 5. leave the edges at the slope of the terrain outside
+    if EdgeBend > 0:
+        new = bend_edges(xs, ys, new, outside, EdgeBend)
 
     # 6. an insert is one half of the result, cut along the middle row
     middle = ny // 2
     first, last = {0: (0, ny), 1: (middle, ny), 2: (0, middle + 1)}[int(Area or 0)]
     ys = ys[first:last]
-    new, ground = new[first * nx:last * nx], ground[first * nx:last * nx]
+    new = new[first * nx:last * nx]
+    # the lowest terrain along the insert's three closed sides sets the floor of the notch
+    low = min(sheet[k] for k in range(first * nx, last * nx)
+              if k % nx in (0, nx - 1) or k // nx in (0, ny - 1))
 
     # 7. build the mesh and measure it
     mesh = grid_mesh(xs, ys, new)
     slope = slopes(xs, ys, new)
     flow = flow_lines(xs, ys, new)
-    bottom = math.floor(min(ground)) - 1                # one board below the lowest ground
+    bottom = math.floor(low) - 1                        # one board below the lowest terrain at the edges
     if min(new) < bottom + 1:
-        notes.append("The form digs %.1f ft below the lowest ground here, so the insert would hit the "
-                     "base of the site model. Raise it or lower VerticalScale." % (min(ground) - min(new)))
+        notes.append("The form digs %.1f ft below the lowest edge of the site, so the insert would hit the "
+                     "base of the site model. Raise it or lower VerticalScale." % (low - min(new)))
     if len(Forms) > 1:
         notes.append("%d objects are used together as one form. If one is the example, delete it." % len(Forms))
 
@@ -314,12 +354,10 @@ def run(Terrain, Site, Forms, Area, Rotation, VerticalScale, Raise, Grid, EdgeEa
     if MakeSolid:
         solid = solid_mesh(xs, ys, new, min(bottom, math.floor(min(new)) - 1))
 
-    change = [n - g for n, g in zip(new, ground)]
     report = ["Showing the " + ("full site", "north insert", "south insert")[int(Area or 0)],
               "Form rises %.0f ft above and dips %.0f ft below its sheet"
               % (VerticalScale * max(relief), max(0, -VerticalScale * min(relief))),
               "New ground: %.1f to %.1f ft" % (min(new), max(new)),
-              "Highest fill %.1f ft, deepest cut %.1f ft" % (max(change), max(0, -min(change))),
               "Steepest slope %.0f%%" % max(slope),
               "Insert bottom at %d ft" % bottom]
     if max(sx, sy) / min(sx, sy) > 1.1:
@@ -340,8 +378,8 @@ if "ghenv" in globals():
     Terrain, Site = get_shape(Terrain), get_shape(Site)
     if Terrain is not None and Site is not None and forms:
         Ground, Slope, Flow, ContourLines, Solid, Report, notes = run(
-            Terrain, Site, forms, Area, Rotation, VerticalScale, Raise, Grid, EdgeEase,
-            FollowHill, Contours, MakeSolid)
+            Terrain, Site, forms, Area, VerticalScale, Raise, EdgeBend,
+            Contours, MakeSolid)
         for n in notes:
             ghenv.Component.AddRuntimeMessage(Level.Warning, n)
     else:

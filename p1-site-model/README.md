@@ -42,7 +42,7 @@ This file is the source of truth for model specs; tasks and emails point here.
   so osmnx reuses its OSM cache there.
 - `3d/gorman_site_22in.3dm`: the Rhino base file for students. Feet, real size, in the local frame above. Every layer is
   locked except `Default` and `my_form`, which holds an example form (`data/example_form.3dm`). The existing terrain inside the
-  site is on its own hidden layer, `terrain_center_existing`. `contours_1ft` holds one line per contour at its true elevation, with the 10 ft lines dark and heavy.
+  site is on its own hidden layer, `terrain_center_existing`, for reference. `contours_1ft` holds one line per contour at its true elevation, with the 10 ft lines dark and heavy.
   Contour pieces under 10 ft long are left out as survey noise. Building heights are placeholders.
   Written and checked by `scripts/build_3dm.py`; close the file in Rhino before running it.
 - `3d/blend_form.gh`: Grasshopper definition that sets a student's form into the slope (Rhino 8).
@@ -55,8 +55,9 @@ This file is the source of truth for model specs; tasks and emails point here.
    it to fill the whole site, 300 × 240 ft. Draw it 5 wide (up the hill) by 4 to keep its proportions. You can also wire your loft
    into the box "or wire your loft or a SubD in here"; the layer is then ignored. For a SubD, right-click that box and choose Set one Geometry.
 3. Turn off the layer `my_form` to see the result. Use the Shaded display.
-4. Adjust **Rotation**, **Vertical scale** and **Raise middle**. The new ground always meets the existing ground at the edges of the site.
-5. Switch **Follow the hill**. Off, your form replaces the hill. On, its relief is added to the hill, so the old bumps and walls stay.
+4. Adjust **Vertical scale** and **Raise middle**. The site is treated as a void: the old ground inside it is not used, and your form
+   always meets the terrain around it.
+5. **Edge bend** rounds the form where it meets the slope outside. 0 leaves a crease; keep it small, about 10 ft.
 6. Read the slope colors, the blue flow lines and the report.
 7. Set **Show** to your section's half to see your insert. It is your full design, cut along the cut line.
 8. When the form is settled, turn on **Draw 1 ft contours**. Right-click an output to bake it.

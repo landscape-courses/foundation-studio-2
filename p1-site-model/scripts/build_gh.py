@@ -54,8 +54,7 @@ def group(nick, color, *items):
 
 # ---- the script component ----
 py = add(emit("719467e6-7cf5-4848-99b0-c5dd57e5442c"), 600, 400, "Blend form")
-INPUTS = ["Terrain", "Site", "LayerForm", "WiredForm", "Area", "Rotation", "VerticalScale", "Raise", "Grid", "EdgeEase",
-          "FollowHill", "Contours", "MakeSolid"]
+INPUTS = ["Terrain", "Site", "LayerForm", "WiredForm", "Area", "VerticalScale", "Raise", "EdgeBend", "Contours", "MakeSolid"]
 OUTPUTS = ["Ground", "Slope", "Flow", "ContourLines", "Solid", "Report"]
 SIDE = K.GH_ParameterSide
 for side, names in ((SIDE.Input, INPUTS), (SIDE.Output, OUTPUTS)):
@@ -77,7 +76,7 @@ IN = dict((p.NickName, p) for p in py.Params.Input)
 OUT = dict((p.NickName, p) for p in py.Params.Output)
 
 # ---- geometry, read from the layers of gorman_site_22in.3dm ----
-terrain = pipeline("terrain_center_existing", 60, 20, "existing terrain layer")
+terrain = pipeline("terrain", 60, 20, "terrain layer")
 site = pipeline("full_site", 60, 80, "full_site layer")
 form = pipeline("my_form", 60, 140, "my_form layer")
 # the layer pipeline cannot see SubDs, and a loft made in Grasshopper is on no layer: both come in here
@@ -90,12 +89,11 @@ area.SelectItem(0); add(area, 60, 300, "Show"); IN["Area"].AddSource(area)
 
 # ---- sliders ----
 place, y = [], 400
-for nick, lo, hi, v, d, name in (("Rotation, degrees", -180, 180, 0, 0, "Rotation"), ("Vertical scale", 0.1, 3, 1, 2, "VerticalScale"),
-        ("Raise middle, ft", -40, 40, 0, 1, "Raise"), ("Grid, ft", 1, 10, 2, 0, "Grid"), ("Edge ease, ft", 0, 60, 10, 0, "EdgeEase")):
+for nick, lo, hi, v, d, name in (("Vertical scale", 0.1, 3, 1, 2, "VerticalScale"), ("Raise middle, ft", -40, 40, 0, 1, "Raise"),
+        ("Edge bend, ft", 0, 60, 10, 0, "EdgeBend")):
     s = slider(nick, lo, hi, v, d, 20, y); IN[name].AddSource(s); place.append(s); y += 26
-follow = toggle("Follow the hill", 60, y + 50); IN["FollowHill"].AddSource(follow)
-cont = toggle("Draw 1 ft contours", 60, y + 130); IN["Contours"].AddSource(cont)
-solid = toggle("Make print solid", 60, y + 160); IN["MakeSolid"].AddSource(solid)
+cont = toggle("Draw 1 ft contours", 60, y + 60); IN["Contours"].AddSource(cont)
+solid = toggle("Make print solid", 60, y + 90); IN["MakeSolid"].AddSource(solid)
 
 # ---- previews ----
 grad = GH.Kernel.Special.GH_GradientControl(); add(grad, 820, 290, "Slope colors")
@@ -123,9 +121,8 @@ key = panel("Slope colors\npale green 0%, green 20%, yellow 33% (1:3), orange 50
 
 group("1  Open gorman_site_22in.3dm. Put your form on the layer my_form", Color.FromArgb(90, 140, 175, 210), terrain, site, form, wired)
 group("2  Full site, or one insert", Color.FromArgb(90, 140, 175, 210), area)
-group("3  Fit and blend", Color.FromArgb(90, 225, 170, 120), *place)
-group("4  Off: the form replaces the hill. On: it is added to the hill", Color.FromArgb(90, 225, 170, 120), follow)
-group("5  Last: turn on when the form is settled", Color.FromArgb(90, 170, 190, 140), cont, solid)
+group("3  Adjust the form", Color.FromArgb(90, 225, 170, 120), *place)
+group("4  Last: turn on when the form is settled", Color.FromArgb(90, 170, 190, 140), cont, solid)
 
 path = os.path.join(HERE, "blend_form.gh")
 gio = K.GH_DocumentIO(doc)
