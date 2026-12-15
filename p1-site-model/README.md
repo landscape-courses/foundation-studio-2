@@ -43,7 +43,7 @@ This file is the source of truth for model specs; tasks and emails point here.
 - `scripts/base_map.py <size> [ft_per_in] [interval_ft] [rot_deg]`: regenerates the maps, the data and the sheet estimate.
   Current set: `base_map.py 22 20 1 29`, a 22" (440 ft) frame turned 29° so its edges follow the park. Rotated outputs
   carry `_rot29` and use local feet with the origin at the frame center; `data/dem_local_22in_rot29.npy` is the frame's
-  1 ft elevation grid, in feet (row 0 = bottom). The 30" north-up set is an earlier version. Run it with the `workflows/osm-map` venv from `workflows/osm-map/`,
+  1 ft elevation grid, in feet (row 0 = bottom). Run it with the `workflows/osm-map` venv from `workflows/osm-map/`,
   so osmnx reuses its OSM cache there.
 - `3d/gorman_site_22in.3dm`: the Rhino base file for students. Feet, real size, in the local frame above. Every layer is
   locked except `Default` and `my_form`, which holds an example form (`data/example_form.3dm`). The existing terrain inside the
@@ -104,19 +104,3 @@ so a smooth insert meets it at the edges, and a stepped chipboard insert is flus
 
 If Grasshopper is wired by hand: add a Python 3 Script component, paste `blend_form.py`, and name the inputs and outputs as the
 note at its top lists them. Set `LayerForm` and `WiredForm` to List Access.
-
-## Scoping log (2026-11-04, Zihao + Claude)
-This is how the specs were reached. The outcome is in the Specs section above.
-1. **Started at 1/16" = 1' with a 1 ft contour per board.** With 100 ft of context the model came to
-   about 35" square with 121 layers, and both models needed about 140 sheets. Too big.
-2. **1/32" = 1' with a 2 ft contour per board.** That gave a 17.5" model, and a 25" version covered about 800 ft.
-   Smaller models make 3D-printed inserts practical, and more context is welcome.
-3. **Blick only.** Its 14-ply board is 0.05", not 1/16". At 1/32" = 1' that would mean a 1.6 ft contour.
-   Switched to **1" = 40'** so that one board is exactly 2 ft.
-4. **Settled on 20" × 20"** (800 ft) rather than 25" (1,000 ft). It fits on one sheet with spare room,
-   needs 30 sheets for both models, and the park (about 9") still fits a 10" printer bed.
-5. The proposal went to Shahab by email. 6" rotated void and flush datum agreed (see Specs). Still open: the void's exact position
-   (see [tasks/p1-site-model.md](../tasks/p1-site-model.md)).
-6. **2026-11-09: moved to 1" = 20'.** 3.6" read too short. At 1" = 20' one board is 1 ft, so the model is about 6.3" tall.
-   The 17.5" × 31.5" laser bed means stitching layers in any case, so the model went to 30" × 30" (half a block of context).
-   Order: 120 sheets, 8 bottles of glue, 27 lb of clay. The void grows to 8" (160 ft) to keep a useful piece of the slope.

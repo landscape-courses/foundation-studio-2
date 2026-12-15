@@ -41,24 +41,31 @@ starts from the files.
 `tasks/` holds work orders that belong to no week, such as the P1 site model; each states its
 status, steps and what done means.
 
+Shahab reviews P1 in Word: `py -X utf8 _prep/build-p1-docx.py` builds the copy from the pages. Run it after a round of P1
+edits. His Word edits are made in the pages, then the copy is rebuilt.
+
 ## Repo rules
-- Start every session with `git pull`; finish each change with a commit and push, so the other
-  instructor's copy and the live site stay current.
+- Start every session with `git pull`.
 - Routine work goes straight to `main`, directly or through Claude: `weeks/` notes, a page you own,
   typo fixes, nav edits across all pages.
+- `weeks/` notes are pushed at once. Page edits are committed as they are made and pushed as one round when the
+  instructor says so. Review them on the local server, run from `landscape-courses/`:
+  `py ../zihao-site/_local/dev-server.py 8151`. After a push, check that the live page matches the local one.
+- When a fact changes, grep the whole repo for its old form and update every copy in the same commit: study pages and
+  their flow charts and drawings, `index.html`, `resources.html`, `p1-site-model/`, `weeks/`, `tasks/`.
 - A change the other instructor should see before it goes live goes on a branch and a PR, which
   they merge after review: the syllabus (`index.html`) once the semester starts, shared CSS/JS,
   the deck system, and any rewrite of a page the other authored.
 - Every internal path starts with `/foundation-studio-2/`, the Pages subpath.
 - The repo is self-contained: CSS, JS, deck system and images are copied in.
 - Head and side-panel nav are inline in every page, so a nav edit goes to all pages in one pass.
-  Add nav sections (Projects, Lectures, Workshops) as pages are built.
+  Add nav sections (Lectures, Workshops) as pages are built.
 - Run find-and-replace across HTML with sed in Bash; PowerShell double-encodes UTF-8.
 - Colors and fonts are variables in `assets/css/tokens.css`; pages write `var(--…)`.
 - Images: AVIF q65, long edge ≤1920, `width`/`height` on every `<img>`, `loading="lazy"` below the
   fold, in `assets/img/<slug>/`. Originals stay outside the repo.
 - `resources.html` lists every file and link for students; a new one gets a row there.
-- Pages are topic-named: `lectures/`, `workshops/`, `projects/` (studio briefs).
+- Pages are topic-named: `studies/` (studio briefs), `lectures/`, `workshops/`.
 
 ## Syllabus (`index.html`)
 - The weekly schedule is the only copy of the calendar: the Calendar panel on every page (`nav.js`)
@@ -88,6 +95,9 @@ status, steps and what done means.
   - One activity: one short paragraph.
   - Several activities: one bullet each (`ul.st-list`).
   - Several deliverables, as on most due days: "Bring:", one bullet each, then a sentence or two on the review.
+- Slope is rise over run: 1:3, or "1 in 3" in a sentence, is 33%. P1 forms are modeled on a 1 in 3 base from 1.1 on, because
+  level areas modeled flat tilt with the hill in the 1.2 Grasshopper file.
+- Each study develops the same design further, so a brief never holds a later drawing to an earlier model.
 - Keep facts exact when copy editing: deliverables, counts, scales, dates, links, shaded items.
 - On study pages, a handoff day appears only on the study that is due.
 - The site model page gives only its due date, since the team plans its own build.
