@@ -32,7 +32,8 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   with 30 minutes to assign and discuss the site model, then the site visit for site photos. It opens 1.1 Matrix.
   (2026-12-14, Zihao)
 - 1.2 Fit inserts are due Thu 3/4, to give the laser a full week. The site model stays due Mon 3/1, and 1.3 Interaction
-  runs Thu 3/4 to Mon 3/8, starting from the Rhino model, with one draft section on Thu 3/4. (2026-12-14, Zihao)
+  runs Thu 3/4 to Mon 3/8: two or three hand sketches at 1" = 8', with at least one plan and one section.
+  They are rough and meant to ask questions. Thu 3/4 is only the insert review. (2026-12-15, Zihao)
 - Body and water run through both projects. 1.3 is named Interaction: what happens where the two meet, at
   1" = 8'. Each numbered study asks one question about them, in the box above its objectives.
   1.4 and 2.4 keep the name Proposal, since each brings its project's studies into one coherent narrative.
@@ -88,7 +89,7 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   15% each; midterm 5%, final review 5%. Each project opens with an ungraded warm-up. The site model
   is a team build, ungraded. No participation grade. (2026-12-01, Zihao via Claude)
 - P1 drawings are spread across the studies. 1.3 checks the chosen model at body scale, the space
-  a body would occupy, with plan enlargements and sections at 1" = 8'. (2026-11-24, Zihao)
+  a body would occupy, with hand-sketched plans and sections at 1" = 8'. (2026-11-24, Zihao)
 - P1 students move between models and drawings. The P1 drawing set at the end: a contour plan,
   plan enlargements, sections at several scales, and a perspective section collage.
   (2026-11-24, Zihao)
