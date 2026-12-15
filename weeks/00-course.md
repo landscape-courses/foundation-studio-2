@@ -4,7 +4,7 @@ Pre-semester prep for Spring 2027. Sections as in `CLAUDE.md`, "How prep works".
 
 ## Open
 Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is the full list):
-- Shahab's title and email; the room.
+- the room.
 - 2026-11-24, Zihao via Claude: every other slot is drafted in `index.html`, modeled on the Solarpunk
   (Fall 2025) and Technological Sublime (Fall 2024) syllabi (copies in `_prep/sample-syllabi/`).
   Both instructors to review: vocabulary, methodology, goals, objectives, deliverables, readings,
