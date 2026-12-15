@@ -64,15 +64,19 @@
 .st-flow { display: flex; list-style: none; margin: 4px 0 24px; padding: 0; }
 .st-flow li { position: relative; flex: 1; text-align: center; }
 .st-flow li + li::before { content: "\2192"; position: absolute; left: -8px; top: 24px; width: 16px; font-size: 16px; line-height: 1; color: var(--gray-400); }
-.st-flow svg { display: block; width: 84px; height: 56px; margin: 0 auto 6px; }
+.st-flow svg { display: block; width: min(84px, 80%); height: 56px; margin: 0 auto 6px; }
 .st-flow .on { fill: var(--accent); }
 .st-flow .off { fill: var(--gray-250); }
+.st-flow .dk { fill: var(--gray-400); }
+.st-flow .wf { fill: var(--white, #fff); }
+.st-flow .ln { fill: none; stroke: var(--accent); stroke-width: 1.8; }
+.st-flow .wt { fill: none; stroke: var(--gray-400); stroke-width: 2; }
 .st-flow span { display: block; font-size: 12px; line-height: 1.45; color: var(--gray-500); }
 .st-flow b { display: block; font-size: 13px; font-weight: 600; color: var(--gray-900); }
 @media (max-width: 600px) {
   .st-flow { flex-direction: column; gap: 22px; }
   .st-flow li { display: flex; align-items: center; gap: 16px; text-align: left; }
-  .st-flow svg { margin: 0; }
+  .st-flow svg { width: 84px; margin: 0; }
   .st-flow li + li::before { content: "\2193"; left: 34px; top: -19px; text-align: center; }
 }
 

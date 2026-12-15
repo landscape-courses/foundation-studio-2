@@ -78,6 +78,8 @@ status, steps and what done means.
 - The top of a page is the title with its due date in a pill, the brief in one to three plain paragraphs, and two or
   three learning objectives in a box. An objective names the concept or skill learned, as a short noun phrase
   ("Scale and level of detail"); the tasks go in the brief. Each fact appears once on the page.
+- Each P1 page has a flow chart of its steps above the question box (`ol.st-flow`, four or five steps, accent red for
+  what the student works on, gray for the rest). A change to the steps updates it in the same commit.
 - `p1-matrix.html` is the standard for format and language; copy its markup. Its language is Zihao's: short
   steps in order, direct verbs, plain words, statements where a question would do.
 - One entry per class day, under a row with the week, the date and the class activity, activities split by

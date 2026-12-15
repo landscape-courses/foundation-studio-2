@@ -21,7 +21,8 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
 - 2026-12-14, Zihao via Claude: shaded items on the study pages (`.st-ask`) are proposals. To decide:
   1. Laser and 3D printers: 19 laser-cut inserts would take about 30 hours (1.6 each), fewer if some are clay or
      3D printed; approved Mon 2/22 and due Mon 3/1; book the shop. Check the printer bed against the 15" insert.
-  2. Clay: 27 lb bought for 19 students making three warm-up models each, and some choosing clay for 1.1 or for the insert; check that it is enough.
+  2. Clay: 27 lb bought for 19 students making three warm-up models each, and some choosing clay for 1.1 or for the insert. A solid clay insert is about 220 to 230 cubic inches, roughly 13 to 15 lb,
+     so 27 lb makes two at most. Give clay inserts a core (foam or stacked chipboard) or drop the option.
   3. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
   4. The ten ecology topics (2.1).
 ## Decided
@@ -35,7 +36,7 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   models in class. On Mon 2/1 they bring the three terms in clay, which can be scaleless, and pick one to develop
   in 1.1 Matrix. The site visit comes toward the end of that class. (2026-12-15, Zihao)
 - In 1.2 Fit the form is stretched over the full 300 x 240 ft site in Rhino with the Grasshopper file, and each student
-  cuts their section's half from it as the insert. Forms are modeled 5 wide (up the hill) by 4, on flat ground or on a
+  cuts their section's half from it as the insert. Forms are modeled 5 wide (up the hill) by 4 from Mon 2/8, on flat ground or on a
   1 in 3 slope to keep level areas level. (2026-12-15, Zihao)
 - 1.2 Fit runs Thu 2/11 to Mon 3/1, with the Rhino workshop on Thu 2/18 and a full week to make the
   insert. Each student chooses one way to make it: laser-cut chipboard, clay or 3D print. Inserts and
