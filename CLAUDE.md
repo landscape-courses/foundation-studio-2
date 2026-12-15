@@ -62,7 +62,8 @@ status, steps and what done means.
 ## Syllabus (`index.html`)
 - The weekly schedule is the only copy of the calendar: the Calendar panel on every page (`nav.js`)
   reads it from there. One `tbody.study` per study, whose heading holds the only link to its page;
-  one row per class day with `data-date`, and a handoff day sits with the study that is due.
+  one row per class day with `data-date`. A handoff day has two rows: the due row under the study
+  that is due, and a "Start" row under the next study.
 - Course-specific slots still read `[TODO: …]`; `grep -n TODO index.html` lists them.
 - Policy prose is LAAR 61400's, verbatim: Support of Program Mission, Grading Criteria and scale,
   Classroom Expectations with the Agentic AI stance, Support Resources, the footer, in LAAR 61400's
@@ -83,7 +84,7 @@ status, steps and what done means.
   - Several activities: one bullet each (`ul.st-list`).
   - Several deliverables, as on most due days: "Bring:", one bullet each, then a sentence or two on the review.
 - Keep facts exact when copy editing: deliverables, counts, scales, dates, links, shaded items.
-- A handoff day appears only on the study that is due.
+- On study pages, a handoff day appears only on the study that is due.
 - The site model page gives only its due date, since the team plans its own build.
 - Dates come from the schedule in `index.html`, so a schedule change updates the study page's
   `data-date` entries in the same commit.
