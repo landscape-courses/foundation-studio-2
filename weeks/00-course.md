@@ -20,18 +20,18 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   (sheets: about 6 to 8 per student against the 120 bought).
 - 2026-12-14, Zihao via Claude: shaded items on the study pages (`.st-ask`) are proposals. To decide:
   1. Laser: 19 inserts take about 30 hours (1.6 each), approved Mon 2/22 and due Mon 3/1; book the shop.
-  2. Clay: 27 lb bought for 19 students making one model each, plus practice; check that it is enough.
+  2. Clay: 27 lb bought for 19 students making three warm-up models and one refined model each; check that it is enough.
   3. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
   4. The ten ecology topics (2.1).
 ## Decided
-- 1.1 is one matrix per student. Each student makes three terms in the warm-up, picks one at the end of
-  Thu 1/28, and changes it along two axes. Thu 2/4 is the workshop, where we demonstrate examples and
+- 1.1 is one matrix per student. Each student makes three terms in the warm-up, picks one on
+  Mon 2/1, and changes it along two axes. Thu 2/4 is the workshop, where we demonstrate examples and
   students pick their axes, with no desk crits. The matrix is 3 x 3, at most 3 x 4. It ends with
   one refined clay model and a hand-sketched section through it, both at 1" = 40', due Thu 2/11.
   (2026-12-15, Zihao)
-- The warm-up models are made, discussed and due in class on Thu 1/28. Mon 2/1 starts
-  with 30 minutes to assign and discuss the site model, then the site visit for site photos. It opens 1.1 Matrix.
-  (2026-12-14, Zihao)
+- The warm-up runs Thu 1/28 to Mon 2/1. The site model is assigned on Thu 1/28, and students make three quick
+  models in class. On Mon 2/1 they bring the three terms in clay, which can be scaleless, and pick one to develop
+  in 1.1 Matrix. The site visit comes toward the end of that class. (2026-12-15, Zihao)
 - 1.2 Fit runs Thu 2/11 to Mon 3/1, with the Rhino workshop on Thu 2/18 and a full week for the laser. Inserts and
   the site model are both due Mon 3/1. 1.3 Interaction runs Mon 3/1 to Mon 3/8, with desk crits on Thu 3/4: two or three hand sketches at 1" = 8', with at least one plan and one section.
   They are rough and meant to ask questions. (2026-12-15, Zihao)

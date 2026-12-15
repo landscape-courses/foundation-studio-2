@@ -23,8 +23,8 @@ Foundation Studio II, Spring 2027. Two projects of 14 sessions each, sharing a c
 - Inserts: 3D printed, hand-built or laser-cut. At least one per student at the midterm (S14);
   more iterations welcome. Both models sit side by side at the S12 pin-up and S14 midterm, and any
   insert must fit either model.
-- Schedule: sections receive the file at S02 to S03 and build the model at S04 to S06.
-  **Files must be ready before S02 (Mon 2/1/2027).**
+- Schedule: sections receive the file at S01 and build the model at S04 to S06.
+  **Files must be ready before S01 (Thu 1/28/2027).**
 
 ## Open specs (decide first, with the instructors)
 1. **Scale and contour interval.** Chipboard thickness sets the interval (e.g. 1/16" ≈ 1.5 mm per
