@@ -38,7 +38,7 @@ This file is the source of truth for model specs; tasks and emails point here.
 - `scripts/base_map.py <size> [ft_per_in] [interval_ft] [rot_deg]`: regenerates the maps, the data and the sheet estimate.
   Current set: `base_map.py 22 20 1 29`, a 22" (440 ft) frame turned 29° so its edges follow the park. Rotated outputs
   carry `_rot29` and use local feet with the origin at the frame center; `data/dem_local_22in_rot29.npy` is the frame's
-  1 ft elevation grid (row 0 = bottom). The 30" north-up set is an earlier version. Run it with the `workflows/osm-map` venv from `workflows/osm-map/`,
+  1 ft elevation grid, in feet (row 0 = bottom). The 30" north-up set is an earlier version. Run it with the `workflows/osm-map` venv from `workflows/osm-map/`,
   so osmnx reuses its OSM cache there.
 - `3d/gorman_site_22in.3dm`: the Rhino base file for students. Feet, real size, in the local frame above. Every layer is
   locked except `my_form`. `contours_1ft` holds one line per contour at its true elevation, with the 10 ft lines dark and heavy.
@@ -60,7 +60,7 @@ This file is the source of truth for model specs; tasks and emails point here.
    `terrain_south_notch_open`. Use the Shaded display.
 8. When the form is settled, turn on **Draw 1 ft contours**. Right-click an output to bake it.
 9. To 3D print, turn on **Make print solid**, bake it and scale the copy by 1.27. Export it as STL and read it in the slicer as
-   millimeters; that is 1" = 20'. The insert is 15" long, so split it to fit the printer.
+   millimeters; that is 1" = 20'. In the slicer it should measure 381 × 152 mm. The insert is 15" long, so split it to fit the printer.
 
 If Grasshopper is wired by hand: add a Python 3 Script component, paste `blend_form.py`, and name the inputs and outputs as the
 note at its top lists them. Set `Form` to List Access.

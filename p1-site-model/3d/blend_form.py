@@ -316,5 +316,6 @@ if "ghenv" in globals():
         for n in notes:
             ghenv.Component.AddRuntimeMessage(Level.Warning, n)
     else:
-        Report = "Connect Terrain, Form and Notch."
+        Report = ("No form yet. Put a surface, polysurface or mesh on the layer my_form, or wire your loft in. "
+                  "For a SubD, run ToNURBS first." if not forms else "Connect Terrain and Notch.")
         ghenv.Component.AddRuntimeMessage(Level.Warning, Report)
