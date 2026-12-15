@@ -41,14 +41,14 @@ def layer(name, rgb, visible=True, locked=True):
     LAYERS[name] = m.Layers.Add(l)
 
 layer("Default", (0, 0, 0), locked=False)     # first, so it is the current layer and my_form can be hidden
-layer("my_form", (217, 112, 63), locked=False)
+layer("my_form", (217, 112, 63), visible=False, locked=False)
 layer("contours_1ft", (165, 150, 125)); layer("contour_labels", (70, 60, 45), visible=False)
 layer("terrain", (205, 200, 188))
 layer("terrain_center_existing", (205, 200, 188), visible=False)
 layer("full_site", (31, 111, 197)); layer("notch_north", (31, 111, 197)); layer("notch_south", (31, 111, 197))
 layer("cut_line", (217, 112, 63)); layer("frame", (34, 34, 34)); layer("park_boundary", (179, 38, 30))
 layer("buildings", (217, 210, 200)); layer("streets", (120, 120, 120)); layer("paths", (60, 110, 71))
-layer("scale_figure_6ft", (20, 20, 20))
+layer("scale_figure_6ft", (20, 20, 20), locked=False)
 
 def attr(name, label="", color=None, weight=None, **user):
     a = r3.ObjectAttributes(); a.LayerIndex = LAYERS[name]; a.Name = label

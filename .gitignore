@@ -1,2 +1,6 @@
 _prep/
 .claude/settings.local.json
+
+# Rhino lock and backup files
+*.rhl
+*.3dmbak

@@ -57,6 +57,7 @@ status, steps and what done means.
 - Colors and fonts are variables in `assets/css/tokens.css`; pages write `var(--…)`.
 - Images: AVIF q65, long edge ≤1920, `width`/`height` on every `<img>`, `loading="lazy"` below the
   fold, in `assets/img/<slug>/`. Originals stay outside the repo.
+- `resources.html` lists every file and link for students; a new one gets a row there.
 - Pages are topic-named: `lectures/`, `workshops/`, `projects/` (studio briefs).
 
 ## Syllabus (`index.html`)

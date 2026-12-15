@@ -75,3 +75,16 @@
   .st-flow svg { margin: 0; }
   .st-flow li + li::before { content: "\2193"; left: 34px; top: -19px; text-align: center; }
 }
+
+/* Resources page: file tables */
+.rs-h { margin: 8px 0 10px; font: 600 18px/1.35 var(--font-sans); color: var(--gray-900); }
+.wf-table.rs-files { margin: 0 0 28px; font-size: 14px; line-height: 1.55; }
+.rs-files th { color: var(--gray-500); }
+.rs-files td:first-child { font-weight: 600; white-space: nowrap; }
+.rs-files td:last-child { white-space: nowrap; }
+.rs-files a, .st-list a { color: var(--accent); }
+@media (max-width: 600px) {
+  .rs-files thead { display: none; }
+  .rs-files tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--gray-200); }
+  .wf-table.rs-files td { display: block; padding: 2px 0; border: 0; }
+}

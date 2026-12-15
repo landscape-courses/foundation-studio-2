@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resources and Files — Foundation Studio II</title>
+  <link rel="stylesheet" href="/foundation-studio-2/assets/css/main.css">
+  <link rel="stylesheet" href="/foundation-studio-2/assets/css/workflow-shared.css">
+  <link rel="icon" href="/foundation-studio-2/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="apple-touch-icon" href="/foundation-studio-2/assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/foundation-studio-2/assets/css/study.css">
+</head>
+<body>
+
+  <!-- Side panel -->
+  <nav id="sidepanel">
+    <a class="panel-brand" href="/foundation-studio-2/index.html">
+      <span class="panel-brand-title">Foundation Studio II</span>
+      <span class="panel-brand-sub">Landscape Architecture</span>
+    </a>
+    <div class="panel-section">
+      <span class="panel-section-label">P1 Move Vertically</span>
+      <a class="panel-link" href="/foundation-studio-2/studies/p1-terms.html">Terms<span class="panel-tag">Warm-up</span></a>
+      <a class="panel-link" href="/foundation-studio-2/studies/p1-site-model.html">Site Model<span class="panel-tag">Group</span></a>
+      <a class="panel-link" href="/foundation-studio-2/studies/p1-matrix.html"><span class="panel-link-num">1.1</span>Matrix</a>
+      <a class="panel-link" href="/foundation-studio-2/studies/p1-fit.html"><span class="panel-link-num">1.2</span>Fit</a>
+      <a class="panel-link" href="/foundation-studio-2/studies/p1-body.html"><span class="panel-link-num">1.3</span>Interaction</a>
+      <a class="panel-link" href="/foundation-studio-2/studies/p1-proposal.html"><span class="panel-link-num">1.4</span>Proposal</a>
+    </div>
+    <div class="panel-section">
+      <span class="panel-section-label">P2 Move Horizontally</span>
+      <a class="panel-link" href="/foundation-studio-2/studies/p2-score.html">Score<span class="panel-tag">Warm-up</span></a>
+      <a class="panel-link" href="/foundation-studio-2/studies/p2-ecology.html"><span class="panel-link-num">2.1</span>Ecology</a>
+      <a class="panel-link" href="/foundation-studio-2/studies/p2-form.html"><span class="panel-link-num">2.2</span>Form</a>
+      <a class="panel-link" href="/foundation-studio-2/studies/p2-time.html"><span class="panel-link-num">2.3</span>Time</a>
+      <a class="panel-link" href="/foundation-studio-2/studies/p2-proposal.html"><span class="panel-link-num">2.4</span>Proposal</a>
+    </div>
+    <div class="panel-section">
+      <span class="panel-section-label">Resources</span>
+      <a class="panel-link" href="/foundation-studio-2/resources.html">Resources and Files</a>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main id="main-content">
+    <div class="page-inner">
+<div class="wf-wrap wf-doc">
+
+    <div class="wf-header">
+      <div class="wf-header-text">
+        <div class="wf-title">Resources and Files</div>
+      </div>
+    </div>
+
+    <div class="st-brief">
+      <p>Files to download and links for both projects. We add to this page during the semester.</p>
+    </div>
+
+    <h2 class="rs-h" id="p1-site">Amelia Gorman Park: site file and blend script</h2>
+    <div class="st-brief">
+      <p>Use these two files for <a href="/foundation-studio-2/studies/p1-fit.html">1.2 Fit</a>. They set your form into the site and join it to the terrain around it. You need Rhino 8.</p>
+    </div>
+
+    <table class="wf-table rs-files">
+      <thead><tr><th>File</th><th>What it is</th><th>Size</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><a href="/foundation-studio-2/p1-site-model/3d/gorman_site_22in.3dm" download>Site file (.3dm)</a></td>
+          <td>Rhino site file, in feet at real size: 1 ft contours, terrain, the site and insert outlines, park boundary, streets, paths and buildings. Building heights are placeholders.</td>
+          <td>2.6 MB</td>
+        </tr>
+        <tr>
+          <td><a href="/foundation-studio-2/p1-site-model/3d/blend_form.gh" download>Blend script (.gh)</a></td>
+          <td>Grasshopper file that fits your form to the site. It shows slope and where water flows, and draws 1 ft contours at the end.</td>
+          <td>29 KB</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="wf-ongoing">
+      <strong>How to use them</strong>
+      <ol class="st-list">
+        <li>Download both files. Open the site file in Rhino first, then open the script in Grasshopper. An example form is already in place.</li>
+        <li>Turn on the layer <strong>my_form</strong>, delete the example and put your form on that layer. Draw it at any size, 5 wide (up the hill) by 4. The script stretches it to fill the site. You can also wire in your loft.</li>
+        <li>Turn <strong>my_form</strong> off again to see the result in Shaded display.</li>
+        <li>Adjust <strong>Vertical scale</strong>, <strong>Raise middle</strong> and <strong>Edge bend</strong>. Read the slope colors and the blue flow lines as you go.</li>
+        <li>Set <strong>Show</strong> to the north or south insert to see your section&rsquo;s half.</li>
+        <li>When the form is settled, turn on <strong>Draw 1 ft contours</strong>. Right-click an output to bake it into Rhino.</li>
+        <li>To 3D print, turn on <strong>Make print solid</strong>, bake it and scale the copy by 1.27. Export it as STL and open it in the slicer in millimeters. The insert should measure 381 &times; 152 mm, which is 15&Prime; &times; 6&Prime;.</li>
+      </ol>
+    </div>
+
+    <p class="st-key">Elevation: USGS 3DEP. Streets, paths, buildings and park boundary: &copy; OpenStreetMap contributors.</p>
+
+</div>
+    </div>
+    <footer class="site-footer">&copy; 2026 Zihao Zhang &middot; <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>, except third-party images</footer>
+  </main>
+
+  <script src="/foundation-studio-2/assets/js/nav.js"></script>
+</body>
+</html>
