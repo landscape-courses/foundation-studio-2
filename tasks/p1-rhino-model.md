@@ -22,6 +22,9 @@
 5. **Export** to `p1-site-model/3d/`: laser `.dxf` per sheet in `cut-sheets/`, and `insert_template_22in.3dm`. Link files over
    about 10 MB from the shared drive instead.
 
+6. **Update the 1.2 Fit page.** `studies/p1-fit.html` still tells students to settle the scale and place the form in the notch.
+   The blend script stretches the form to fill the whole site, and the insert is cut from it. Zihao will pick this up.
+
 ## Done when
 - The cut sheets and the insert template are in `3d/` or on the shared drive, and linked in the README.
 - The sheet count is recorded in the README.
