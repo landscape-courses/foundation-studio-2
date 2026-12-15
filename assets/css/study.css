@@ -14,7 +14,7 @@
 .st-pill { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: 0; line-height: 1.3; white-space: nowrap; }
 .st-brief { margin: 0 0 20px; max-width: 68ch; font-size: 15px; line-height: 1.65; color: var(--gray-800); }
 .st-brief p { margin: 0 0 12px; }
-.st-brief .st-question { font-size: 18px; line-height: 1.45; color: var(--gray-900); }
+.wf-objectives .st-question { margin: 0 0 14px; }
 .st-brief a { color: var(--accent); }
 .wf-doc .wf-header { align-items: baseline; }
 .wf-doc .wf-objectives { margin-bottom: 28px; }

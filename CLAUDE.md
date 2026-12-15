@@ -72,8 +72,8 @@ status, steps and what done means.
   sentence and the grade-breakdown weights (bar width = the percentage).
 
 ## Study pages (`studies/`)
-- Each numbered study opens its brief with one question about the body and water (`p.st-question`), asked at
-  that study's scale. The brief then gives the work without repeating the question.
+- Each numbered study has one question about the body and water, asked at that study's scale, in the box above
+  the learning objectives (`p.st-question`). The brief gives the work without repeating the question.
 - The top of a page is the title with its due date in a pill, the brief in one to three plain paragraphs, and two or
   three learning objectives in a box. An objective names the concept or skill learned, as a short noun phrase
   ("Design iteration"); the tasks go in the brief. Each fact appears once on the page.
