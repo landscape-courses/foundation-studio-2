@@ -7,10 +7,13 @@ This file is the source of truth for model specs; tasks and emails point here.
 - **Scale:** 1" = 20' (1:240).
 - **Layers:** one 1 ft contour per board, 0.05" thick. The vertical scale is true.
 - **Frame:** 22" × 22" (440 ft), turned 29° to follow the park and split at the middle into a north and a south half.
-  Elevation 76 to 197 ft in the frame: 121 layers, about 6" tall.
+  The ground runs from 76 to 197 ft. Board *n* has its top at 75 + *n* ft, in both halves: 121 boards north (6.05"), 116 south (5.8").
 - **Notch and insert:** 15" × 6" (300 × 120 ft) in each half, open at the cut line. Coordinates and diagrams:
   `scripts/model_diagrams.py`.
-- **Laser bed:** 17.5" × 31.5".
+- **Notch floor:** 80 ft north (0.25" above the table), 85 ft south (0.5"). It matches "Insert bottom at" in the blend script.
+  `FLOOR` in `scripts/build_laser.py` holds it.
+- **Clearance:** the notch is cut 1/32" wider on each closed side, 15 1/16" × 6 1/32". Inserts stay 15" × 6".
+- **Laser bed:** 18" × 32", usable 17.5" × 31.5". Boards are cut down before they go in: see [Cut the model](#cut-the-model).
 - **Material:** Blick All-Purpose Chipboard, 14-ply, 0.05", 28" × 44", item 13115-2226,
   https://www.dickblick.com/items/chipboard-28-x-44-x-14-ply/ ($2.14 at 25+).
 - **Park:** about 82 → 192 ft (110 ft rise).
@@ -19,7 +22,7 @@ This file is the source of truth for model specs; tasks and emails point here.
 
 | Item | Qty | Cost |
 |---|---|---|
-| Chipboard, 28" × 44", item 13115-2226 | 120 sheets (about 110 for both halves and the inserts) | $256.80 |
+| Chipboard, 28" × 44", item 13115-2226 | 120 sheets (30 for both halves and the insert templates) | $256.80 |
 | Elmer's Glue-All, 16 oz, item 23886-1006 | 8 bottles (beads and dots, not a full spread) | $58.40 |
 | Van Aken Plastalina, 4.5 lb, ivory, item 33268-1095 | 6 blocks (27 lb) | $106.62 |
 | **Total** before tax and shipping | | **$421.82** |
@@ -47,7 +50,38 @@ This file is the source of truth for model specs; tasks and emails point here.
   Written and checked by `scripts/build_3dm.py`; close the file in Rhino before running it.
 - `3d/blend_form.gh`: Grasshopper definition that sets a student's form into the slope (Rhino 8).
   `3d/blend_form.py` is its script; `scripts/build_gh.py` writes the `.gh` from it, so run that after editing the script.
-- Cut sheets and insert template: still to make, see [tasks/p1-rhino-model.md](../tasks/p1-rhino-model.md).
+- `3d/pancake_layers_22in.3dm`: every board in its place, feet, real size, layers `L001…` per half. Outlines and 1 ft solids.
+- `3d/insert_template_22in.3dm`: the notch of each half, feet, real size: its floor, its three walls and the ground line along
+  them. Same position as the site file, so it can be imported to check an insert in Rhino.
+- `3d/cut-sheets/cut_north.3dm`, `cut_south.3dm`, `cut_insert_template.3dm`: laser files in inches at 1" = 20'.
+- `scripts/build_laser.py`: writes and checks the five files above. The notch floor, the clearance in the notch and the board
+  cut-down are the settings at its top. Close the files in Rhino before running it.
+
+## Cut the model
+The laser files follow the SSA laser template (2026) and its instructions: inches, the template's layer names, one 32" × 18" bed
+frame per blank with the material at its top left, 1/4" margin, pieces at least 1/8" apart, numbers as closed outlines. Red cuts,
+magenta etches. `Engrave - Blue` is empty.
+
+| File | Pieces | Blanks 28" × 17.75" | Blanks 28" × 8.5" | Boards | Cut line |
+|---|---|---|---|---|---|
+| `cut_insert_template.3dm` (both halves) | 20 | 3 | 1 | 2 | 53 ft |
+| `cut_north.3dm` | 127 | 26 | 12 | 13 | 429 ft |
+| `cut_south.3dm` | 118 | 29 | 9 | 15 | 434 ft |
+| **Total** | 265 | 58 | 22 | **30 of the 120 bought** | 916 ft |
+
+The 90 boards left make about 18 solid laser-cut inserts, at 4 to 5 boards each.
+
+1. Cut each 28" × 44" board into blanks by hand: 17.75" + 17.75" + 8.5" along the 44" side. The lab turns away anything over 18" × 32".
+2. Cut a small test first, to set the power and to try the fit of a 15" × 6" piece.
+3. Cut the insert template first, then the boards. Each sheet's title gives its blank size. Print the bed frame as the window.
+4. Every piece has its number: `N45` is board 45 of the north half, and `N8a`, `N8b` are two pieces of one board. Nearly all the
+   numbers are covered by the next board.
+5. Stack in order from 1. The magenta line on each board is the edge of the next one. Line up the frame and notch edges
+   against a square corner; the line is left out there.
+
+**Insert template, one per half.** Glue the four floor boards into a block. Glue the inner walls around its three sides, then the outer walls,
+with the numbers facing out and all bottoms flush. The inside is the same size as the notch, clearance included, and open at the cut line. The top of the walls is the ground line,
+so a smooth insert meets it at the edges, and a stepped chipboard insert is flush or up to one board lower.
 
 ## Blend a form into the slope (students)
 1. Open `gorman_site_22in.3dm` in Rhino 8, then open `blend_form.gh` in Grasshopper. An example form is already on the layer `my_form`.

@@ -1,6 +1,6 @@
 # Task: P1 site model base file and laser-cut file
 
-**Status:** open
+**Status:** open. The base file and the laser files are made; a test cut remains: [p1-rhino-model.md](p1-rhino-model.md).
 **Tools:** Rhino MCP (Rhino 8). Run this session on a machine with Rhino and the Rhino MCP server connected.
 **Owner:** Zihao prepares the base file for students; this task is that preparation.
 

@@ -129,6 +129,7 @@ for o in r3.File3dm.Read(ROOT + "/data/example_form.3dm").Objects:
     m.Objects.AddBrep(o.Geometry, attr("my_form", "EXAMPLE: delete it when you add your own form"))
 
 assert m.Write(OUT, 8), "could not write the file: close it in Rhino first"
+from scrub_3dm import scrub; scrub(OUT)
 
 # ---- read the file back and check it ----
 f = r3.File3dm.Read(OUT); names = {l.Index: l.Name for l in f.Layers}; count = {}; pts = []
