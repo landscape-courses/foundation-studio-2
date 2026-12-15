@@ -35,7 +35,8 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   runs Thu 3/4 to Mon 3/8, starting from the Rhino model, with one draft section on Thu 3/4. (2026-12-14, Zihao)
 - Body and water run through both projects. 1.3 is named Interaction: what happens where the two meet, at
   1" = 8'. Each numbered study asks one question about them, in the box above its objectives.
-  1.4 and 2.4 keep the name Proposal, since each brings its project's studies into one coherent narrative. (2026-12-14, Zihao)
+  1.4 and 2.4 keep the name Proposal, since each brings its project's studies into one coherent narrative.
+  In both, students name their project after its concept and explain it at the review. (2026-12-14, Zihao)
 - P1 asks whose body is moving, as well as how, and follows how water moves through the same ground. Both
   run through every P1 study. Each student decides whose body to follow. (2026-12-14, Zihao)
 - P2 drawing scales: corridor plan and score 1" = 100' in draft and 1" = 50' in the final; planted forms,
