@@ -46,8 +46,8 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   models in class. On Mon 2/1 they bring the three terms in clay, which can be scaleless, and pick one to develop
   in 1.1 Matrix. The site visit comes toward the end of that class. (2026-12-15, Zihao)
 - In 1.2 Fit the form is stretched over the full 300 x 240 ft site in Rhino with the Grasshopper file, and each student
-  cuts their section's half from it as the insert. Forms are modeled 5 wide (up the hill) by 4, on flat ground or on a
-  1 in 3 slope to keep level areas level. (2026-12-15, Zihao)
+  cuts their section's half from it as the insert. Forms are modeled 5 wide (up the hill) by 4, on a base that rises 1 in 3 from 1.1 on, which is
+  the slope of the site from its low edge to its high edge (2.5" over 7.5" at 1" = 40'). (2026-12-15, Zihao)
 - 1.2 Fit runs Thu 2/11 to Mon 3/1, with the Rhino workshop on Thu 2/18 and a full week to make the
   insert. Each student chooses one way to make it: laser-cut chipboard, clay or 3D print. Inserts are due
   Mon 3/1. 1.3 Interaction runs Mon 3/1 to Mon 3/8, with desk crits on Thu 3/4: two or three hand sketches at 1" = 8', with at least one plan and one section.

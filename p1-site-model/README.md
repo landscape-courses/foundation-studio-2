@@ -89,7 +89,8 @@ so a smooth insert meets it at the edges, and a stepped chipboard insert is flus
 ## Blend a form into the slope (students)
 1. Open `gorman_site_22in.3dm` in Rhino 8, then open `blend_form.gh` in Grasshopper. An example form is already on the layer `my_form`.
 2. Delete the example and put your form on `my_form`. Draw it on the site or anywhere else, at any size: the script stretches
-   it to fill the whole site, 300 × 240 ft. Draw it 5 wide (up the hill) by 4 to keep its proportions. You can also wire your loft
+   it to fill the whole site, 300 × 240 ft. Draw it 5 wide (up the hill) by 4 to keep its proportions, on a slope that rises 1 in 3. The site
+   rises 101 ft over 300 ft from its low edge to its high edge (34%), so level areas drawn on flat ground come out at about 34%. You can also wire your loft
    into the box "or wire your loft or a SubD in here"; the layer is then ignored. For a SubD, right-click that box and choose Set one Geometry.
 3. Turn off the layer `my_form` to see the result. Use the Shaded display.
 4. Adjust **Vertical scale** and **Raise middle**. The site is treated as a void: the old ground inside it is not used, and your form
