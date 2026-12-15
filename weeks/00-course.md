@@ -10,7 +10,6 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   Both instructors to review: vocabulary, methodology, goals, objectives, deliverables, readings,
   per-session lectures and workshops, and weights. Meeting time 2:00 to 5:20 PM is
   inferred from past grad studios and the 7 contact hours; confirm it.
-- 2026-11-24, Zihao: laser-cut training, by section during desk crits, S02 or S03; schedule shows TBD.
 - 2026-11-25, Zihao: split each section into two teams, insert template and context? Claude: the
   template is one 8" void, the context ~60 sheets, so two equal teams are unbalanced.
   Options: two even teams; north and south halves on the cut seam, 5 each; template 2, context 8.
@@ -21,11 +20,19 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
 - 2026-12-14, Zihao via Claude: shaded items on the study pages (`.st-ask`) are proposals. To decide:
   1. Laser and 3D printers: 19 laser-cut inserts would take about 30 hours (1.6 each), fewer if some are clay or
      3D printed; approved Mon 2/22 and due Mon 3/1; book the shop. Check the printer bed against the 15" insert.
-  2. Clay: 27 lb bought for 19 students making three warm-up models each, and some choosing clay for 1.1 or for the insert. A solid clay insert is about 220 to 230 cubic inches, roughly 13 to 15 lb,
-     so 27 lb makes two at most. Give clay inserts a core (foam or stacked chipboard) or drop the option.
+  2. Clay: 27 lb bought for 19 students making three warm-up models each, some choosing clay for 1.1, and the clay surface of
+     some inserts; check that it is enough.
   3. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
   4. The ten ecology topics (2.1).
 ## Decided
+- The design is iterative. Students keep developing it through each drawing and model, so a later study can differ from an
+  earlier one. 1.4 drawings show the latest design and can differ from the insert. (2026-12-15, Zihao)
+- The site model and the insert template are due Mon 2/22, a week before the inserts. Laser-cut training is in the first two
+  weeks, set on Thu 2/4. (2026-12-15, Zihao)
+- A clay insert has a base of another material, since a solid clay one weighs about 13 to 15 lb. (2026-12-15, Zihao)
+- The 1.4 contour plan covers the full site. The half is only for the insert. (2026-12-15, Zihao)
+- S01 is the studio intro, with no lecture and no community agreement. An email before it tells students to bring modeling
+  material. (2026-12-15, Zihao)
 - 1.1 is one matrix per student. Each student makes three terms in the warm-up, picks one on
   Mon 2/1, and changes it along two axes. Thu 2/4 is the workshop, where we demonstrate examples and
   students pick their axes, with no desk crits. The matrix is 3 x 3, at most 3 x 4. It ends with one refined
@@ -39,8 +46,8 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   cuts their section's half from it as the insert. Forms are modeled 5 wide (up the hill) by 4 from Mon 2/8, on flat ground or on a
   1 in 3 slope to keep level areas level. (2026-12-15, Zihao)
 - 1.2 Fit runs Thu 2/11 to Mon 3/1, with the Rhino workshop on Thu 2/18 and a full week to make the
-  insert. Each student chooses one way to make it: laser-cut chipboard, clay or 3D print. Inserts and
-  the site model are both due Mon 3/1. 1.3 Interaction runs Mon 3/1 to Mon 3/8, with desk crits on Thu 3/4: two or three hand sketches at 1" = 8', with at least one plan and one section.
+  insert. Each student chooses one way to make it: laser-cut chipboard, clay or 3D print. Inserts are due
+  Mon 3/1. 1.3 Interaction runs Mon 3/1 to Mon 3/8, with desk crits on Thu 3/4: two or three hand sketches at 1" = 8', with at least one plan and one section.
   They are rough and meant to ask questions. (2026-12-15, Zihao)
 - Body and water run through both projects. 1.3 is named Interaction: what happens where the two meet, at
   1" = 8'. Each numbered study asks one question about them, in the box above its objectives.
@@ -87,7 +94,7 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   joins some reviews later. P2 follows P1's logic: small studies lead to the final, named and
   structured like P1 (2.0 ungraded warm-up, 2.1 to 2.5 graded). (2026-11-27, Zihao)
 - The site model is a team collaboration exercise per section of 10, run like a firm on a job, in
-  parallel with the studies on the model shop's schedule, done by Mon 3/1 (W6), when the 1.2 Fit inserts are reviewed in it. Crews: layout (nests the laser templates onto sheets), cut (cuts, labels, checks and
+  parallel with the studies on the model shop's schedule, done by Mon 2/22 (W5), a week before the 1.2 Fit inserts are reviewed in it. Crews: layout (nests the laser templates onto sheets), cut (cuts, labels, checks and
   bags pieces by layer), glue, void and insert template, and one project manager; each student
   serves on two crews. A shared
   timesheet logs 15-minute entries by task code, budget against actual, and a plate on the base
