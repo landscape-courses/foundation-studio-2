@@ -76,7 +76,7 @@ status, steps and what done means.
   the learning objectives (`p.st-question`). The brief gives the work without repeating the question.
 - The top of a page is the title with its due date in a pill, the brief in one to three plain paragraphs, and two or
   three learning objectives in a box. An objective names the concept or skill learned, as a short noun phrase
-  ("Design iteration"); the tasks go in the brief. Each fact appears once on the page.
+  ("Scale and level of detail"); the tasks go in the brief. Each fact appears once on the page.
 - `p1-matrix.html` is the standard for format and language; copy its markup. Its language is Zihao's: short
   steps in order, direct verbs, plain words, statements where a question would do.
 - One entry per class day, under a row with the week, the date and the class activity, activities split by

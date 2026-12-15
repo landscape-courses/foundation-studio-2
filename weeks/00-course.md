@@ -19,21 +19,22 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   needed? Also open: whether the strip's position is fixed or each student's own, and class size
   (sheets: about 6 to 8 per student against the 120 bought).
 - 2026-12-14, Zihao via Claude: shaded items on the study pages (`.st-ask`) are proposals. To decide:
-  1. Laser: 19 inserts take about 30 hours (1.6 each), approved Thu 2/25 and due Thu 3/4; book the shop.
-  2. Clay: 27 lb bought for 19 students making three iterations each; likely short.
+  1. Laser: 19 inserts take about 30 hours (1.6 each), approved Mon 2/22 and due Mon 3/1; book the shop.
+  2. Clay: 27 lb bought for 19 students making one model each, plus practice; check that it is enough.
   3. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
   4. The ten ecology topics (2.1).
 ## Decided
 - 1.1 is one matrix per student. Each student makes three terms in the warm-up, picks one at the end of
   Thu 1/28, and changes it along two axes. Thu 2/4 is the workshop, where we demonstrate examples and
-  students pick their axes, with no desk crits. The matrix is 3 x 3, at most 3 x 4. Each clay
-  iteration comes with a hand-sketched section at 1" = 40'. (2026-12-14, Zihao)
+  students pick their axes, with no desk crits. The matrix is 3 x 3, at most 3 x 4. It ends with
+  one refined clay model and a hand-sketched section through it, both at 1" = 40', due Thu 2/11.
+  (2026-12-15, Zihao)
 - The warm-up models are made, discussed and due in class on Thu 1/28. Mon 2/1 starts
   with 30 minutes to assign and discuss the site model, then the site visit for site photos. It opens 1.1 Matrix.
   (2026-12-14, Zihao)
-- 1.2 Fit inserts are due Thu 3/4, to give the laser a full week. The site model stays due Mon 3/1, and 1.3 Interaction
-  runs Thu 3/4 to Mon 3/8: two or three hand sketches at 1" = 8', with at least one plan and one section.
-  They are rough and meant to ask questions. Thu 3/4 is only the insert review. (2026-12-15, Zihao)
+- 1.2 Fit runs Thu 2/11 to Mon 3/1, with the Rhino workshop on Thu 2/18 and a full week for the laser. Inserts and
+  the site model are both due Mon 3/1. 1.3 Interaction runs Mon 3/1 to Mon 3/8, with desk crits on Thu 3/4: two or three hand sketches at 1" = 8', with at least one plan and one section.
+  They are rough and meant to ask questions. (2026-12-15, Zihao)
 - Body and water run through both projects. 1.3 is named Interaction: what happens where the two meet, at
   1" = 8'. Each numbered study asks one question about them, in the box above its objectives.
   1.4 and 2.4 keep the name Proposal, since each brings its project's studies into one coherent narrative.
@@ -79,7 +80,7 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   joins some reviews later. P2 follows P1's logic: small studies lead to the final, named and
   structured like P1 (2.0 ungraded warm-up, 2.1 to 2.5 graded). (2026-11-27, Zihao)
 - The site model is a team collaboration exercise per section of 10, run like a firm on a job, in
-  parallel with the studies on the model shop's schedule, done by Mon 3/1 (W6), ready for the 1.2 Fit inserts reviewed in it Thu 3/4. Crews: layout (nests the laser templates onto sheets), cut (cuts, labels, checks and
+  parallel with the studies on the model shop's schedule, done by Mon 3/1 (W6), when the 1.2 Fit inserts are reviewed in it. Crews: layout (nests the laser templates onto sheets), cut (cuts, labels, checks and
   bags pieces by layer), glue, void and insert template, and one project manager; each student
   serves on two crews. A shared
   timesheet logs 15-minute entries by task code, budget against actual, and a plate on the base
