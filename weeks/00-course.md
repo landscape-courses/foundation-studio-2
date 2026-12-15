@@ -20,14 +20,15 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   (sheets: about 6 to 8 per student against the 120 bought).
 - 2026-12-14, Zihao via Claude: shaded items on the study pages (`.st-ask`) are proposals. To decide:
   1. Laser: 19 inserts take about 30 hours (1.6 each), approved Mon 2/22 and due Mon 3/1; book the shop.
-  2. Clay: 27 lb bought for 19 students making three warm-up models and one refined model each; check that it is enough.
+  2. Clay: 27 lb bought for 19 students making three warm-up models each; check that it is enough. 3D printing: 19 prints
+     at 1" = 40' fall between Mon 2/8 and Thu 2/11; book the printers.
   3. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
   4. The ten ecology topics (2.1).
 ## Decided
 - 1.1 is one matrix per student. Each student makes three terms in the warm-up, picks one on
   Mon 2/1, and changes it along two axes. Thu 2/4 is the workshop, where we demonstrate examples and
   students pick their axes, with no desk crits. The matrix is 3 x 3, at most 3 x 4. It ends with
-  one refined clay model and a hand-sketched section through it, both at 1" = 40', due Thu 2/11.
+  one refined model made in Rhino and printed, and a hand-sketched section through it, both at 1" = 40', due Thu 2/11.
   (2026-12-15, Zihao)
 - The warm-up runs Thu 1/28 to Mon 2/1. The site model is assigned on Thu 1/28, and students make three quick
   models in class. On Mon 2/1 they bring the three terms in clay, which can be scaleless, and pick one to develop
@@ -53,7 +54,7 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   chipboard and laser time. The notch and insert are 15" x 6", roughly the park
   boundary within each half, squared off; inserts and both halves take about 110 of the 120 sheets. The sections are named Shahab section and Zihao
   section. This model is for representation only: students still design the whole site, and their
-  clay, large-scale and study models show the full site. The two halves stay separate, since each
+  printed, large-scale and study models show the full site. The two halves stay separate, since each
   section reviews on its own. Open: which half each section takes. (2026-12-01, Zihao with Shahab)
 - The P1 midterm (S14, Mon 3/22) is a typical sit-down review held separately by each section, with
   guest critics, replacing the science fair. (2026-12-01, Zihao)
