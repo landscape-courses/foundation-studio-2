@@ -41,29 +41,30 @@ This file is the source of truth for model specs; tasks and emails point here.
   1 ft elevation grid, in feet (row 0 = bottom). The 30" north-up set is an earlier version. Run it with the `workflows/osm-map` venv from `workflows/osm-map/`,
   so osmnx reuses its OSM cache there.
 - `3d/gorman_site_22in.3dm`: the Rhino base file for students. Feet, real size, in the local frame above. Every layer is
-  locked except `my_form`. `contours_1ft` holds one line per contour at its true elevation, with the 10 ft lines dark and heavy.
+  locked except `Default` and `my_form`, which holds an example form (`data/example_form.3dm`). The existing terrain inside the
+  site is on its own hidden layer, `terrain_center_existing`. `contours_1ft` holds one line per contour at its true elevation, with the 10 ft lines dark and heavy.
   Contour pieces under 10 ft long are left out as survey noise. Building heights are placeholders.
-  Written and checked by `scripts/build_3dm.py`.
+  Written and checked by `scripts/build_3dm.py`; close the file in Rhino before running it.
 - `3d/blend_form.gh`: Grasshopper definition that sets a student's form into the slope (Rhino 8).
   `3d/blend_form.py` is its script; `scripts/build_gh.py` writes the `.gh` from it, so run that after editing the script.
 - Cut sheets and insert template: still to make, see [tasks/p1-rhino-model.md](../tasks/p1-rhino-model.md).
 
 ## Blend a form into the slope (students)
-1. Open `gorman_site_22in.3dm` in Rhino 8, then open `blend_form.gh` in Grasshopper.
-2. Put your form on the layer `my_form`, at any size and place. Or wire your loft into the box "or wire your loft or a SubD
-   in here". For a SubD, right-click that box and choose Set one Geometry. Use one way at a time.
-3. Set **Half** to 0 for north or 1 for south.
-4. Settle **Size** first, then **Rotation**, the two **Move** sliders and **Height**.
-5. Switch **Follow the hill** off and on. Off, the form keeps its own shape and cuts into the hill. On, its height is added to the slope.
-6. Change **Blend width** until the form meets the ground well. Read the slope colors, the blue flow lines and the report.
-7. To see the result clearly, hide the layers `terrain`, `contours_1ft` and `my_form`, and show `terrain_north_notch_open` or
-   `terrain_south_notch_open`. Use the Shaded display.
+1. Open `gorman_site_22in.3dm` in Rhino 8, then open `blend_form.gh` in Grasshopper. An example form is already on the layer `my_form`.
+2. Delete the example and put your form on `my_form`. Draw it on the site or anywhere else, at any size: the script stretches
+   it to fill the whole site, 300 × 240 ft. Draw it 5 wide (up the hill) by 4 to keep its proportions. You can also wire your loft
+   into the box "or wire your loft or a SubD in here"; the layer is then ignored. For a SubD, right-click that box and choose Set one Geometry.
+3. Turn off the layer `my_form` to see the result. Use the Shaded display.
+4. Adjust **Rotation**, **Vertical scale** and **Raise middle**. The new ground always meets the existing ground at the edges of the site.
+5. Switch **Follow the hill**. Off, your form replaces the hill. On, its relief is added to the hill, so the old bumps and walls stay.
+6. Read the slope colors, the blue flow lines and the report.
+7. Set **Show** to your section's half to see your insert. It is your full design, cut along the cut line.
 8. When the form is settled, turn on **Draw 1 ft contours**. Right-click an output to bake it.
-9. To 3D print, turn on **Make print solid**, bake it and scale the copy by 1.27. Export it as STL and read it in the slicer as
-   millimeters; that is 1" = 20'. In the slicer it should measure 381 × 152 mm. The insert is 15" long, so split it to fit the printer.
+9. To 3D print, set **Show** to your half, turn on **Make print solid**, bake it and scale the copy by 1.27. Export it as STL and read it
+   in the slicer as millimeters; that is 1" = 20'. It should measure 381 × 152 mm. Split it to fit the printer.
 
 If Grasshopper is wired by hand: add a Python 3 Script component, paste `blend_form.py`, and name the inputs and outputs as the
-note at its top lists them. Set `Form` to List Access.
+note at its top lists them. Set `LayerForm` and `WiredForm` to List Access.
 
 ## Scoping log (2026-11-04, Zihao + Claude)
 This is how the specs were reached. The outcome is in the Specs section above.

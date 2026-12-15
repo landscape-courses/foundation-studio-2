@@ -40,12 +40,12 @@ def layer(name, rgb, visible=True, locked=True):
     l = r3.Layer(); l.Name = name; l.Color = (*rgb, 255); l.Visible = visible; l.Locked = locked
     LAYERS[name] = m.Layers.Add(l)
 
+layer("Default", (0, 0, 0), locked=False)     # first, so it is the current layer and my_form can be hidden
 layer("my_form", (217, 112, 63), locked=False)
 layer("contours_1ft", (165, 150, 125)); layer("contour_labels", (70, 60, 45), visible=False)
 layer("terrain", (205, 200, 188))
-layer("terrain_north_notch_open", (205, 200, 188), visible=False)
-layer("terrain_south_notch_open", (205, 200, 188), visible=False)
-layer("notch_north", (31, 111, 197)); layer("notch_south", (31, 111, 197))
+layer("terrain_center_existing", (205, 200, 188), visible=False)
+layer("full_site", (31, 111, 197)); layer("notch_north", (31, 111, 197)); layer("notch_south", (31, 111, 197))
 layer("cut_line", (217, 112, 63)); layer("frame", (34, 34, 34)); layer("park_boundary", (179, 38, 30))
 layer("buildings", (217, 210, 200)); layer("streets", (120, 120, 120)); layer("paths", (60, 110, 71))
 layer("scale_figure_6ft", (20, 20, 20))
@@ -90,11 +90,12 @@ def terrain(name, keep=lambda x, y: True):
             if keep((gx[i] + gx[i + 1]) / 2, (gy[j] + gy[j + 1]) / 2):
                 mesh.Faces.AddFace(vertex(j, i), vertex(j, i + 1), vertex(j + 1, i + 1), vertex(j + 1, i))
     mesh.Normals.ComputeNormals(); mesh.Compact(); m.Objects.AddMesh(mesh, attr(name, name)); return mesh
-T = terrain("terrain")
-terrain("terrain_north_notch_open", lambda x, y: not (X0 < x < X1 and 0 < y < DEPTH))
-terrain("terrain_south_notch_open", lambda x, y: not (X0 < x < X1 and -DEPTH < y < 0))
+inside = lambda x, y: X0 < x < X1 and -DEPTH < y < DEPTH
+terrain("terrain", lambda x, y: not inside(x, y))      # around the site; the center is its own hidden layer
+terrain("terrain_center_existing", inside)
 
-# outlines, set on the ground
+# outlines, set on the ground. full_site is both notches together: the area a student designs
+polyline(drape(LineString([(X0, -DEPTH), (X1, -DEPTH), (X1, DEPTH), (X0, DEPTH), (X0, -DEPTH)])), attr("full_site", "full site 300 x 240 ft", weight=0.5))
 for name, s in (("notch_north", 1), ("notch_south", -1)):
     polyline(drape(LineString([(X0, 0), (X1, 0), (X1, s * DEPTH), (X0, s * DEPTH), (X0, 0)])), attr(name, name, weight=0.5))
 polyline(drape(LineString([(-H, 0), (H, 0)])), attr("cut_line", "cut line", weight=0.7))
@@ -123,7 +124,11 @@ x, y = -165.0, 0.0; z = float(ground(x, y)); body = [(-.3, 0), (-.35, 2.8), (-.8
 for turn in (0, 1):
     polyline([(x + a * (1 - turn), y + a * turn, z + h) for a, h in body], attr("scale_figure_6ft", "6 ft person", weight=0.35))
 
-m.Write(OUT, 8)
+# the example form: Zihao's test surface, drawn on the site
+for o in r3.File3dm.Read(ROOT + "/data/example_form.3dm").Objects:
+    m.Objects.AddBrep(o.Geometry, attr("my_form", "EXAMPLE: delete it when you add your own form"))
+
+assert m.Write(OUT, 8), "could not write the file: close it in Rhino first"
 
 # ---- read the file back and check it ----
 f = r3.File3dm.Read(OUT); names = {l.Index: l.Name for l in f.Layers}; count = {}; pts = []

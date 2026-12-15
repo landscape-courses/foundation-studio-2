@@ -7,7 +7,8 @@
 ## Done
 - `p1-site-model/3d/gorman_site_22in.3dm`: 1 ft contours, terrain mesh, notches, cut line, frame, park boundary, context
   and a 6 ft figure.
-- `p1-site-model/3d/blend_form.gh` and `blend_form.py`: blend a student's form into either notch.
+- `p1-site-model/3d/blend_form.gh` and `blend_form.py`: fit a student's form to the full site, and cut the north or south
+  insert from it.
 
 ## To do
 1. **Decide the notch floor.** The print solid ends one board below the lowest ground in the notch: 80 ft in the north half,
