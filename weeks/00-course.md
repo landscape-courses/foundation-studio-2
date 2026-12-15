@@ -25,7 +25,8 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   3. Spring recess (2.3): any check-in between Mon 4/19 and Mon 5/3?
   4. The ten ecology topics (2.1).
 ## Decided
-- The notch floor is 80 ft in the north half and 85 ft in the south. The notch is 1/32" wider than the insert on each closed
+- The site model has no base, to save boards. The notch goes through to the table, which is at 80 ft in the north half and 85 ft
+  in the south. The notch is 1/32" wider than the insert on each closed
   side. The instructors provide the laser sheets with the pieces placed and numbered. (2026-12-15, Zihao)
 - The design is iterative. Students keep developing it through each drawing and model, so a later study can differ from an
   earlier one. 1.4 drawings show the latest design and can differ from the insert. (2026-12-15, Zihao)
@@ -67,8 +68,8 @@ Syllabus slots still waiting on the instructors (`grep -n TODO index.html` is th
   notch is the void. Each student makes a section-model insert that plugs into that notch. The
   section keeps the team build; the student keeps a section model; half a model per section saves
   chipboard and laser time. The notch and insert are 15" x 6", roughly the park
-  boundary within each half, squared off; both halves and the insert templates take 30 of the 120 boards, which leaves enough for
-  about 18 solid laser-cut inserts. The sections are named Shahab section and Zihao
+  boundary within each half, squared off; both halves and the insert templates take 26 of the 120 boards, which leaves enough for
+  about 19 solid laser-cut inserts. The sections are named Shahab section and Zihao
   section. This model is for representation only: students still design the whole site, and their
   Rhino models and large-scale studies show the full site. The two halves stay separate, since each
   section reviews on its own. Open: which half each section takes. (2026-12-01, Zihao with Shahab)

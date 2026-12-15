@@ -7,10 +7,12 @@ This file is the source of truth for model specs; tasks and emails point here.
 - **Scale:** 1" = 20' (1:240).
 - **Layers:** one 1 ft contour per board, 0.05" thick. The vertical scale is true.
 - **Frame:** 22" × 22" (440 ft), turned 29° to follow the park and split at the middle into a north and a south half.
-  The ground runs from 76 to 197 ft. Board *n* has its top at 75 + *n* ft, in both halves: 121 boards north (6.05"), 116 south (5.8").
+  The ground runs from 76 to 197 ft. The model has no base: the north half starts at 80 ft and the south at 85 ft. Board *n* has its
+  top at 80 + *n* ft north and 85 + *n* ft south: 116 boards north (5.8"), 106 south (5.3"). The first board is the whole U, so the
+  lowest ground by Broadway in the north half, about 11% of it, is raised to 81 ft, by 5 ft at most.
 - **Notch and insert:** 15" × 6" (300 × 120 ft) in each half, open at the cut line. Coordinates and diagrams:
   `scripts/model_diagrams.py`.
-- **Notch floor:** 80 ft north (0.25" above the table), 85 ft south (0.5"). It matches "Insert bottom at" in the blend script.
+- **Notch floor:** the table, at 80 ft north and 85 ft south. The notch goes all the way through. It matches "Insert bottom at" in the blend script.
   `FLOOR` in `scripts/build_laser.py` holds it.
 - **Clearance:** the notch is cut 1/32" wider on each closed side, 15 1/16" × 6 1/32". Inserts stay 15" × 6".
 - **Laser bed:** 18" × 32", usable 17.5" × 31.5". Boards are cut down before they go in: see [Cut the model](#cut-the-model).
@@ -22,7 +24,7 @@ This file is the source of truth for model specs; tasks and emails point here.
 
 | Item | Qty | Cost |
 |---|---|---|
-| Chipboard, 28" × 44", item 13115-2226 | 120 sheets (30 for both halves and the insert templates) | $256.80 |
+| Chipboard, 28" × 44", item 13115-2226 | 120 sheets (26 for both halves and the insert templates) | $256.80 |
 | Elmer's Glue-All, 16 oz, item 23886-1006 | 8 bottles (beads and dots, not a full spread) | $58.40 |
 | Van Aken Plastalina, 4.5 lb, ivory, item 33268-1095 | 6 blocks (27 lb) | $106.62 |
 | **Total** before tax and shipping | | **$421.82** |
@@ -64,19 +66,20 @@ magenta etches. `Engrave - Blue` is empty.
 
 | File | Pieces | Blanks 28" × 17.75" | Blanks 28" × 8.5" | Boards | Cut line |
 |---|---|---|---|---|---|
-| `cut_insert_template.3dm` (both halves) | 20 | 3 | 1 | 2 | 53 ft |
-| `cut_north.3dm` | 127 | 26 | 12 | 13 | 429 ft |
-| `cut_south.3dm` | 118 | 29 | 9 | 15 | 434 ft |
-| **Total** | 265 | 58 | 22 | **30 of the 120 bought** | 916 ft |
+| `cut_insert_template.3dm` (both halves) | 22 | 4 | 1 | 2 | 60 ft |
+| `cut_north.3dm` | 122 | 24 | 11 | 12 | 401 ft |
+| `cut_south.3dm` | 108 | 24 | 9 | 12 | 379 ft |
+| **Total** | 252 | 52 | 21 | **26 of the 120 bought** | 840 ft |
 
-The 90 boards left make about 18 solid laser-cut inserts, at 4 to 5 boards each.
+The 94 boards left make about 19 solid laser-cut inserts, at 4 to 5 boards each.
 
 1. Cut each 28" × 44" board into blanks by hand: 17.75" + 17.75" + 8.5" along the 44" side. The lab turns away anything over 18" × 32".
 2. Cut a small test first, to set the power and to try the fit of a 15" × 6" piece.
 3. Cut the insert template first, then the boards. Each sheet's title gives its blank size. Print the bed frame as the window.
-4. Every piece has its number: `N45` is board 45 of the north half, and `N8a`, `N8b` are two pieces of one board. Nearly all the
+4. Every piece has its number: `N45` is board 45 of the north half, and `N6a`, `N6b` are two pieces of one board. Nearly all the
    numbers are covered by the next board.
-5. Stack in order from 1. The magenta line on each board is the edge of the next one. Line up the frame and notch edges
+5. Stack in order from 1, on a flat table, with the piece marked "spacer" in the notch. It is the size of the notch and keeps the
+   thin Broadway arm from bending. Keep glue off it and lift it out when the glue is dry. The magenta line on each board is the edge of the next one. Line up the frame and notch edges
    against a square corner; the line is left out there.
 
 **Insert template, one per half.** Glue the four floor boards into a block. Glue the inner walls around its three sides, then the outer walls,

@@ -38,7 +38,7 @@ t = np.radians(29); a.annotate("", (190 - 26 * np.sin(t), 150 + 26 * np.cos(t)),
 a.set_xlim(-H, H); a.set_ylim(-H, H); a.axis("off"); f.savefig(OUT + "/map.png", dpi=150); plt.close(f)
 
 # 2. axon (plan oblique from the cut line): layers stacked bottom to top, each shifted up by its height
-Zb = np.floor(D.min()); north = Y >= 0; ins = north & (X >= X0) & (X <= X1) & (Y <= DEPTH); floor = np.floor(D[ins].min())
+Zb = 80; north = Y >= 0; ins = north & (X >= X0) & (X <= X1) & (Y <= DEPTH); floor = Zb + 1   # the table and the first board of the north half, as in build_laser.py
 f, a = plt.subplots(figsize=(11, 10.2)); f.subplots_adjust(0, 0, 1, 1)
 def stack(m_of, z0, z1, dy, fc, ec, dark):
     for k, z in enumerate(np.arange(z0, z1)):
@@ -47,8 +47,8 @@ def stack(m_of, z0, z1, dy, fc, ec, dark):
         p = np.pad(m, 1); u = np.arange(-H - 1, H + 2)
         a.contourf(u, u + dy + (z - Zb), p, [.5, 2], colors=[fc], zorder=k + 1)
         a.contour(u, u + dy + (z - Zb), p, [.5], colors=[dark if z % 10 == 0 else ec], linewidths=.9 if z % 10 == 0 else .4, zorder=k + 1.1)
-ground = lambda z: (D >= z) | (z == Zb)
-stack(lambda z: north & ground(z) & ~(ins & (z > floor)), Zb, D.max(), 0, "#efe7da", "#b9ab94", "#7a6b54")
+ground = lambda z: (D >= z) | (z == floor)
+stack(lambda z: north & ground(z) & ~ins, floor, D.max(), 0, "#efe7da", "#b9ab94", "#7a6b54")
 DROP = -262
 stack(lambda z: ins & ((D >= z) | (z == floor)), floor, D.max(), DROP, "#dbe8f6", "#8db1d8", BL)
 a.annotate("", (-8, 8), (-8, -62), arrowprops=dict(arrowstyle="-|>,head_width=.5,head_length=.9", color=BL, lw=3), zorder=999)
@@ -58,11 +58,11 @@ a.set_xlim(-H - 12, H + 12); a.set_ylim(DROP - 40, 372); a.set_aspect(1); a.axis
 
 # 3. section along the cut line
 f, a = plt.subplots(figsize=(11, 4.4)); f.subplots_adjust(.065, .13, .99, .93); z = np.floor(D[H])
-a.fill_between(U, Zb, z, step="mid", color="#e8e1d6", lw=0); a.fill_between(U, floor, z, where=(U >= X0) & (U <= X1), step="mid", color=BL, alpha=.28, lw=0); a.step(U, z, where="mid", color=INK, lw=1)
-a.plot([X0, X0, X1, X1], [z[U == -157][0], floor, floor, z[U == 142][0]], color=BL, lw=2)
+a.fill_between(U, Zb, z, step="mid", color="#e8e1d6", lw=0); a.fill_between(U, Zb, z, where=(U >= X0) & (U <= X1), step="mid", color=BL, alpha=.28, lw=0); a.step(U, z, where="mid", color=INK, lw=1)
+a.plot([X0, X0, X1, X1], [z[U == -157][0], Zb, Zb, z[U == 142][0]], color=BL, lw=2)
 text(a, -215, 100, "Broadway", INK, 12); text(a, 215, 200, "Wadsworth Terrace", INK, 12, ha="right"); text(a, 60, 108, "Insert", BL, 15, ha="center")
 a.set_xlim(-H, H); a.set_ylim(Zb, 212); a.set_aspect(1); a.set_ylabel("elevation, ft"); a.set_xlabel("feet"); [a.spines[s].set_visible(False) for s in ("top", "right")]
-f.savefig(OUT + "/section.png", dpi=150); print("floor", floor, "base", Zb, "top", D.max())
+f.savefig(OUT + "/section.png", dpi=150); print("table", Zb, "top", D.max())
 
 for s, half in ((1, "north"), (-1, "south")):
     h = Y * s >= 0; i = h & (X >= X0) & (X <= X1) & (Y * s <= DEPTH); fl = np.floor(D[i].min()); n = int(np.ceil(D[i].max() - fl))

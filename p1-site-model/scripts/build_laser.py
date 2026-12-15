@@ -6,7 +6,8 @@ Writes in p1-site-model/3d/:
   insert_template_22in.3dm       feet, real size: the notch floor, its three walls and the ground line along them
   cut-sheets/cut_north.3dm, cut_south.3dm, cut_insert_template.3dm
                                  inches at 1" = 20', one 32" x 18" bed frame per blank, on the school's laser layers
-Board n has its top at elevation BASE - 1 + n, so the contour runs along its top edge and the stack never stands above
+The model has no base: it starts one board above FLOOR and the notch goes through to the table.
+Board n has its top at elevation FLOOR + n, so the contour runs along its top edge and the stack never stands above
 the ground. Ends with a check of everything it wrote."""
 import hashlib, os, pickle, sys, tempfile
 import numpy as np, contourpy, rhino3dm as r3
@@ -20,7 +21,7 @@ from matplotlib.textpath import TextPath
 from scrub_3dm import scrub
 
 # ---- the numbers to change ----
-FLOOR = {"north": 80, "south": 85}   # elevation of the notch floor, ft: the same as "Insert bottom at" in blend_form.py
+FLOOR = {"north": 80, "south": 85}   # elevation of the table, ft: the same as "Insert bottom at" in blend_form.py
 CLEAR = 1 / 32                       # extra room in the notch on each of its three closed sides, inches
 BOARD = [(28, 17.75), (28, 17.75), (28, 8.5)]   # how one 44" x 28" board is cut down, inches; the lab turns away anything over 18" x 32"
 # -------------------------------
@@ -34,7 +35,7 @@ KEEP_OFF = 0.625                     # ft: registration lines stay 1/32" off a c
 PLIES = 4                            # boards in the template's floor block
 D = np.load(ROOT + "/data/dem_local_22in_rot29.npy"); U = np.arange(-H, H + 1.)   # feet, 1 ft grid, row 0 = bottom
 BASE, TOP = int(np.floor(D.min())), int(np.floor(D.max()))
-number = lambda z: z - BASE + 1
+number = lambda half, z: z - FLOOR[half]
 geoms = lambda g: [] if g.is_empty else list(getattr(g, "geoms", [g]))
 polys = lambda g: [p for p in geoms(g) if p.geom_type == "Polygon"]
 grow = lambda g, r: g.buffer(r, join_style="mitre", mitre_limit=2)
@@ -57,11 +58,11 @@ def notch(s): return half_box(s, X0 - CLEAR * S, X1 + CLEAR * S, DEPTH + CLEAR *
 layers = {}                          # half -> {z: region in ft}
 for name, s in (("north", 1), ("south", -1)):
     half, hole = half_box(s, -H, H, H), notch(s); R = {}; over = Polygon()
-    for z in range(TOP, BASE - 1, -1):
-        g = half if z == BASE else above(z).simplify(0.2).buffer(0).intersection(half)
-        g = g.union(hole) if z <= FLOOR[name] else g.difference(hole)
+    for z in range(TOP, FLOOR[name], -1):           # the first board is the whole U, so ground below it is raised to it
+        g = half if z == FLOOR[name] + 1 else above(z).simplify(0.2).buffer(0).intersection(half)
+        g = g.difference(hole)
         g = solid(solid(g).union(over)).intersection(half)      # every board holds up the one above it
-        if z > FLOOR[name]: g = g.difference(hole)
+        g = g.difference(hole)
         g = unary_union(polys(set_precision(g.union(over), 0.001)))          # no doubled points
         if not g.is_empty: R[z] = over = g
     layers[name] = dict(sorted(R.items()))
@@ -98,7 +99,7 @@ for half, R in layers.items():
     for z, g in R.items():
         up = R.get(z + 1, Polygon()); parts = sorted(polys(g), key=lambda p: -p.area)
         for k, p in enumerate(parts):
-            name = f"{half[0].upper()}{number(z)}" + ("abcdefgh"[k] if len(parts) > 1 else "")
+            name = f"{half[0].upper()}{number(half, z)}" + ("abcdefgh"[k] if len(parts) > 1 else "")
             line = up.boundary.intersection(p.buffer(-KEEP_OFF))            # the edge of the next board up
             line = linemerge(line) if line.geom_type == "MultiLineString" else line
             etch = [inch(l) for l in geoms(line) if l.geom_type == "LineString" and l.length > 2.5]
@@ -130,6 +131,7 @@ pieces["insert_template"] = tpl = []
 for half in layers:
     A, f = half[0].upper(), FLOOR[half]; nb = notch(1).bounds; w, d = (nb[2] - nb[0]) / S, nb[3] / S
     for k in range(PLIES): tpl.append(Piece(f"{A} floor {k + 1}", box(0, 0, w, d), [], words(f"{A} floor {f} ft", .35, w / 2, d / 2)))
+    tpl.append(Piece(f"{A} spacer", box(0, 0, w, d), [], words(f"{A} spacer", .35, w / 2, d / 2)))      # holds the notch open while the model is glued
     for side, e in edges(half).items():
         u = np.hypot(e[:, 0] - e[0, 0], e[:, 1] - e[0, 1]) / S; h = (e[:, 2] - f) / S + PLIES * T; L = u[-1]
         back_left = (side == "west") == (half == "north")           # which end of a side wall meets the back wall
@@ -222,17 +224,17 @@ def write(m, path):
     assert m.Write(path, 8), f"could not write {path}: close it in Rhino first"
     scrub(path)
 
-m = new_file(r3.UnitSystem.Feet, 0.01, CREDIT + " Feet, real size, same position as gorman_site_22in.3dm. Layer n has its top at elevation %d + n." % (BASE - 1))
+m = new_file(r3.UnitSystem.Feet, 0.01, CREDIT + " Feet, real size, same position as gorman_site_22in.3dm. Layer n has its top at elevation n + %d ft in the north half and n + %d ft in the south." % (FLOOR["north"], FLOOR["south"]))
 for half, R in layers.items():
     top = add_layer(m, half, (90, 80, 65)); group = [add_layer(m, half + k, c, top) for k, c in ((" outlines", (90, 80, 65)), (" solids", (214, 196, 165)))]
     for z, g in R.items():
-        ids = [add_layer(m, f"L{number(z):03d}", c, p) for p, c in zip(group, ((90, 80, 65), (190, 168, 132) if z % 10 == 0 else (214, 196, 165)))]
+        ids = [add_layer(m, f"L{number(half, z):03d}", c, p) for p, c in zip(group, ((90, 80, 65), (190, 168, 132) if z % 10 == 0 else (214, 196, 165)))]
         for p in polys(g):
-            for r in rings(p): m.Objects.AddCurve(curve(r.coords, z), attr(ids[0], f"{half} L{number(z):03d}, top at {z} ft"))
+            for r in rings(p): m.Objects.AddCurve(curve(r.coords, z), attr(ids[0], f"{half} L{number(half, z):03d}, top at {z} ft"))
             c = list(p.exterior.coords); c = c if p.exterior.is_ccw else c[::-1]
             e = r3.Extrusion.Create(curve(c, z - 1), 1.0, True); b = e.GetBoundingBox(); assert abs(b.Min.Z - z + 1) < .01 and abs(b.Max.Z - z) < .01
             for r in p.interiors: assert e.AddInnerProfile(curve(list(r.coords)[::-1] if r.is_ccw else r.coords)), "hole"
-            m.Objects.AddExtrusion(e, attr(ids[1], f"{half} L{number(z):03d}"))
+            m.Objects.AddExtrusion(e, attr(ids[1], f"{half} L{number(half, z):03d}"))
 write(m, OUT + "pancake_layers_22in.3dm")
 
 m = new_file(r3.UnitSystem.Feet, 0.01, CREDIT + " Insert template. Feet, real size, same position as gorman_site_22in.3dm.")
@@ -282,14 +284,14 @@ for path, name, g in read(OUT + "pancake_layers_22in.3dm"):
     assert g[0] == g[-1], name
     half, z = path.split("::")[0], g[0][2]; stack.setdefault(half, {}).setdefault(int(round(z)), []).append(Polygon([p[:2] for p in g]))      # holes come after their outline
 for half, R in stack.items():
-    zs = sorted(R); assert zs == list(range(BASE, zs[-1] + 1)), "a layer is missing"
+    zs = sorted(R); assert zs == list(range(FLOOR[half] + 1, zs[-1] + 1)), "a layer is missing"
     for z, v in list(R.items()):
         out = [v[0]]
         for p in v[1:]: out = [o.difference(p) for o in out] if out[-1].contains(p) else out + [p]
         R[z] = unary_union(out)
     stack[half] = R; area[half] = sum(g.area for g in R.values()) / S**2
     hang = max(R[z + 1].difference(R[z]).area for z in zs[:-1]); assert hang < 1, hang
-    height = np.full(want.shape, BASE - 1.); 
+    height = np.full(want.shape, float(FLOOR[half])); 
     for z in zs: height[contains_xy(R[z], *C)] = z
     inside = contains_xy(notch(1 if half == "north" else -1), *C); ours = (C[1] > 0) if half == "north" else (C[1] < 0)
     assert (height[inside] == FLOOR[half]).all(), "notch floor"
@@ -297,7 +299,7 @@ for half, R in stack.items():
     cutout = max(R[z].intersection(hole).area for z in zs if z > FLOOR[half]); assert cutout < .01
     edge = min(v[:, 2].min() for v in edges(half).values()); 
     if int(edge) - 1 != FLOOR[half]: print(f"NOTE: the {half} floor differs from blend_form.py, whose print solid ends at {int(edge) - 1} ft")
-    print(f"{half}: {len(zs)} boards, {len(zs) * T:.2f} in tall, top at {zs[-1]} ft; off the ground's 1 ft step: {100 * (e > 0).mean():.2f}% of the area, over 1 ft {100 * (e > 1).mean():.2f}%, most {e.max():.0f} ft; notch floor {FLOOR[half]} ft = {(FLOOR[half] - BASE + 1) * T:.2f} in up, lowest edge {edge:.2f} ft")
+    print(f"{half}: {len(zs)} boards, {len(zs) * T:.2f} in tall, top at {zs[-1]} ft; off the ground's 1 ft step: {100 * (e > 0).mean():.2f}% of the area, over 1 ft {100 * (e > 1).mean():.2f}%, most {e.max():.0f} ft; table at {FLOOR[half]} ft, lowest notch edge {edge:.2f} ft")
 boards = {}
 for half, sheets in plan.items():
     cut, mark = {}, {}; length = [0, 0]
