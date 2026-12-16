@@ -46,7 +46,7 @@ edits. His Word edits are made in the pages, then the copy is rebuilt.
 
 ## Repo rules
 - Start every session with `git pull`.
-- Routine work goes straight to `main`, directly or through Claude: `weeks/` notes, a page you own,
+- Routine work goes straight to `main`, directly or through an agent: `weeks/` notes, a page you own,
   typo fixes, nav edits across all pages.
 - `weeks/` notes are pushed at once. Page edits are committed as they are made and pushed as one round when the
   instructor says so. Review them on the local server, run from `landscape-courses/`:

@@ -1,6 +1,6 @@
 # Course: Landscape Foundation Studio II
 
-Pre-semester prep for Spring 2027. Sections as in `CLAUDE.md`, "How prep works". The syllabus and the study
+Pre-semester prep for Spring 2027. Sections as in `AGENTS.md`, "How prep works". The syllabus and the study
 pages hold every decision students can see; this file holds only what the pages do not say.
 
 ## Open
