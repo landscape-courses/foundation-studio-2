@@ -87,16 +87,19 @@ edits. His Word edits are made in the pages, then the copy is rebuilt.
   ("Scale and level of detail"); the tasks go in the brief. Each fact appears once on the page.
 - Each P1 page has a flow chart of its steps above the question box (`ol.st-flow`, four or five steps, accent red for
   what the student works on, gray for the rest). A change to the steps updates it in the same commit.
-- `p1-matrix.html` is the standard for format and language; copy its markup. Its language is Zihao's: short
+- `p1-catalog.html` is the standard for format and language; copy its markup. Its language is Zihao's: short
   steps in order, direct verbs, plain words, statements where a question would do.
 - One entry per class day, under a row with the week, the date and the class activity, activities split by
   `&middot;`. Say what to bring (in bold, with scale), what to do in class, what to consider (one or two
   things) and what we will discuss or decide.
+  - Every class has something to bring or hand in, named with its format and scale.
   - One activity: one short paragraph.
   - Several activities: one bullet each (`ul.st-list`).
   - Several deliverables, as on most due days: "Bring:", one bullet each, then a sentence or two on the review.
+- `p1-proposal.html` ends in All Deliverables, the full P1 list by study and day. A change to what a class asks for updates that
+  list in the same commit.
 - Slope is rise over run: 1:3, or "1 in 3" in a sentence, is 33%. P1 forms are modeled on a 1 in 3 base from 1.1 on, because
-  level areas modeled flat tilt with the hill in the 1.2 Grasshopper file.
+  level areas modeled flat tilt with the hill in the 1.3 Grasshopper file.
 - Each study develops the same design further, so a brief never holds a later drawing to an earlier model.
 - Keep facts exact when copy editing: deliverables, counts, scales, dates, links, shaded items.
 - On study pages, a handoff day appears only on the study that is due.
