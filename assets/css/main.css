@@ -534,6 +534,17 @@ summary.ann-week-head:hover .ann-week-num { color: var(--accent); }
 .cal-body .day-schedule thead { display: none; }
 .cal-body .day-schedule .day { width: 112px; }
 .cal-body .current-study .study-head th { border-left: 4px solid var(--accent); }
+/* Probes under each day of the Calendar panel */
+.cal-body .cal-intro { margin: 0; padding: 12px 10px; font-size: 12px; line-height: 1.55; color: var(--gray-700); }
+.cal-count { margin-left: 10px; margin-right: auto; font-size: 11px; font-weight: 400; color: var(--gray-500); }
+.pr-list { list-style: none; margin: 8px 0 2px; padding: 0; }
+.pr-list li + li { margin-top: 8px; }
+.pr-list label { display: grid; grid-template-columns: 14px 1fr; gap: 8px; cursor: pointer; }
+.pr-list input { width: 14px; height: 14px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+.pr-list .pr-name { display: block; color: var(--gray-900); }
+.pr-list .pr-name strong { font-weight: 600; }
+.pr-list .pr-q { display: block; color: var(--gray-500); }
+.pr-list input:checked + span { opacity: 0.55; }
 @media (min-width: 1280px) {
   .nav-ready #main-content { transition: margin-left 0.25s ease, margin-right 0.25s ease; }
   .cal-open #main-content { margin-right: var(--cal-w); }

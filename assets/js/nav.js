@@ -83,9 +83,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ── Calendar panel: shows the syllabus's weekly schedule on every page.
-// index.html holds the only copy; it is loaded the first time the panel opens. ──
+// index.html holds the only copy; it is loaded the first time the panel opens.
+// The probes of each day come from the list on the 1.4 page, the only copy of them. ──
 document.addEventListener('DOMContentLoaded', () => {
   const SYLLABUS = '/foundation-studio-2/index.html';
+  const PROBES = '/foundation-studio-2/studies/p1-proposal.html';
   const root = document.documentElement;
   const isWide = () => window.innerWidth >= 1280;   // same width as the CSS that shifts the page
 
@@ -99,7 +101,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const panel = document.createElement('aside');
   panel.id = 'cal-panel';
   panel.setAttribute('aria-label', 'Course calendar');
-  panel.innerHTML = '<div class="cal-bar">Calendar<button type="button" aria-label="Close calendar">&times;</button></div><div class="cal-body"></div>';
+  panel.innerHTML = '<div class="cal-bar">Calendar<span class="cal-count" aria-live="polite"></span><button type="button" aria-label="Close calendar">&times;</button></div><div class="cal-body"></div>';
   document.body.append(toggle, panel);
   const body = panel.querySelector('.cal-body');
   const close = panel.querySelector('button');
@@ -124,6 +126,49 @@ document.addEventListener('DOMContentLoaded', () => {
   const local = document.querySelector('.day-schedule');
   if (local) markNext(local);
 
+  const getDoc = async url => {
+    const res = await fetch(url, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
+    return new DOMParser().parseFromString(await res.text(), 'text/html');
+  };
+
+  // Put each probe under its day, with a checkbox kept in this browser
+  const KEY = 'probes-done';
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  async function addProbes(table) {
+    const list = document.getElementById('probe-list') || (await getDoc(PROBES)).getElementById('probe-list');
+    const boxes = [];
+    let study = null;
+    list.querySelectorAll('tbody tr').forEach(tr => {
+      if (tr.dataset.study) { study = tr.dataset.study; return; }
+      const rows = [...table.querySelectorAll('tr[data-date="' + tr.dataset.date + '"]')];
+      // A handoff day has two rows: take the one under the probe's own study
+      const row = rows.find(r => r.closest('tbody').querySelector('.study-head a')?.getAttribute('href') === study) || rows[0];
+      if (!row) return;
+      const cell = row.cells[1];
+      let ul = cell.querySelector('.pr-list');
+      if (!ul) { ul = document.createElement('ul'); ul.className = 'pr-list'; cell.append(ul); }
+      const li = document.createElement('li'), label = document.createElement('label');
+      const box = document.createElement('input'), text = document.createElement('span');
+      box.type = 'checkbox';
+      box.checked = !!done[tr.dataset.probe];
+      box.addEventListener('change', () => {
+        if (box.checked) done[tr.dataset.probe] = 1; else delete done[tr.dataset.probe];
+        try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+        count();
+      });
+      text.append(...[...tr.querySelectorAll('.pr-name, .pr-q')].map(x => document.importNode(x, true)));
+      label.append(box, text); li.append(label); ul.append(li); boxes.push(box);
+    });
+    const count = () => { panel.querySelector('.cal-count').textContent = boxes.filter(b => b.checked).length + ' of ' + boxes.length + ' probes'; };
+    count();
+    const intro = document.createElement('p');
+    intro.className = 'cal-intro';
+    intro.innerHTML = 'Each item to check off is a probe: something you make in order to think. <a href="' + PROBES + '#probes">Why we make probes</a>';
+    return intro;
+  }
+
   let loaded = false;
   async function load() {
     if (loaded) return;
@@ -133,10 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (local) {
         table = local.cloneNode(true);
       } else {
-        const res = await fetch(SYLLABUS, { cache: 'no-cache' });
-        if (!res.ok) throw new Error(res.status);
-        const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
-        table = document.importNode(doc.querySelector('.day-schedule'), true);
+        table = document.importNode((await getDoc(SYLLABUS)).querySelector('.day-schedule'), true);
         markNext(table);
       }
       const here = [...table.querySelectorAll('.study-head a')]
@@ -145,7 +187,9 @@ document.addEventListener('DOMContentLoaded', () => {
         here.setAttribute('aria-current', 'page');
         here.closest('tbody').classList.add('current-study');
       }
-      body.replaceChildren(table);
+      let intro = '';
+      try { intro = await addProbes(table); } catch (e) {}   // the calendar still works without them
+      body.replaceChildren(intro, table);
       // Open at the next class, or before the semester at this page's study
       const target = table.querySelector('.next-class') || table.querySelector('.current-study');
       if (target) panel.scrollTop += target.getBoundingClientRect().top - panel.getBoundingClientRect().top - 110;

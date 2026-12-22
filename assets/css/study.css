@@ -80,7 +80,8 @@
   .st-flow li + li::before { content: "\2193"; left: 34px; top: -19px; text-align: center; }
 }
 
-/* All Deliverables, at the end of a proposal page: one group per study */
+/* Probes, at the end of a proposal page: one group per study. nav.js copies them into the Calendar. */
+.pr-q { display: block; color: var(--gray-500); }
 .st-all .st-group th { padding-top: 18px; text-align: left; font: 600 14px/1.4 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--accent); }
 .wf-table.st-all td:first-child { font-weight: 400; color: var(--gray-500); }
 .wf-table.st-all td:last-child { white-space: normal; color: var(--gray-500); }
