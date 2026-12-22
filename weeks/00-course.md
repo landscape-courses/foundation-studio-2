@@ -4,7 +4,7 @@ Pre-semester prep for Spring 2027. Sections as in `AGENTS.md`, "How prep works".
 pages hold every decision students can see; this file holds only what the pages do not say.
 
 ## Open
-- The room (`grep -n TODO index.html`), and the meeting time, 2:00 to 5:20 PM, which is inferred from past
+- The meeting time, 2:00 to 5:20 PM, which is inferred from past
   studios and the 7 contact hours.
 - Both instructors to review the syllabus draft: vocabulary, methodology, goals, objectives, readings, lectures,
   workshops and weights. It is modeled on the two syllabi in `_prep/sample-syllabi/`.
@@ -36,7 +36,6 @@ pages hold every decision students can see; this file holds only what the pages 
 - The instructors provide the laser sheets, with the pieces placed and numbered.
 
 ## To build
-- Fill each `[TODO]` in `index.html` as its answer is decided above, removing the marker.
 - Write the email that goes out before S01.
 - Before Project 2 starts (Thu 3/25): write `assets/data/p2-probes.json` like the P1 file, then set `PROJECT` to '2' in
   `assets/js/nav.js`, so the Calendar panel shows Project 2.

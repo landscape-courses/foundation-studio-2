@@ -72,12 +72,11 @@ edits. His Word edits are made in the pages, then the copy is rebuilt.
   reads it from there. One `tbody.study` per study, whose heading holds the only link to its page;
   one row per class day with `data-date`. A handoff day has two rows: the due row under the study
   that is due, and a "Start" row under the next study.
-- Course-specific slots still read `[TODO: …]`; `grep -n TODO index.html` lists them.
 - Policy prose is LAAR 61400's, verbatim: Support of Program Mission, Grading Criteria and scale,
   Classroom Expectations with the Agentic AI stance, Support Resources, the footer, in LAAR 61400's
   section order. Source: `zihaoooo/zihao-site` → `teaching/laar61400/index.html`. A policy change
   is made there first, then copied here. The course-specific parts are Attendance's meeting-pattern
-  sentence and the grade-breakdown weights (bar width = the percentage).
+  sentence, the note on Completeness and probes under the criteria, and the grade-breakdown weights (bar width = the percentage).
 
 ## Study pages (`studies/`)
 - Each numbered study has one big question, the thinking the whole study is for, in the box above
