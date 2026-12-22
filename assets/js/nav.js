@@ -159,18 +159,11 @@ document.addEventListener('DOMContentLoaded', () => {
         try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
         count();
       });
-      const name = document.createElement(probe.due ? 'strong' : 'span'), question = document.createElement('span');
-      name.className = 'pr-name'; name.textContent = probe.name;
-      question.className = 'pr-q'; question.textContent = probe.question;
-      text.append(name, question);
+      text.textContent = probe.name;
       label.append(box, text); li.append(label); ul.append(li); boxes.push(box);
     });
     const count = () => { panel.querySelector('.cal-count').textContent = boxes.filter(b => b.checked).length + ' of ' + boxes.length + ' probes'; };
     count();
-    const intro = document.createElement('p');
-    intro.className = 'cal-intro';
-    intro.innerHTML = 'Each item to check off is a probe: something you make in order to think. <a href="' + SYLLABUS + '#how-to-learn">How to learn in this studio</a>';
-    return intro;
   }
 
   // Keep the current project's part of the schedule
@@ -202,12 +195,11 @@ document.addEventListener('DOMContentLoaded', () => {
         here.closest('tbody').classList.add('current-study');
       }
       keepProject(table);
-      let intro = '';
-      try { intro = await addProbes(table); } catch (e) {}   // the calendar still works without them
+      try { await addProbes(table); } catch (e) {}   // the calendar still works without them
       const full = document.createElement('p');
-      full.className = 'cal-intro';
-      full.innerHTML = '<a href="' + SYLLABUS + '#weekly-schedule">Full semester schedule</a>';
-      body.replaceChildren(intro, table, full);
+      full.className = 'cal-foot';
+      full.innerHTML = '<a href="' + SYLLABUS + '#how-to-learn">What is a probe?</a> &middot; <a href="' + SYLLABUS + '#weekly-schedule">Full semester schedule</a>';
+      body.replaceChildren(table, full);
       // Open at the next class, or before the semester at this page's study
       const target = table.querySelector('.next-class') || table.querySelector('.current-study');
       if (target) panel.scrollTop += target.getBoundingClientRect().top - panel.getBoundingClientRect().top - 110;

@@ -80,7 +80,7 @@ edits. His Word edits are made in the pages, then the copy is rebuilt.
   sentence and the grade-breakdown weights (bar width = the percentage).
 
 ## Study pages (`studies/`)
-- Each numbered study has one question about the body and water, asked at that study's scale, in the box above
+- Each numbered study has one big question, the thinking the whole study is for, in the box above
   the learning objectives (`p.st-question`). The brief gives the work without repeating the question.
 - The top of a page is the title with its due date in a pill, the brief in one to three plain paragraphs, and two or
   three learning objectives in a box. An objective names the concept or skill learned, as a short noun phrase
@@ -96,9 +96,10 @@ edits. His Word edits are made in the pages, then the copy is rebuilt.
   - One activity: one short paragraph.
   - Several activities: one bullet each (`ul.st-list`).
   - Several deliverables, as on most due days: "Bring:", one bullet each, then a sentence or two on the review.
-- What students make is a **probe**: they make it to think, since designers think with material. Each probe has one question.
-  The syllabus explains this once, in How to Learn in This Studio (`index.html#how-to-learn`). The probes and their questions live in
-  `assets/data/p1-probes.json`, and the Calendar panel (`nav.js`) puts each under its day with a checkbox. Scale and size stay on
+- What students make is a **probe**: a small artifact made in order to think, since designers think with material.
+  The question belongs to the study, and students find the smaller ones themselves.
+  The syllabus explains this once, in How to Learn in This Studio (`index.html#how-to-learn`). The probes live in
+  `assets/data/p1-probes.json`, a few words each, and the Calendar panel (`nav.js`) puts each under its day with a checkbox. Scale and size stay on
   the study page. A change to what a class asks for updates the study page and the data file in the same commit. Keep each `id`
   once the semester starts, since students' checks are saved by it.
 - The Calendar panel shows one project, set by `PROJECT` in `nav.js`; the syllabus shows the whole semester.
