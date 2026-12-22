@@ -4,8 +4,6 @@ Pre-semester prep for Spring 2027. Sections as in `AGENTS.md`, "How prep works".
 pages hold every decision students can see; this file holds only what the pages do not say.
 
 ## Open
-- P1 restructure (Zihao, 2026-12-22): the name of the new 1.1 (proposed: Catalog), and the due dates (proposed: 1.1 Thu 2/11,
-  1.2 Thu 2/25, 1.3 Mon 3/8, 1.4 Mon 3/22 as now).
 - The room (`grep -n TODO index.html`), and the meeting time, 2:00 to 5:20 PM, which is inferred from past
   studios and the 7 contact hours.
 - Both instructors to review the syllabus draft: vocabulary, methodology, goals, objectives, readings, lectures,
@@ -21,13 +19,16 @@ pages hold every decision students can see; this file holds only what the pages 
 - 2.3: any check-in between Mon 4/19 and Mon 5/3, across spring recess?
 
 ## Decided
-- P1 has four new parts (meeting, 2026-12-22): 1.1 the quadrant, 1.2 Sequence, 1.3 Situate, 1.4 Proposal. The study pages still
-  show the old ones.
-  - 1.1: the 3 by 3 matrix becomes a quadrant, 4 by 4 or 6 by 6. Two axes cross, one variable on each, and each variable runs
-    from negative to positive, so a mound pushed to the negative becomes a valley. 1.1 is the quadrant alone, with more time for it.
-  - 1.2 Sequence: students use the forms of 1.1 to design the site at the scale of the body, before they fit it to the real site.
-    The 1 in = 40 ft study model is a way to work here and is stated less explicitly. It ends in a Rhino model.
-  - 1.3 Situate: the former Fit, now only model-making. The sequence is fitted to the site and made as the insert.
+- P1 has four new parts (meeting, 2026-12-22): 1.1 Catalog due Thu 2/11, 1.2 Sequence due Thu 2/25, 1.3 Situate due Mon 3/8,
+  1.4 Proposal due Mon 3/22. The study pages still show the old ones.
+  - 1.1 Catalog: a quadrant of permutations, 4 by 4 or 6 by 6. Two axes cross, one variable on each, and each variable runs from
+    negative to positive, so a mound pushed to the negative becomes a valley. Then students take one row, line up the key
+    sections and loft them into one transition. They decide how one permutation turns into the next: smoothly, or at once with a
+    retaining wall.
+  - 1.2 Sequence: students use that exercise to design the site at the scale of the body. It takes in what Interaction asked for.
+    The 1 in = 40 ft study model is a way to work and is stated less explicitly. It ends in a Rhino model. College is closed
+    Mon 2/15, so students have a week to model, and Thu 2/18 is the key check-in.
+  - 1.3 Situate: the former Fit, now only model-making. The design is fitted to the terrain and made as the insert.
   - Interaction is dissolved into the other parts.
 - The design is iterative. Students keep developing it through each drawing and model, so a later study can differ
   from an earlier one. P1 studies are landform model-making, and the site is a testing ground.
@@ -42,6 +43,6 @@ pages hold every decision students can see; this file holds only what the pages 
 - The instructors provide the laser sheets, with the pieces placed and numbered.
 
 ## To build
-- Rebuild the P1 study pages, their flow charts, the schedule and the Word copy to the four new parts, once the name and dates are set.
+- Rebuild the P1 study pages, their flow charts, the schedule and the Word copy to the four new parts.
 - Fill each `[TODO]` in `index.html` as its answer is decided above, removing the marker.
 - Write the email that goes out before S01.
