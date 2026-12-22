@@ -84,10 +84,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ── Calendar panel: shows the syllabus's weekly schedule on every page.
 // index.html holds the only copy; it is loaded the first time the panel opens.
-// The probes of each day come from the list on the 1.4 page, the only copy of them. ──
+// The panel shows one project at a time. The probes of each day come from the list on that
+// project's proposal page, the only copy of them. ──
 document.addEventListener('DOMContentLoaded', () => {
   const SYLLABUS = '/foundation-studio-2/index.html';
-  const PROBES = '/foundation-studio-2/studies/p1-proposal.html';
+  const PROJECT = '1';   // the project the panel shows; set to '2' when Project 2 starts
+  const PROBES = '/foundation-studio-2/studies/p' + PROJECT + '-proposal.html';
   const root = document.documentElement;
   const isWide = () => window.innerWidth >= 1280;   // same width as the CSS that shifts the page
 
@@ -169,6 +171,16 @@ document.addEventListener('DOMContentLoaded', () => {
     return intro;
   }
 
+  // Keep the current project's part of the schedule
+  function keepProject(table) {
+    let part = '';
+    [...table.tBodies].forEach(tb => {
+      const head = tb.querySelector('.part-header');
+      if (head) part = (head.textContent.match(/Project (\d)/) || [])[1];
+      if (part !== PROJECT) tb.remove();
+    });
+  }
+
   let loaded = false;
   async function load() {
     if (loaded) return;
@@ -187,9 +199,13 @@ document.addEventListener('DOMContentLoaded', () => {
         here.setAttribute('aria-current', 'page');
         here.closest('tbody').classList.add('current-study');
       }
+      keepProject(table);
       let intro = '';
       try { intro = await addProbes(table); } catch (e) {}   // the calendar still works without them
-      body.replaceChildren(intro, table);
+      const full = document.createElement('p');
+      full.className = 'cal-intro';
+      full.innerHTML = '<a href="' + SYLLABUS + '#weekly-schedule">Full semester schedule</a>';
+      body.replaceChildren(intro, table, full);
       // Open at the next class, or before the semester at this page's study
       const target = table.querySelector('.next-class') || table.querySelector('.current-study');
       if (target) panel.scrollTop += target.getBoundingClientRect().top - panel.getBoundingClientRect().top - 110;

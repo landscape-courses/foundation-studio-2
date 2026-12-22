@@ -38,3 +38,5 @@ pages hold every decision students can see; this file holds only what the pages 
 ## To build
 - Fill each `[TODO]` in `index.html` as its answer is decided above, removing the marker.
 - Write the email that goes out before S01.
+- Before Project 2 starts (Thu 3/25): give 2.4 Proposal a probe list like the one on 1.4 (`#probe-list`), then set `PROJECT` to '2' in
+  `assets/js/nav.js`, so the Calendar panel shows Project 2.
