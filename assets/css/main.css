@@ -142,6 +142,10 @@ body { font-family: var(--font-sans); background: #fff; color: var(--gray-900); 
   content: '—'; position: absolute; left: 0; color: var(--gray-300); font-size: 12px;
 }
 
+/* How to Learn in This Studio: the steps from one class to the next */
+.how-steps { margin: 0 0 14px; padding-left: 20px; }
+.how-steps li { margin-bottom: 6px; line-height: 1.7; }
+
 /* Weekly schedule table */
 .schedule-table {
   width: 100%; border-collapse: collapse; font-size: 12px;
@@ -543,7 +547,7 @@ summary.ann-week-head:hover .ann-week-num { color: var(--accent); }
 .pr-list label { display: grid; grid-template-columns: 14px 1fr; gap: 8px; cursor: pointer; }
 .pr-list input { width: 14px; height: 14px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
 .pr-list .pr-name { display: block; color: var(--gray-900); }
-.pr-list .pr-name strong { font-weight: 600; }
+.pr-list strong.pr-name { font-weight: 600; }
 .pr-list .pr-q { display: block; color: var(--gray-500); }
 .pr-list input:checked + span { opacity: 0.55; }
 @media (min-width: 1280px) {

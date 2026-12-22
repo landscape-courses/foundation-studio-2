@@ -84,12 +84,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ── Calendar panel: shows the syllabus's weekly schedule on every page.
 // index.html holds the only copy; it is loaded the first time the panel opens.
-// The panel shows one project at a time. The probes of each day come from the list on that
-// project's proposal page, the only copy of them. ──
+// The panel shows one project at a time. The probes of each day come from
+// assets/data/pN-probes.json, the only copy of them. ──
 document.addEventListener('DOMContentLoaded', () => {
   const SYLLABUS = '/foundation-studio-2/index.html';
   const PROJECT = '1';   // the project the panel shows; set to '2' when Project 2 starts
-  const PROBES = '/foundation-studio-2/studies/p' + PROJECT + '-proposal.html';
+  const PROBES = '/foundation-studio-2/assets/data/p' + PROJECT + '-probes.json';
   const root = document.documentElement;
   const isWide = () => window.innerWidth >= 1280;   // same width as the CSS that shifts the page
 
@@ -139,14 +139,13 @@ document.addEventListener('DOMContentLoaded', () => {
   let done = {};
   try { done = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   async function addProbes(table) {
-    const list = document.getElementById('probe-list') || (await getDoc(PROBES)).getElementById('probe-list');
+    const res = await fetch(PROBES, { cache: 'no-cache' });
+    if (!res.ok) throw new Error(res.status);
     const boxes = [];
-    let study = null;
-    list.querySelectorAll('tbody tr').forEach(tr => {
-      if (tr.dataset.study) { study = tr.dataset.study; return; }
-      const rows = [...table.querySelectorAll('tr[data-date="' + tr.dataset.date + '"]')];
+    (await res.json()).forEach(probe => {
+      const rows = [...table.querySelectorAll('tr[data-date="' + probe.date + '"]')];
       // A handoff day has two rows: take the one under the probe's own study
-      const row = rows.find(r => r.closest('tbody').querySelector('.study-head a')?.getAttribute('href') === study) || rows[0];
+      const row = rows.find(r => r.closest('tbody').querySelector('.study-head a')?.getAttribute('href').endsWith('/' + probe.study + '.html')) || rows[0];
       if (!row) return;
       const cell = row.cells[1];
       let ul = cell.querySelector('.pr-list');
@@ -154,20 +153,23 @@ document.addEventListener('DOMContentLoaded', () => {
       const li = document.createElement('li'), label = document.createElement('label');
       const box = document.createElement('input'), text = document.createElement('span');
       box.type = 'checkbox';
-      box.checked = !!done[tr.dataset.probe];
+      box.checked = !!done[probe.id];
       box.addEventListener('change', () => {
-        if (box.checked) done[tr.dataset.probe] = 1; else delete done[tr.dataset.probe];
+        if (box.checked) done[probe.id] = 1; else delete done[probe.id];
         try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
         count();
       });
-      text.append(...[...tr.querySelectorAll('.pr-name, .pr-q')].map(x => document.importNode(x, true)));
+      const name = document.createElement(probe.due ? 'strong' : 'span'), question = document.createElement('span');
+      name.className = 'pr-name'; name.textContent = probe.name;
+      question.className = 'pr-q'; question.textContent = probe.question;
+      text.append(name, question);
       label.append(box, text); li.append(label); ul.append(li); boxes.push(box);
     });
     const count = () => { panel.querySelector('.cal-count').textContent = boxes.filter(b => b.checked).length + ' of ' + boxes.length + ' probes'; };
     count();
     const intro = document.createElement('p');
     intro.className = 'cal-intro';
-    intro.innerHTML = 'Each item to check off is a probe: something you make in order to think. <a href="' + PROBES + '#probes">Why we make probes</a>';
+    intro.innerHTML = 'Each item to check off is a probe: something you make in order to think. <a href="' + SYLLABUS + '#how-to-learn">How to learn in this studio</a>';
     return intro;
   }
 

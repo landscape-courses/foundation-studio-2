@@ -97,10 +97,11 @@ edits. His Word edits are made in the pages, then the copy is rebuilt.
   - Several activities: one bullet each (`ul.st-list`).
   - Several deliverables, as on most due days: "Bring:", one bullet each, then a sentence or two on the review.
 - What students make is a **probe**: they make it to think, since designers think with material. Each probe has one question.
-  Write about probes this way everywhere. The list at the end of `p1-proposal.html` (`#probe-list`) is the only full copy, and
-  the Calendar panel (`nav.js`) puts each one under its day with a checkbox. The panel shows one project, set by `PROJECT` in
-  `nav.js`; the syllabus shows the whole semester. A change to what a class asks for updates the list in
-  the same commit. Keep each `data-probe` id once the semester starts, since students' checks are saved by it.
+  The syllabus explains this once, in How to Learn in This Studio (`index.html#how-to-learn`). The probes and their questions live in
+  `assets/data/p1-probes.json`, and the Calendar panel (`nav.js`) puts each under its day with a checkbox. Scale and size stay on
+  the study page. A change to what a class asks for updates the study page and the data file in the same commit. Keep each `id`
+  once the semester starts, since students' checks are saved by it.
+- The Calendar panel shows one project, set by `PROJECT` in `nav.js`; the syllabus shows the whole semester.
 - Slope is rise over run: 1:3, or "1 in 3" in a sentence, is 33%. P1 forms are modeled on a 1 in 3 base from 1.1 on, because
   level areas modeled flat tilt with the hill in the 1.3 Grasshopper file.
 - Each study develops the same design further, so a brief never holds a later drawing to an earlier model.

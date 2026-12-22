@@ -80,13 +80,6 @@
   .st-flow li + li::before { content: "\2193"; left: 34px; top: -19px; text-align: center; }
 }
 
-/* Probes, at the end of a proposal page: one group per study. nav.js copies them into the Calendar. */
-.pr-q { display: block; color: var(--gray-500); }
-.st-all .st-group th { padding-top: 18px; text-align: left; font: 600 14px/1.4 var(--font-sans); letter-spacing: 0; text-transform: none; color: var(--accent); }
-.wf-table.st-all td:first-child { font-weight: 400; color: var(--gray-500); }
-.wf-table.st-all td:last-child { white-space: normal; color: var(--gray-500); }
-@media (max-width: 600px) { .st-all .st-group { border-bottom: 0; padding-bottom: 0; } .st-all .st-group th { display: block; } }
-
 /* Resources page: file tables */
 .rs-h { margin: 8px 0 10px; font: 600 18px/1.35 var(--font-sans); color: var(--gray-900); }
 .wf-table.rs-files { margin: 0 0 28px; font-size: 14px; line-height: 1.55; }
