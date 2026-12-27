@@ -15,6 +15,8 @@ pages hold every decision students can see; this file holds only what the pages 
   They are made between Thu 2/25 and Mon 3/8, so book the shop. Check the printer bed against the 15" insert.
 - Clay: 27 lb is bought, for 19 students: some of the warm-up models, some 1.1 catalog tests and 1.2 study models, and insert
   surfaces. Check that it is enough.
+- Landform Brush, for the workshop on Thu 2/18, runs on Rhino 8 for Windows. Check that it installs on the SSA lab computers, and ask who has
+  only a Mac. Put one of its landforms through the 1.3 Grasshopper file before Thu 2/25.
 - 2.1: the ten ecology topics, and whether "two sources each" stands (shaded on the page).
 - 2.3: any check-in between Mon 4/19 and Mon 5/3, across spring recess?
 
